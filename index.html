@@ -72,8 +72,8 @@ nav{display:flex;align-items:center;gap:28px;min-height:76px;max-width:1240px;ma
 header .btn{background:#f6f1e9;color:#1e2420;min-height:44px;padding:0 22px}
 header.solid .btn{background:var(--acc);color:var(--accInk)}
 .mbtn{display:none;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
-@media(max-width:1080px){.links .mine-l{display:none}}
-@media(max-width:900px){.links{display:none}.mbtn{display:grid}nav{gap:14px}}
+.mine-i{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;opacity:.86}.mine-i:hover{opacity:1;background:#ffffff1a}header.solid .mine-i:hover{background:var(--soft)}.mine-i .ic{width:24px;height:24px}.mine-i span{position:absolute;top:100%;right:0;margin-top:4px;white-space:nowrap;font:400 12px var(--sans);background:var(--card);color:var(--ink);box-shadow:0 4px 16px #0003;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}.mine-i:hover span,.mine-i:focus-visible span{opacity:1}
+@media(max-width:900px){.links,.mine-i{display:none}.mbtn{display:grid}nav{gap:14px}}
 @media(max-width:380px){header .btn{padding:0 16px}.logo .word{height:28px}.logo .mark{height:24px}}
 
 .hero{position:relative;min-height:min(86svh,820px);display:flex;align-items:flex-end;color:#f6f1e9;padding-top:150px;
@@ -270,7 +270,8 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <header id="hd">
 <nav aria-label="Main">
   <a class="logo" href="#top" aria-label="Lotus Studio"><svg class="mark" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg><svg class="word" viewBox="0 0 2316 700" aria-hidden="true"><use href="#wm"/></svg></a>
-  <div class="links"><a href="#jadwal">Schedule</a><a href="#cabang">Locations</a><a href="#harga">Pricing</a><a href="#aturan">Terms</a><button class="mine-l" type="button" data-find>My bookings</button></div>
+  <div class="links"><a href="#jadwal">Schedule</a><a href="#cabang">Locations</a><a href="#harga">Pricing</a><a href="#aturan">Terms</a></div>
+  <button class="mine-i" type="button" data-find aria-label="My bookings" title="My bookings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-p"/></svg><span>My bookings</span></button>
   <a class="btn" href="#jadwal">Booking</a>
   <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18M3 15.5h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </nav>
