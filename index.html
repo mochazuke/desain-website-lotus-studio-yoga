@@ -568,7 +568,7 @@ function seat(c){
   const past=isPast(c),l=left(c);
   return `<p class="seat${past?' old':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${past?'Sudah selesai':seatTxt(c)}</p>`;
 }
-const card=c=>`<article class="cl${isPast(c)?' past':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}</h3><p class="meta">bersama ${esc(c.te)} · selesai ${hm(c.e)}</p>${seat(c)}</div>${rowBtn(c)}</article>`;
+const card=c=>`<article class="cl${isPast(c)?' past':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}</h3><p class="meta">${esc(c.te)}</p>${seat(c)}</div>${rowBtn(c)}</article>`;
 function render(){
   $('#days').innerHTML=[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Hari ini':i===1?'Besok':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
   document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
@@ -581,7 +581,7 @@ function render(){
   }
   $('#list').innerHTML=h;
   const nl=$('#nextList');
-  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c));return c?`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Hari ini':c.i===1?'Besok':DAY[c.s.getDay()]}, ${hm(c.s)} bersama ${esc(c.te)}</span></div>${rowBtn(c)}</div>`:''}).join('');
+  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c));return c?`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Hari ini':c.i===1?'Besok':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(c.te)}</span></div>${rowBtn(c)}</div>`:''}).join('');
 }
 const FAM=[['Yoga',/./],['Aerial',/aerial/i],['Pilates',/pilates/i],['Wheel yoga',/wheel/i],['TRX',/trx/i]];
 const fam=n=>(FAM.slice(1).find(([,r])=>r.test(n))||FAM[0])[0];
@@ -593,7 +593,7 @@ for(const b in T){
   if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
 }
 
-const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>bersama ${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=c.cap?`Penuh, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
+const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=c.cap?`Penuh, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
@@ -642,7 +642,7 @@ const V={
     else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif setelah transfer dikonfirmasi: ${pk(p,c.br).cr} kredit tersisa untuk ${BR[c.br]}, berlaku sampai ${dshort(new Date(pk(p,c.br).until))}. Booking berikutnya di ${BR[c.br]} cukup ketik nomor.`;
     else info=`Transfer ${rp(PLAN[m.how].p)} sedang dicek pemilik Lotus. Nomormu sudah tercatat, jadi booking berikutnya lebih cepat.`;
     return `<p class="big">${m.st==='in'?(m.pend?'Menunggu konfirmasi.':'Kamu terdaftar.'):`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
-    <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${mins(c)} menit bersama ${esc(c.te)}</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
+    <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${esc(c.te)} · ${mins(c)} menit</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
     ${m.st==='in'&&atRisk(c)?`<p class="note">Kelas ini jalan kalau minimal ${MIN} peserta. Kalau sampai ${LOCK} jam sebelum mulai masih kurang, pengajar bisa membatalkannya dan kamu dikabari lewat WhatsApp.</p>`:''}
     <p class="note">${m.pend?'Tempatmu ditahan sampai transfer dikonfirmasi, biasanya lewat WhatsApp. ':''}Tiket dan link batal kami kirim ke WhatsApp. Kalau berhalangan, batalkan paling lambat ${CUT} jam sebelum kelas. Pengingat datang 3 jam sebelumnya, lengkap dengan alamat cabang ${BR[c.br]}.</p>
