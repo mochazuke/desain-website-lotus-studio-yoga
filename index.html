@@ -200,15 +200,14 @@ details p{padding:0 32px 24px 0;color:var(--mut)}
 footer{background:var(--pond);color:var(--pondInk);position:relative;overflow:hidden}
 footer .wm{position:absolute;right:-4%;bottom:-14%;width:min(620px,80vw);height:auto;color:#fff;opacity:.045;pointer-events:none}
 footer .wrap{position:relative;z-index:1}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:40px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:720px}.fgrid>:first-child,.fgrid>:last-child{grid-column:1/-1}
 .flogo{width:170px;height:auto;display:block;color:var(--pondInk)}
 .blurb{color:var(--pondMut);max-width:21em;margin-top:24px}
 footer h3,.mfoot h3{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 footer p{color:var(--pondMut)}
 footer a,footer .lnk{color:var(--pondInk);text-underline-offset:4px}
 .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:72px;padding-top:24px;border-top:1px solid #ffffff1f;font-size:14px;color:var(--pondMut)}
-@media(max-width:960px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}.fgrid>:first-child,.fgrid>:last-child{grid-column:auto}}
 
 #menu{border:0;margin:0;padding:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto}
 #menu::backdrop{background:transparent}
