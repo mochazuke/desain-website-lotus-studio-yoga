@@ -81,7 +81,7 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .hero::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.55;pointer-events:none}
 .hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px 64px;align-items:end}
 .hero .kick{color:var(--gold)}
-.hero h1{max-width:13ch}
+.hero h1{max-width:16ch;text-wrap:balance}
 .lead{font-size:clamp(17px,1.5vw,20px);max-width:31em;color:#e6e0d3;margin-top:24px;text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:36px}
 .hero .btn{background:#f6f1e9;color:#1e2420}
@@ -280,8 +280,8 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <section class="band hero" id="top">
 <div class="wrap">
  <div>
-  <h1>Yoga, aerial and pilates, daily in Surabaya</h1>
-  <p class="lead">Classes at Ketintang and Klampis, plus TRX and wheel yoga. Pick a class, enter your WhatsApp number, no account needed.</p>
+  <h1>Mat, hammock or wheel.<br>Pick how you move.</h1>
+  <p class="lead">Yoga, aerial, pilates and TRX at Ketintang and Klampis. Pick a class, enter your WhatsApp number, no account needed.</p>
   <div class="cta"><a class="btn" href="#jadwal">View schedule</a><a class="tl" href="#harga">Drop-in Rp 100.000</a></div>
  </div>
  <aside class="nextp" aria-label="Next classes">
@@ -624,7 +624,7 @@ function render(){
   const nl=$('#nextList');
   if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c)&&c.st!=='off');return !c?`<div class="nx"><div><span class="nb">${BR[b]}</span><span class="nt">Latest schedule not out yet</span></div></div>`:`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Today':c.i===1?'Tomorrow':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(who(c))}</span></div>${rowBtn(c)}</div>`}).join('');
 }
-const FAM=[['Yoga',/./],['Aerial',/aerial/i],['Pilates',/pilates/i],['Wheel yoga',/wheel/i],['TRX',/trx/i]];
+const FAM=[['Yoga',/./],['Aerial',/aerial/i],['Pilates',/pilates/i],['TRX',/trx/i]];
 const fam=n=>(FAM.slice(1).find(([,r])=>r.test(n))||FAM[0])[0];
 for(const b in S){
   const P=PUB[b],cnt={};let tot=0;
