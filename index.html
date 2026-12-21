@@ -301,8 +301,8 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <section class="band alt" id="cabang">
 <div class="wrap">
   <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Dua cabang</p>
-  <h2>Satu paket, dua cabang</h2>
-  <p class="sub">Kredit yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batalnya juga sama.</p>
+  <h2>Paket berlaku per cabang</h2>
+  <p class="sub">Kredit hanya bisa dipakai di cabang tempat paketnya dibeli. Mau ikut kelas di cabang lain, beli paket atau drop-in di cabang itu.</p>
   <div class="brc">
     <article class="bcard">
       <!-- Foto cabang (opsional): <div class="ph" style="--img:url(assets/ketintang.jpg)"></div> -->
@@ -353,7 +353,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     <div class="plan"><h3>Drop-in</h3><p class="price"><small>Rp</small>100.000</p><ul><li>1 kelas, jenis apa saja</li><li>Transfer saat booking</li></ul></div>
     <div class="plan hl"><span class="badge">Hemat Rp 25.000 per kelas</span><h3>Paket 10 kelas</h3><p class="price"><small>Rp</small>750.000</p><ul><li>Rp 75.000 per kelas</li><li>Berlaku 3 bulan</li></ul></div>
   </div>
-  <p class="deal">Paket berlaku di Ketintang dan Klampis, harganya sama di kedua cabang.</p>
+  <p class="deal">Paket hanya berlaku di cabang tempat kamu membelinya. Harganya sama di Ketintang dan Klampis.</p>
 </div>
 </section>
 
@@ -364,7 +364,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
   <div class="rules">
     <div>
       <p class="rl">Aturan studio</p>
-      <details open><summary>Satu kredit, dua cabang</summary><p>Paket yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batalnya juga sama di kedua cabang.</p></details>
+      <details open><summary>Kredit berlaku di satu cabang</summary><p>Paket yang dibeli di Ketintang hanya bisa dipakai di Ketintang, begitu juga Klampis. Mau pindah cabang, beli paket baru di cabang itu. Aturan batalnya sama di kedua cabang.</p></details>
       <details><summary>Batal paling lambat 2 jam sebelum kelas</summary><p>Kredit kembali utuh. Kalau batal kurang dari 2 jam sebelum kelas, sesi tetap dihitung terpakai.</p></details>
       <details><summary>Kelas jalan mulai 3 peserta</summary><p>Kalau pesertanya kurang dari 3, pengajar boleh membatalkan kelas paling lambat 4 jam sebelum mulai. Kalau sampai batas itu tidak dibatalkan, kelas tetap jalan berapa pun pesertanya.</p></details>
       <details><summary>Ikut jaga kebersihan studio</summary><p>Berlaku untuk semua pengajar dan member.</p></details>
@@ -535,8 +535,8 @@ for(const br in T){const y=cls.find(c=>c.br===br&&/aerial/i.test(c.n)&&!isPast(c
 const store={get(){try{return localStorage.getItem('lotus-cabang')}catch(e){return null}},set(v){try{localStorage.setItem('lotus-cabang',v)}catch(e){}}};
 
 let people={
-  '628125550101':{name:'Nadia',cr:7,until:plus(54).getTime()},
-  '628125550202':{name:'Bima',cr:0,v:1}
+  '628125550101':{name:'Nadia',pk:{ketintang:{cr:7,until:plus(54).getTime()}}},
+  '628125550202':{name:'Bima',pk:{},v:1}
 };
 let bk={},day=0,cur=null,timer=0;
 const hashBr=()=>BR[location.hash.slice(1)]?location.hash.slice(1):null;
@@ -545,6 +545,8 @@ let br=hashBr()||(BR[store.get()]?store.get():'ketintang');
 const norm=r=>{let d=r.replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
 const fmtPh=n=>{const s='0'+n.slice(2);return s.length<=11?s.replace(/^(\d{4})(\d{3})(\d+)$/,'$1 $2 $3'):s.replace(/^(\d{4})(\d{4})(\d+)$/,'$1 $2 $3')};
 const left=c=>c.cap-c.b;
+const pk=(p,b)=>p&&p.pk&&p.pk[b];
+const elsewhere=(p,b)=>Object.keys(BR).find(x=>x!==b&&pk(p,x)&&pk(p,x).cr>0);
 const hasUp=i=>cls.some(c=>c.br===br&&c.i===i&&!isPast(c));
 const firstDay=()=>{for(let i=0;i<7;i++)if(hasUp(i))return i;return 0};
 const nextDay=f=>{for(let i=f+1;i<7;i++)if(hasUp(i))return i;return -1};
@@ -602,10 +604,10 @@ const V={
       <p class="err" id="perr" hidden></p>
       <button class="btn wide">Lanjut</button>
     </form>
-    <p class="demo">Coba nomor demo: <b>0812 555 0101</b> member dengan kredit, <b>0812 555 0202</b> pernah drop-in, atau nomor lain sebagai drop-in baru.</p>`,
+    <p class="demo">Coba nomor demo: <b>0812 555 0101</b> member dengan kredit di Ketintang, <b>0812 555 0202</b> pernah drop-in, atau nomor lain sebagai drop-in baru.</p>`,
   member:()=>{const p=people[cur.ph],c=cur.c,full=c.b>=c.cap;
     return `${sum(c)}
-    <div class="g"><p class="big">Halo, ${esc(p.name)}.</p><p>Sisa <b>${p.cr} kredit</b>, bisa dipakai di dua cabang sampai ${dshort(new Date(p.until))}.</p></div>
+    <div class="g"><p class="big">Halo, ${esc(p.name)}.</p><p>Sisa <b>${pk(p,c.br).cr} kredit</b> di ${BR[c.br]}, berlaku sampai ${dshort(new Date(pk(p,c.br).until))}.</p></div>
     ${full?`<p>Kelas ini penuh. Kamu masuk waitlist di urutan ke-${c.w+1}, dan kredit baru terpotong kalau kamu dapat tempat.</p><button class="btn wide" type="button" data-a="wait">Masuk waitlist</button>`
           :`<button class="btn wide" type="button" data-a="use">Konfirmasi, pakai 1 kredit</button>`}
     <button class="link" type="button" data-a="back">Bukan kamu? Ganti nomor</button>`},
@@ -613,10 +615,11 @@ const V={
     if(!opts.includes(cur.plan))cur.plan=opts[0];
     return `${sum(c)}
     <p class="big">${p?`Halo lagi, ${esc(p.name)}.`:'Pertama kali ke Lotus?'}</p>
+    ${elsewhere(p,c.br)?`<p class="note">Kreditmu berlaku di ${BR[elsewhere(p,c.br)]}. Untuk kelas di ${BR[c.br]}, pilih drop-in atau paket baru.</p>`:''}
     <form id="fg" class="g" novalidate>
       ${p?'':`<label class="f" for="f-name">Nama panggilan</label><input id="f-name" type="text" autocomplete="given-name" value="${esc(cur.name)}"><p class="err" id="nerr" hidden>Tulis namamu dulu, supaya kami tahu siapa yang datang.</p>`}
       ${full?`<p>Kelas ini penuh. Masuk waitlist gratis di urutan ke-${c.w+1}. Kalau ada yang batal, info transfer dikirim ke WhatsApp dan tempatnya ditahan 30 menit.</p><button class="btn wide">Masuk waitlist</button>`
-      :`<fieldset class="g"><legend class="f">${p?'Kredit kamu sudah habis. Pilih cara bayar':'Pilih cara bayar'}</legend>
+      :`<fieldset class="g"><legend class="f">${p&&!elsewhere(p,c.br)?'Kredit kamu sudah habis. Pilih cara bayar':'Pilih cara bayar'}</legend>
         ${opts.map(k=>`<label class="opt" for="p-${k}"><input type="radio" name="plan" id="p-${k}" value="${k}"${k===cur.plan?' checked':''}><span>${PLAN[k].n}</span><b>${rp(PLAN[k].p)}</b><small>${PLAN[k].d}</small></label>`).join('')}
       </fieldset>
       <button class="btn wide" id="paybtn">Lanjut, ${rp(PLAN[cur.plan].p)}</button>`}
@@ -635,8 +638,8 @@ const V={
   expired:()=>`<p class="big">Waktu transfer habis.</p><p>Tempatnya kami lepas lagi supaya bisa dipakai orang lain. Kalau masih ada yang kosong, kamu bisa coba lagi.</p><button class="btn wide" type="button" data-a="guest">Coba lagi</button>`,
   done:()=>{const c=cur.c,m=bk[c.id],p=people[m.ph];let info;
     if(m.st==='wait')info='Kalau ada yang batal, kamu otomatis naik dan langsung dapat WhatsApp.'+(m.how==='cr'?' Kredit baru terpotong saat itu.':' Info transfernya dikirim saat itu, tempatnya ditahan 30 menit.');
-    else if(m.how==='cr')info=`1 kredit terpakai, sisa ${p.cr}.`;
-    else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif setelah transfer dikonfirmasi: ${p.cr} kredit tersisa, berlaku sampai ${dshort(new Date(p.until))}. Booking berikutnya cukup ketik nomor.`;
+    else if(m.how==='cr')info=`1 kredit terpakai, sisa ${pk(p,c.br).cr} di ${BR[c.br]}.`;
+    else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif setelah transfer dikonfirmasi: ${pk(p,c.br).cr} kredit tersisa untuk ${BR[c.br]}, berlaku sampai ${dshort(new Date(pk(p,c.br).until))}. Booking berikutnya di ${BR[c.br]} cukup ketik nomor.`;
     else info=`Transfer ${rp(PLAN[m.how].p)} sedang dicek pemilik Lotus. Nomormu sudah tercatat, jadi booking berikutnya lebih cepat.`;
     return `<p class="big">${m.st==='in'?(m.pend?'Menunggu konfirmasi.':'Kamu terdaftar.'):`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${mins(c)} menit bersama ${esc(c.te)}</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
@@ -724,7 +727,7 @@ sb.addEventListener('submit',e=>{
     const n=norm($('#f-phone').value);
     if(n.length<11||n.length>15){const er=$('#perr');er.textContent='Nomornya belum lengkap. Tulis seperti 0812 555 0101.';er.hidden=false;$('#f-phone').focus();return}
     cur.ph=n;const p=people[n];
-    go(p&&p.cr>0?'member':'guest');
+    go(pk(p,cur.c.br)&&pk(p,cur.c.br).cr>0?'member':'guest');
   }
   if(e.target.id==='ff'){
     const n=norm($('#f-find').value);
@@ -734,7 +737,7 @@ sb.addEventListener('submit',e=>{
   if(e.target.id==='fg'){
     const c=cur.c,p=people[cur.ph];
     if(!p){const v=$('#f-name').value.trim();if(!v){$('#nerr').hidden=false;$('#f-name').focus();return}cur.name=v}
-    if(c.b>=c.cap){c.w++;bk[c.id]={ph:cur.ph,name:p?p.name:cur.name,st:'wait',pos:c.w,how:cur.plan};if(!p)people[cur.ph]={name:cur.name,cr:0,v:0};go('done')}
+    if(c.b>=c.cap){c.w++;bk[c.id]={ph:cur.ph,name:p?p.name:cur.name,st:'wait',pos:c.w,how:cur.plan};if(!p)people[cur.ph]={name:cur.name,pk:{},v:0};go('done')}
     else go('pay');
   }
 });
@@ -758,12 +761,12 @@ sb.addEventListener('click',e=>{
   else if(a==='close')close();
   else if(a==='find')go('find');
   else if(a==='sched'){close();$('#jadwal').scrollIntoView()}
-  else if(a==='use'){p.cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr'};go('done')}
+  else if(a==='use'){pk(p,c.br).cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr'};go('done')}
   else if(a==='wait'){c.w++;bk[c.id]={ph:cur.ph,name:p.name,st:'wait',pos:c.w,how:'cr'};go('done')}
   else if(a==='paid'){
-    const pl=PLAN[cur.plan],q=people[cur.ph]||(people[cur.ph]={name:cur.name,cr:0,v:0});
+    const pl=PLAN[cur.plan],q=people[cur.ph]||(people[cur.ph]={name:cur.name,pk:{},v:0});
     q.v=(q.v||0)+1;
-    if(pl.c){q.cr+=pl.c-1;q.until=plus(pl.w).getTime()}
+    if(pl.c){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime()}
     c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};go('done');
   }
   else if(a==='cancel'){
@@ -771,7 +774,7 @@ sb.addEventListener('click',e=>{
     if(m.st==='wait'){c.w--;cur.title='Kamu keluar dari waitlist.';cur.msg='Tidak ada biaya apa pun.'}
     else{
       c.b--;cur.title='Booking dibatalkan.';
-      if(h>=CUT){q.cr++;if(!q.until||q.until<plus(30).getTime())q.until=plus(30).getTime();cur.msg=`1 kredit kembali ke nomormu, sekarang ada ${q.cr} kredit.`}
+      if(h>=CUT){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr++;if(!k.until||k.until<plus(30).getTime())k.until=plus(30).getTime();cur.msg=`1 kredit kembali ke nomormu, sekarang ada ${k.cr} kredit di ${BR[c.br]}.`}
       else cur.msg=`Sesi tetap dihitung terpakai karena kelas mulai kurang dari ${CUT} jam lagi.`;
       if(c.w>0){c.w--;c.b++;cur.msg+=' Urutan pertama di waitlist sudah dapat tempatmu dan menerima WhatsApp.'}
     }
@@ -784,9 +787,9 @@ addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').
 addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Pengajar:c.te,Durasi:mins(c)+' menit',Status:isPast(c)?'Sudah selesai':seatTxt(c)}))));
 
 const hot=self.claude?.hot;
-hot?.snapshot?.(()=>({k:'v4'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
+hot?.snapshot?.(()=>({k:'v5'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
 const start=d=>{
-  if(d&&d.k==='v4'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
+  if(d&&d.k==='v5'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
   else day=firstDay();
   render();
   if(hashBr())$('#jadwal').scrollIntoView();
