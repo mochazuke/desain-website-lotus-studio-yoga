@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lotus Studio</title>
 <meta name="description" content="Lotus Studio, a yoga studio in Ketintang and Klampis, Surabaya. Daily classes for all levels. Book with just your WhatsApp number.">
-<meta name="theme-color" content="#ece8f5">
+<meta name="theme-color" content="#ffffff">
 <meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua lokasi, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero lilac lembut dengan panel kelas terdekat di dua lokasi, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua lokasi berisi alamat dan jumlah kelas per jenis (yoga, ashtanga, aerial, pilates, TRX), pita lilac lembut tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, review Google, FAQ kunjungan pertama, aturan studio dalam akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, drop-in transfer ke rekening pemilik, kelas penuh masuk waitlist. Warna putih dan lilac lembut dengan aksen hitam seperti logo, huruf serif seperti logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,6 +241,75 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--hue);outline:2px
 .pick b{font:500 26px/1.1 var(--serif)}
 .pick:hover{border-color:var(--hue)}
 @media(max-width:600px){#sheet{margin:auto 0 0;width:100%;height:auto;max-height:92dvh;border-radius:20px 20px 0 0;box-shadow:0 -16px 48px #0000002e}}
+
+/* ===== LOUD MOUTH PALETTE MOCK: Inky, Zesty, Tango ===== */
+:root{--navy:#12297F;--zest:#DEDF2C;--tango:#D93A17;--inky:light-dark(#12297F,#eceefb);--onink:light-dark(#fff,#0b1030);--foot:light-dark(#12297F,#080c26);--bd:light-dark(var(--bd),#ffffff29);--bd2:light-dark(var(--bd2),#ffffff40);--bd3:light-dark(var(--bd3),#ffffff4d);
+--bg:light-dark(#fff,#0b1030);--card:light-dark(#fff,#121a4a);--alt:light-dark(#fff,#0d1338);--soft:light-dark(#f1f2f9,#18205a);--tint:light-dark(#fff,#0d1338);--tintLine:var(--bd);--ink:light-dark(#12297F,#eceefb);--mut:light-dark(#4a5a94,#a3acd6);--line:light-dark(#dfe3f1,#252e6b);--acc:var(--inky);--accInk:var(--onink);--accSoft:light-dark(#eef0f8,#1b2352);--hue:var(--inky)}
+.kick{letter-spacing:.14em}
+.hero{background:var(--bg);min-height:0;padding-bottom:84px}
+.lead{color:var(--mut)}
+.nextp{background:none;border:0;padding:0;display:grid;gap:12px}
+.nextp .kick{margin-bottom:0}
+.nx{border-radius:18px;padding:18px 20px;border-top:0}
+.nx[data-loc=ketintang]{background:var(--zest)}.nx[data-loc=klampis]{background:var(--tango)}
+.nx .nb,.nx .nt{color:var(--navy)}.nx b{color:var(--navy)}
+.nx[data-loc=klampis] .nb,.nx[data-loc=klampis] .nt,.nx[data-loc=klampis] b{color:#fff}
+.nx .btn{background:var(--navy);color:#fff}
+.seg{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--inky)}
+.seg button{color:var(--inky)}
+.seg [aria-pressed=true]{box-shadow:none}
+.seg [aria-pressed=true][data-br=ketintang]{background:var(--zest);color:var(--navy)}
+.seg [aria-pressed=true][data-br=klampis]{background:var(--tango);color:#fff}
+#days button{border:1.5px solid var(--bd2);color:var(--inky)}
+#days b{color:var(--inky)}
+#days [aria-pressed=true]{background:var(--inky);border-color:var(--inky);color:var(--onink)}
+#days [aria-pressed=true] b{color:var(--onink)}
+.sched[data-loc=ketintang]{--loc:var(--zest)}.sched[data-loc=klampis]{--loc:var(--tango)}
+.sched[data-loc=ketintang] .cl .tm,.sched[data-loc=ketintang] .cl .tm small{color:var(--navy)}
+.sched[data-loc=klampis] .cl .tm,.sched[data-loc=klampis] .cl .tm small{color:#fff}
+.cl{background:var(--card);border:1.5px solid var(--bd);border-radius:18px;grid-template-columns:112px minmax(0,1fr) auto}
+.cl .tm{background:var(--loc,#eee);border-radius:14px;padding:14px 14px 12px}
+.cl .tm small{color:inherit;opacity:.8}
+.meta .ic{color:var(--inky)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--inky)}
+.btn.mine{background:var(--accSoft);color:var(--inky);box-shadow:inset 0 0 0 1.5px var(--inky)}
+.bcard{border:0;border-radius:22px}
+.brc .bcard:nth-child(1){background:var(--zest)}.brc .bcard:nth-child(2){background:var(--tango);color:#fff}
+.bcard .addr,.bcard .note,.bcard h3,.bcard .tl{color:var(--navy)}
+.brc .bcard:nth-child(2) .addr,.brc .bcard:nth-child(2) .note,.brc .bcard:nth-child(2) h3,.brc .bcard:nth-child(2) .tl{color:#fff}
+.tags li{background:#ffffffc7;border:0;color:var(--navy)}
+.pond{background:var(--navy);color:#fff}
+.pond .kick{color:var(--zest)}
+.pond h2,.pond h3{color:#fff}
+.pond .sub,.steps p{color:#ffffffd9}
+.steps li{border-top:2px solid var(--zest)}
+.steps .n{color:var(--zest)}
+.split div{background:#fff;color:var(--navy)}
+.split b{color:var(--navy)}
+.plan{border:1.5px solid var(--bd);border-radius:22px}
+.plan.hl{background:var(--zest);color:var(--navy);border-color:var(--zest)}
+.plan.hl h3,.plan.hl .price,.plan.hl .price small,.plan.hl ul,.plan.hl li{color:var(--navy)}
+.plan.hl li::before{background:var(--navy)}
+.badge{background:var(--tango);color:#fff}
+.rv figure{border:1.5px solid var(--bd);border-top:10px solid var(--tango);border-radius:18px;background:var(--card)}
+.rv figure[data-b=ketintang]{border-top-color:var(--zest)}
+.rv figcaption{color:var(--mut)}.rv .st{color:var(--inky)}
+details,.faq,.rl{border-color:var(--bd3)}
+summary::after{background:linear-gradient(var(--inky),var(--inky)) center/14px 2px no-repeat,linear-gradient(var(--inky),var(--inky)) center/2px 14px no-repeat}
+footer{background:var(--foot);color:#fff}
+.flogo{color:#fff}.blurb,footer p{color:#ffffffc7}
+footer a,footer .lnk{color:#fff}
+footer h3{color:#fff}
+.fgrid>div:nth-child(2) h3::before,.fgrid>div:nth-child(3) h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px}
+.fgrid>div:nth-child(2) h3::before{background:var(--zest)}.fgrid>div:nth-child(3) h3::before{background:var(--tango)}
+.bot{border-top:1px solid #ffffff33;color:#ffffffb3}
+#sheet::backdrop{background:#080c26b3}
+.sum{border:0;border-radius:16px}
+.sum[data-loc=ketintang]{background:var(--zest)}.sum[data-loc=klampis]{background:var(--tango)}
+.sum .br,.sum .meta,.sum .note,.sum b,.sum .ic,.sum{color:var(--navy)}
+.sum[data-loc=klampis] .br,.sum[data-loc=klampis] .meta,.sum[data-loc=klampis] .note,.sum[data-loc=klampis] b,.sum[data-loc=klampis] .ic{color:#fff}
+.opt:has(input:checked){border-color:var(--inky);box-shadow:inset 0 0 0 1px var(--inky)}
+.opt input{accent-color:var(--inky)}
 </style>
 </head>
 <body>
@@ -551,7 +620,7 @@ const REVIEWS=[
 {n:'N*** G*****',s:5,b:'klampis',t:'I join pilates every Thursday morning. Love the class. The place is clean and comfortable, and you can come empty handed because mats and other equipment are provided.'},
 {n:'M***** S****',s:5,b:'klampis',t:'The teachers are really kind and patient, the place is nice, clean and air-conditioned, and it is close to home since it is in East Surabaya.'}
 ];
-{const sec=$('#reviews');if(REVIEWS.length){sec.hidden=false;$('#rvList').innerHTML=REVIEWS.map(r=>`<figure><div class="st" aria-label="${r.s} out of 5">${'★'.repeat(r.s)}</div><blockquote>${esc(r.t)}</blockquote><figcaption>${esc(r.n)} · ${BR[r.b]||''}</figcaption></figure>`).join('')}}
+{const sec=$('#reviews');if(REVIEWS.length){sec.hidden=false;$('#rvList').innerHTML=REVIEWS.map(r=>`<figure data-b="${r.b}"><div class="st" aria-label="${r.s} out of 5">${'★'.repeat(r.s)}</div><blockquote>${esc(r.t)}</blockquote><figcaption>${esc(r.n)} · ${BR[r.b]||''}</figcaption></figure>`).join('')}}
 const PLAN={
   drop:{n:'Drop-in',p:100000,c:0,d:'One visit, any class.'},
   p10:{n:'10-class pack',p:750000,c:10,w:91,d:'This class uses 1, leaving 9. Valid for 3 months.'}
@@ -620,7 +689,7 @@ function seat(c){
 const card=c=>`<article class="cl${isPast(c)?' past':''}${c.st==='off'?' off':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} min</small></div><div><h3>${esc(c.n)}</h3>${who(c)?`<p class="meta">${ic('i-p')}${esc(who(c))}</p>`:''}${seat(c)}</div>${rowBtn(c)}</article>`;
 function render(){
   $('#days').innerHTML=[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Today':i===1?'Tomorrow':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
-  document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
+  document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));$(".sched").dataset.loc=br;
   document.querySelectorAll('.brName').forEach(e=>e.textContent=BR[br]);
   const list=cls.filter(c=>c.br===br&&c.i===day);
   let h=(list.some(c=>c.prov)?'<p class="prov">Provisional schedule: it follows last week until the new announcement is out. It may change.</p>':'')+list.map(card).join('');
@@ -630,7 +699,7 @@ function render(){
   }
   $('#list').innerHTML=h;
   const nl=$('#nextList');
-  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c)&&c.st!=='off');return !c?`<div class="nx"><div><span class="nb">${BR[b]}</span><span class="nt">Latest schedule not out yet</span></div></div>`:`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Today':c.i===1?'Tomorrow':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(who(c))}</span></div>${rowBtn(c)}</div>`}).join('');
+  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c)&&c.st!=='off');return !c?`<div class="nx" data-loc="${b}"><div><span class="nb">${BR[b]}</span><span class="nt">Latest schedule not out yet</span></div></div>`:`<div class="nx" data-loc="${b}"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Today':c.i===1?'Tomorrow':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(who(c))}</span></div>${rowBtn(c)}</div>`}).join('');
 }
 const FAM=[['Yoga',/./],['Ashtanga',/ashtanga/i],['Aerial',/aerial/i],['Pilates',/pilates/i],['TRX',/trx/i]];
 const fam=n=>(FAM.slice(1).find(([,r])=>r.test(n))||FAM[0])[0];
@@ -643,7 +712,7 @@ for(const b in S){
   if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
 }
 
-const sum=c=>`<div class="sum"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} min${c.prov?'. Provisional schedule, may change':''}</span><b>${esc(c.n)}</b>${who(c)?`<span class="meta">${ic('i-p')}${esc(who(c))}</span>`:''}<span class="meta ${left(c)<=3?'acc':''}">${ic('i-g')}${c.st==='off'?'Cancelled':c.b>=c.cap?`Full, ${c.w} on waitlist`:seatTxt(c)}</span></div>`;
+const sum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} min${c.prov?'. Provisional schedule, may change':''}</span><b>${esc(c.n)}</b>${who(c)?`<span class="meta">${ic('i-p')}${esc(who(c))}</span>`:''}<span class="meta ${left(c)<=3?'acc':''}">${ic('i-g')}${c.st==='off'?'Cancelled':c.b>=c.cap?`Full, ${c.w} on waitlist`:seatTxt(c)}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
