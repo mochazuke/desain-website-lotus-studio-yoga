@@ -563,7 +563,7 @@ function rowBtn(c){
   return c.b>=c.cap?`<button class="btn ghost" type="button" data-b="${c.id}">Waitlist</button>`:`<button class="btn" type="button" data-b="${c.id}">Booking</button>`;
 }
 const atRisk=c=>c.b<MIN&&(c.s-Date.now())/36e5>=LOCK;
-function seatTxt(c){const l=left(c);return l<=0?`Penuh, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Available'}
+function seatTxt(c){const l=left(c);return l<=0?`Full, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Available'}
 function seat(c){
   const past=isPast(c),l=left(c);
   return `<p class="seat${past?' old':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${past?'Sudah selesai':seatTxt(c)}</p>`;
@@ -593,7 +593,7 @@ for(const b in T){
   if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
 }
 
-const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=c.cap?`Penuh, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
+const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=c.cap?`Full, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
