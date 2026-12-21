@@ -563,7 +563,7 @@ function rowBtn(c){
   return c.b>=c.cap?`<button class="btn ghost" type="button" data-b="${c.id}">Waitlist</button>`:`<button class="btn" type="button" data-b="${c.id}">Booking</button>`;
 }
 const atRisk=c=>c.b<MIN&&(c.s-Date.now())/36e5>=LOCK;
-function seatTxt(c){const l=left(c);return l<=0?`Penuh, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Masih ada tempat'}
+function seatTxt(c){const l=left(c);return l<=0?`Penuh, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Available'}
 function seat(c){
   const past=isPast(c),l=left(c);
   return `<p class="seat${past?' old':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${past?'Sudah selesai':seatTxt(c)}</p>`;
