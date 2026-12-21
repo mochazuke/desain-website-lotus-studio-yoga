@@ -286,7 +286,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Jadwal 7 hari</p>
     <h2>Kelas di <span class="brName">Ketintang</span></h2>
     <div class="seg" id="brs" role="group" aria-label="Pilih cabang"><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
-    <p class="note">Jadwal dari pengumuman studio untuk 21 sampai 27 Desember, diulang tiap minggu. Durasi dan jumlah peserta masih contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
+    <p class="note">Jadwal dari pengumuman studio untuk 21 sampai 27 Desember, diulang tiap minggu. Jumlah peserta masih contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
   </aside>
   <div>
     <div id="days" role="group" aria-label="Pilih hari"></div>
@@ -431,7 +431,7 @@ const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Brom
    Yang dibaca hanya baris hari (Senin sampai Minggu, atau Monday sampai Sunday, tanggal boleh ikut)
    dan baris kelas berformat "jam nama kelas - pengajar", misalnya 18.30 Vinyasa Yoga - Widuri.
    Baris lain dilewati. Jadwal diulang tiap minggu sampai teksnya diganti. */
-const DUR=60; // durasi kelas dalam menit, belum dikonfirmasi studio
+const DUR=60; // durasi semua kelas dalam menit, sudah dikonfirmasi studio
 const JADWAL={
 ketintang:`
 Senin,21/12/2026
