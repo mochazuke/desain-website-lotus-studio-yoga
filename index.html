@@ -187,7 +187,7 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 @media(max-width:900px){.plans.three{grid-template-columns:minmax(0,1fr);row-gap:34px}}
 @media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr);row-gap:34px}}
 
-.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:44px}.rv figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:16px;align-content:start}.rv .st{color:var(--bronze);letter-spacing:.2em;font-size:14px}.rv blockquote{margin:0;font:500 22px/1.35 var(--serif)}.rv figcaption{font-size:13px;color:var(--mut)}#reviews .deal{margin-top:32px}#reviews .deal a{margin-right:20px}.faq{margin-top:44px;max-width:780px;border-top:1px solid var(--line)}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}@media(max-width:960px){.rv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.rv{grid-template-columns:minmax(0,1fr)}}.rv figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:16px;align-content:start}.rv .st{color:var(--bronze);letter-spacing:.2em;font-size:14px}.rv blockquote{margin:0;font:500 22px/1.35 var(--serif)}.rv figcaption{font-size:13px;color:var(--mut)}#reviews .deal{margin-top:32px}#reviews .deal a{margin-right:20px}.faq{margin-top:44px;max-width:780px;border-top:1px solid var(--line)}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
 .rl{font:500 12px/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);margin:0;padding-bottom:18px;border-bottom:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
@@ -344,7 +344,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
   <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Reviews</p>
   <h2>What our members say</h2>
   <div class="rv" id="rvList"></div>
-  <p class="deal">From Google reviews. <a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+Ketintang%2C+Jl.+Ketintang+Baru+Selatan+I+Blok+F+No.+35%2C+Surabaya" target="_blank" rel="noopener">Ketintang</a> <a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+East+Surabaya%2C+Bromo+Swalayan%2C+Jl.+Klampis+Jaya%2C+Surabaya" target="_blank" rel="noopener">Klampis</a></p>
+  <p class="deal">Google rating: <b>5.0</b> at Ketintang (2 reviews) and <b>5.0</b> at Klampis (22 reviews). Translated from Indonesian, names hidden. Read on Google: <a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+Ketintang%2C+Jl.+Ketintang+Baru+Selatan+I+Blok+F+No.+35%2C+Surabaya" target="_blank" rel="noopener">Ketintang</a> <a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+East+Surabaya%2C+Bromo+Swalayan%2C+Jl.+Klampis+Jaya%2C+Surabaya" target="_blank" rel="noopener">Klampis</a></p>
 </div>
 </section>
 
@@ -572,7 +572,14 @@ for(const b in JADWAL){
 }
 /* Google reviews: paste real ones here, nothing shows until there is at least one.
    Format: {n:'First name',s:5,t:'Review text, copied as is',b:'ketintang'} */
-const REVIEWS=[];
+const REVIEWS=[
+{n:'A***** G*******',s:5,b:'ketintang',t:'A very professional yoga and pilates studio. The instructors are professional, friendly and kind. The facilities are complete and clean.'},
+{n:'N**** S***',s:5,b:'klampis',t:'The studio is cozy, clean and air-conditioned, and all the instructors are competent, patient and kind, so it feels really comfortable to do yoga here.'},
+{n:'S***** R*********',s:5,b:'klampis',t:'The studio is clean and all the coaches are really kind. They teach patiently and encourage us to try challenging yoga poses!'},
+{n:'R**** (R**)',s:5,b:'klampis',t:'Clean and aesthetic studio. The teachers are great, the classes are varied so you can try different things, and the price is very affordable.'},
+{n:'N*** G*****',s:5,b:'klampis',t:'I join pilates every Thursday morning. Love the class. The place is clean and comfortable, and you can come empty handed because mats and other equipment are provided.'},
+{n:'M***** S****',s:5,b:'klampis',t:'The teachers are really kind and patient, the place is nice, clean and air-conditioned, and it is close to home since it is in East Surabaya.'}
+];
 {const sec=$('#reviews');if(REVIEWS.length){sec.hidden=false;$('#rvList').innerHTML=REVIEWS.map(r=>`<figure><div class="st" aria-label="${r.s} out of 5">${'★'.repeat(r.s)}</div><blockquote>${esc(r.t)}</blockquote><figcaption>${esc(r.n)} · ${BR[r.b]||''}</figcaption></figure>`).join('')}}
 const PLAN={
   drop:{n:'Drop-in',p:100000,c:0,d:'One visit, any class.'},
