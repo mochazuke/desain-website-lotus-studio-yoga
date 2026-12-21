@@ -412,18 +412,19 @@ details.shut summary::after{transform:none}
 #cabang .sub{font-size:16px;margin-top:12px}
 }
 
-/* reviews: small square cards, one row on wide screens, swipe sideways elsewhere */
-.rv figure{aspect-ratio:1;padding:12px 13px;gap:6px;grid-template-rows:auto 1fr auto}
-.rv blockquote{font-size:14.5px;line-height:1.28}
-.rv .st{font-size:10px}
-.rv figcaption{font-size:11px;line-height:1.3}
-@media(min-width:1360px){.rv{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}}
-@media(max-width:1359px){
-.rv{display:flex;gap:10px;margin:24px calc(-1*max(5vw,20px)) 0;padding:2px max(5vw,20px) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.rv::-webkit-scrollbar{display:none}
-.rv figure{flex:0 0 205px;scroll-snap-align:start}
+/* reviews: square cards with readable text, one row on wide screens, swipe sideways elsewhere */
+.rv figure{aspect-ratio:1;padding:16px;gap:8px;grid-template-rows:auto 1fr auto}
+.rv blockquote{font:400 15px/1.45 var(--sans);color:var(--ink)}
+.rv .st{font-size:13px}
+.rv figcaption{font-size:13px;line-height:1.3}
+@media(min-width:1600px){.rv{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(1520px,90vw);margin-left:calc(50% - min(1520px,90vw)/2)}
+.rv figure{padding:14px}}
+@media(max-width:1599px){
+.rv{display:flex;gap:10px;margin:24px calc(-1*max(5vw,20px)) 0;padding:2px max(5vw,20px) 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.rv figure{flex:0 0 244px;scroll-snap-align:start}
 #reviews .deal{margin-top:12px;font-size:14px}
 }
+@media(max-width:1599px) and (hover:none){.rv{scrollbar-width:none}.rv::-webkit-scrollbar{display:none}}
 </style>
 </head>
 <body>
