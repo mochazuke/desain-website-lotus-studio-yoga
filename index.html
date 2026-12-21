@@ -428,6 +428,24 @@ details.shut summary::after{transform:none}
 #reviews .deal{margin-top:12px;font-size:14px}
 }
 @media(max-width:1599px) and (hover:none){.rv{scrollbar-width:none}.rv::-webkit-scrollbar{display:none}}
+
+/* class type filter */
+#days[hidden]{display:none}
+#kinds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px}
+#kinds::-webkit-scrollbar{display:none}
+#kinds button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--bd2);background:transparent;color:var(--inky);font:500 14px var(--sans);cursor:pointer;transition:background-color .25s,color .25s,transform .5s var(--ease)}
+#kinds button:active{transform:scale(.95)}
+#kinds [aria-pressed=true]{background:var(--inky);border-color:var(--inky);color:var(--onink)}
+#list .dayh{font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--inky);margin-top:8px}
+#list .dayh span{color:var(--mut);margin-left:10px}
+#list .dayh:first-of-type{margin-top:0}
+.tags li,.bd .tags li{padding:0}
+.tags button{position:relative;display:flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .5s var(--ease)}
+.tags button::after{content:"";position:absolute;inset:-4px -2px}
+.tags button i{font-style:normal;font-size:14px;opacity:.65}
+.tags button:active{transform:scale(.94)}
+@media(hover:hover){.tags button:hover{text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:760px){.tags button{min-height:32px;padding:0 10px}}
 </style>
 </head>
 <body>
@@ -467,6 +485,7 @@ details.shut summary::after{transform:none}
     <p class="note">Schedule comes from the studio announcement, posted every Sunday for the week ahead. Seat counts are samples. Demo mode: no payment or WhatsApp message is actually sent.</p>
   </aside>
   <div>
+    <div id="kinds" role="group" aria-label="Filter by class type"></div>
     <div id="days" role="group" aria-label="Choose day"></div>
     <div id="list" aria-live="polite"></div>
   </div>
@@ -772,7 +791,7 @@ let people={
   '628125550101':{name:'Nadia',pk:{ketintang:{cr:7,until:plus(54).getTime()}}},
   '628125550202':{name:'Bima',pk:{},v:1}
 };
-let bk={},day=0,cur=null,timer=0,changed=null;
+let bk={},day=0,cur=null,timer=0,changed=null,kind=null;
 const hashBr=()=>BR[location.hash.slice(1)]?location.hash.slice(1):null;
 let br=hashBr()||(BR[store.get()]?store.get():'ketintang');
 
@@ -819,9 +838,13 @@ function render(){
   dz.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
   document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));$('#brs').dataset.on=br;$(".sched").dataset.loc=br;
   document.querySelectorAll('.brName').forEach(e=>e.textContent=BR[br]);
-  const list=cls.filter(c=>c.br===br&&c.i===day);
-  let h=(list.some(c=>c.prov)?'<p class="prov">Provisional schedule: it follows last week until the new announcement is out. It may change.</p>':'')+list.map(card).join('');
-  if(!list.some(c=>!isPast(c))){
+  const kinds=FAM.map(([f])=>f).filter(f=>cls.some(c=>c.br===br&&!isPast(c)&&fam(c.n)===f));
+  if(kind&&!kinds.includes(kind))kind=null;
+  $('#kinds').innerHTML=['',...kinds].map(f=>`<button type="button" data-kind="${f}" aria-pressed="${f===(kind||'')}">${f||'All classes'}</button>`).join('');
+  dz.hidden=!!kind;
+  const list=kind?cls.filter(c=>c.br===br&&!isPast(c)&&fam(c.n)===kind).sort((a,b)=>a.s-b.s):cls.filter(c=>c.br===br&&c.i===day);
+  let h=(list.some(c=>c.prov)?'<p class="prov">Provisional schedule: it follows last week until the new announcement is out. It may change.</p>':'')+list.map((c,n)=>(kind&&(!n||list[n-1].i!==c.i)?`<p class="dayh">${c.i===0?'Today':c.i===1?'Tomorrow':DAY[c.s.getDay()]}<span>${c.s.getDate()} ${MON[c.s.getMonth()]}</span></p>`:'')+card(c)).join('');
+  if(!kind&&!list.some(c=>!isPast(c))){
     const nd=nextDay(day),when=i=>i===0?'today':i===1?'tomorrow':DAY[plus(i).getDay()],P=PUB[br],unpub=!P||iso(plus(day))>P.z||iso(plus(day))<P.a;
     h+=`<div class="empty"><p>${list.length?(list.every(c=>c.st==='off')?'All classes today are cancelled.':'All of today\'s classes are finished.'):unpub?`The schedule for ${dlong(plus(day))} is not out yet. New schedules usually come out on Sundays.`:`No classes at ${BR[br]} ${when(day)}.`}</p>${nd>=0?`<button class="btn ghost" type="button" data-d="${nd}">See ${when(nd)}</button>`:''}</div>`;
   }
@@ -833,7 +856,7 @@ function render(){
 /* move the location pill and the day tile under the selected button */
 function slide(inst){
   for(const [g,k] of [['#brs','.pill'],['#days','.ind']]){
-    const G=$(g),x=G&&G.querySelector(k),b=G&&G.querySelector('[aria-pressed=true]');if(!x||!b)continue;
+    const G=$(g),x=G&&G.querySelector(k),b=G&&G.querySelector('[aria-pressed=true]');if(!x||!b||!b.offsetWidth)continue;
     const q=inst||!x.style.width;
     if(q)x.style.transition='none';
     x.style.width=b.offsetWidth+'px';x.style.height=b.offsetHeight+'px';x.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
@@ -848,8 +871,8 @@ for(const b in S){
   if(P){const z=new Date(P.z+'T00:00'),from=iso(new Date(z.getFullYear(),z.getMonth(),z.getDate()-6));
     for(const k in S[b])if(k>=from&&k<=P.z)for(const x of S[b][k])if(x[4]!=='off'){tot++;cnt[fam(x[2])]=(cnt[fam(x[2])]||0)+1}}
   const ct=document.querySelector(`[data-count="${b}"]`),tg=document.querySelector(`[data-tags="${b}"]`);
-  if(ct)ct.textContent=tot?`${tot} classes in the latest schedule:`:'Schedule not out yet.';
-  if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
+  if(ct)ct.textContent=tot?`${tot} classes in the latest schedule. Tap a type to see the times:`:'Schedule not out yet.';
+  if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li><button type="button" data-kind="${f}" data-kbr="${b}" aria-label="See ${f} classes at ${BR[b]}">${f} <b>${cnt[f]}</b><i aria-hidden="true">›</i></button></li>`).join('');
 }
 
 const sum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} min${c.prov?'. Provisional schedule, may change':''}</span><b>${esc(c.n)}</b>${who(c)?`<span class="meta">${ic('i-p')}${esc(who(c))}</span>`:''}<span class="meta ${left(c)<=3?'acc':''}">${ic('i-g')}${c.st==='off'?'Cancelled':c.b>=c.cap?`Full, ${c.w} on waitlist`:seatTxt(c)}</span></div>`;
@@ -1022,8 +1045,15 @@ document.addEventListener('click',e=>{
   if(fd){if(menu.open)shut(menu);openFind();return}
   const b=e.target.closest('[data-b]');
   if(b){open(cls.find(c=>c.id===b.dataset.b));return}
+  const k=e.target.closest('[data-kind]');
+  if(k){
+    const from=k.dataset.kbr;kind=k.dataset.kind||null;
+    if(from){br=from;store.set(br)}
+    render();animList(0,16);
+    if(from)$('#jadwal').scrollIntoView();else $(`#kinds [data-kind="${kind||''}"]`)?.focus();
+    return}
   const g=e.target.closest('[data-go]');
-  if(g){e.preventDefault();setBr(g.dataset.go);$('#jadwal').scrollIntoView();return}
+  if(g){e.preventDefault();kind=null;setBr(g.dataset.go);$('#jadwal').scrollIntoView();return}
   const r=e.target.closest('[data-br]');
   if(r){setBr(r.dataset.br);return}
   const d=e.target.closest('[data-d]');
