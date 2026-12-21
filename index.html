@@ -6,7 +6,7 @@
 <title>Lotus Studio</title>
 <meta name="description" content="Lotus Studio, studio yoga di Ketintang dan Klampis, Surabaya. Kelas harian untuk semua level, booking cukup pakai nomor WhatsApp.">
 <meta name="theme-color" content="#1c2a23">
-<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua cabang, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero hijau tua dengan panel kelas terdekat di dua cabang, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua cabang berisi alamat dan jumlah kelas per jenis (yoga, aerial, pilates, wheel yoga, TRX), pita gelap tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, aturan studio dan usulan dalam dua kolom akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, tamu bayar QRIS, kelas penuh masuk waitlist. Warna krem, hijau daun, dan emas, huruf serif seperti logo.">
+<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua cabang, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero hijau tua dengan panel kelas terdekat di dua cabang, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua cabang berisi alamat dan jumlah kelas per jenis (yoga, aerial, pilates, wheel yoga, TRX), pita gelap tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, aturan studio dan usulan dalam dua kolom akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, tamu transfer ke rekening pemilik, kelas penuh masuk waitlist. Warna krem, hijau daun, dan emas, huruf serif seperti logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -239,8 +239,12 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 .demo{font-size:14px;color:var(--mut);background:var(--soft);padding:12px 14px;border-radius:14px}
 .demo b{color:var(--ink);font-weight:500;white-space:nowrap}
 .err{color:light-dark(#9b2c1f,#ff9b8a);font-size:14px}
-.qr{background:#fff;padding:16px;border-radius:18px;width:min(230px,100%);justify-self:center;box-shadow:0 0 0 1px var(--line)}
-.qr svg{display:block;width:100%;height:auto}
+.rek{display:grid;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.rek>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid var(--line)}
+.rek>div:first-child{border-top:0}
+.rek span{font-size:13px;color:var(--mut)}
+.rek b{font:500 19px/1.3 var(--sans);font-variant-numeric:tabular-nums;display:block}
+.rek button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
 .c{text-align:center}
 .hold{text-align:center;font-size:17px}.hold b{font:500 24px var(--sans);color:var(--warn);font-variant-numeric:tabular-nums}
 .tk{border:1px dashed var(--mut);border-radius:20px;padding:18px;display:grid;gap:4px;background:var(--card)}
@@ -334,8 +338,8 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
   <p class="sub">Kelas dipilih dulu, identitas belakangan. Member dan tamu lewat pintu yang sama.</p>
   <ol class="steps">
     <li><span class="n">01</span><h3>Pilih kelas</h3><p>Pilih cabang, hari, dan jam. Sisa tempat kelihatan langsung, tanpa login.</p></li>
-    <li><span class="n">02</span><h3>Ketik nomor WhatsApp</h3><div class="split"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><div><b>Tamu</b>Pilih drop-in atau paket, bayar QRIS. Tempat ditahan 15 menit.</div></div></li>
-    <li><span class="n">03</span><h3>Datang</h3><p>Tiket langsung masuk ke WhatsApp. Pengingat datang 3 jam sebelum kelas, sekaligus memastikan kelasnya jalan. Sebut namamu di meja depan.</p></li>
+    <li><span class="n">02</span><h3>Ketik nomor WhatsApp</h3><div class="split"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><div><b>Tamu</b>Pilih drop-in atau paket, lalu transfer ke rekening Lotus. Tempat ditahan 60 menit, sampai pemilik mengonfirmasi.</div></div></li>
+    <li><span class="n">03</span><h3>Datang</h3><p>Tiket langsung masuk ke WhatsApp. Pengingat datang 3 jam sebelum kelas, sekaligus memastikan kelasnya jalan. Datang saja ke cabangnya.</p></li>
   </ol>
 </div>
 </section>
@@ -351,7 +355,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     <a class="btn" href="#jadwal">Pilih kelas</a>
   </div>
   <div class="plans">
-    <div class="plan"><h3>Drop-in</h3><p class="price"><small>Rp</small>150.000</p><ul><li>1 kelas, jenis apa saja</li><li>Bayar QRIS saat booking</li></ul></div>
+    <div class="plan"><h3>Drop-in</h3><p class="price"><small>Rp</small>150.000</p><ul><li>1 kelas, jenis apa saja</li><li>Transfer saat booking</li></ul></div>
     <div class="plan"><h3>Paket 5 kelas</h3><p class="price"><small>Rp</small>650.000</p><ul><li>Rp 130.000 per kelas</li><li>Berlaku 6 minggu</li></ul></div>
     <div class="plan hl"><span class="badge">Hemat Rp 30.000 per kelas</span><h3>Paket 10 kelas</h3><p class="price"><small>Rp</small>1.200.000</p><ul><li>Rp 120.000 per kelas</li><li>Berlaku 3 bulan</li></ul></div>
     <div class="plan"><h3>Unlimited</h3><p class="price"><small>Rp</small>1.400.000</p><ul><li>Kelas sepuasnya</li><li>Berlaku 30 hari</li></ul></div>
@@ -374,10 +378,10 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     </div>
     <div>
       <p class="rl">Usulan, belum diputuskan</p>
-      <details><summary>Kelas penuh? Masuk waitlist</summary><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Tamu baru bayar setelah dapat tempat, link bayarnya berlaku 30 menit.</p></details>
+      <details><summary>Kelas penuh? Masuk waitlist</summary><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Tamu baru bayar setelah dapat tempat, info transfernya dikirim saat itu dan berlaku 30 menit.</p></details>
       <details><summary>Kalau kelas dibatalkan</summary><p>Semua peserta dapat WhatsApp, kredit atau pembayaran kembali penuh tanpa perlu diminta.</p></details>
       <details><summary>Tamu drop-in yang batal</summary><p>Pembayarannya jadi 1 kredit yang berlaku 30 hari, dengan batas batal yang sama: 2 jam sebelum kelas.</p></details>
-      <details><summary>Datang langsung tetap boleh</summary><p>Selama masih ada tempat. Sebut nomor WhatsApp di meja depan dan bayar QRIS; nomormu langsung tercatat untuk booking berikutnya.</p></details>
+      <details><summary>Transfer dikonfirmasi manual</summary><p>Studio tidak punya resepsionis, jadi pemilik mengecek transfer lalu mengonfirmasi lewat WhatsApp. Tempatmu ditahan 60 menit sambil menunggu.</p></details>
     </div>
   </div>
 </div>
@@ -425,6 +429,8 @@ const rp=n=>'Rp '+n.toLocaleString('id-ID');
 const hm=d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
 const dlong=d=>`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
 const dshort=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
+const REK={bank:'BCA',no:'000 000 0000',an:'Nama pemilik Lotus (contoh)'}; // ganti dengan rekening pemilik
+const HOLD=3600; // detik tempat ditahan menunggu transfer, usulan
 const BR={ketintang:'Ketintang',klampis:'Klampis'};
 const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Bromo Swalayan lantai 2, Jl. Klampis Jaya'};
 /* Jadwal tiap cabang. Tempel pengumuman WhatsApp dari studio di antara dua tanda ` di bawah.
@@ -559,7 +565,7 @@ function seedDemo(n){
 
 function rowBtn(c){
   const m=bk[c.id];
-  if(m)return `<button class="btn mine" type="button" data-b="${c.id}">${m.st==='in'?'Terdaftar':'Waitlist ke-'+m.pos}</button>`;
+  if(m)return `<button class="btn mine" type="button" data-b="${c.id}">${m.st==='in'?(m.pend?'Menunggu':'Terdaftar'):'Waitlist ke-'+m.pos}</button>`;
   if(isPast(c))return '';
   return c.b>=CAP?`<button class="btn ghost" type="button" data-b="${c.id}">Waitlist</button>`:`<button class="btn" type="button" data-b="${c.id}">Booking</button>`;
 }
@@ -618,33 +624,34 @@ const V={
     <p class="big">${p?`Halo lagi, ${esc(p.name)}.`:'Pertama kali ke Lotus?'}</p>
     <form id="fg" class="g" novalidate>
       ${p?'':`<label class="f" for="f-name">Nama panggilan</label><input id="f-name" type="text" autocomplete="given-name" value="${esc(cur.name)}"><p class="err" id="nerr" hidden>Tulis namamu dulu, supaya kami tahu siapa yang datang.</p>`}
-      ${full?`<p>Kelas ini penuh. Masuk waitlist gratis di urutan ke-${c.w+1}. Kalau ada yang batal, link bayar dikirim ke WhatsApp dan berlaku 30 menit.</p><button class="btn wide">Masuk waitlist</button>`
+      ${full?`<p>Kelas ini penuh. Masuk waitlist gratis di urutan ke-${c.w+1}. Kalau ada yang batal, info transfer dikirim ke WhatsApp dan tempatnya ditahan 30 menit.</p><button class="btn wide">Masuk waitlist</button>`
       :`<fieldset class="g"><legend class="f">${p?'Kredit kamu sudah habis. Pilih cara bayar':'Pilih cara bayar'}</legend>
         ${opts.map(k=>`<label class="opt" for="p-${k}"><input type="radio" name="plan" id="p-${k}" value="${k}"${k===cur.plan?' checked':''}><span>${PLAN[k].n}</span><b>${rp(PLAN[k].p)}</b><small>${PLAN[k].d}</small></label>`).join('')}
       </fieldset>
-      <button class="btn wide" id="paybtn">Bayar ${rp(PLAN[cur.plan].p)}</button>`}
+      <button class="btn wide" id="paybtn">Lanjut, ${rp(PLAN[cur.plan].p)}</button>`}
     </form>
     <button class="link" type="button" data-a="back">Ganti nomor</button>`},
   pay:()=>{const pl=PLAN[cur.plan];
-    return `<p class="big">Scan QRIS</p>
-    <p>Total <b>${rp(pl.p)}</b> untuk ${pl.n.toLowerCase()}. Bisa dari aplikasi bank atau e-wallet apa saja.</p>
-    <div class="qr">${qr(cur.ph+cur.plan)}</div>
-    <p class="note c">QR contoh, tidak bisa dipindai.</p>
-    <p class="hold">Tempatmu ditahan <b id="cd">15:00</b></p>
-    <button class="btn wide" type="button" data-a="paid">Saya sudah bayar</button>
-    <p class="note">Di sistem sungguhan, langkah ini lanjut sendiri begitu pembayaran masuk lewat payment gateway.</p>
+    return `<p class="big">Transfer ke rekening Lotus</p>
+    <div class="rek">
+      <div><div><span>${REK.bank} atas nama ${esc(REK.an)}</span><b>${REK.no}</b></div><button type="button" data-copy="${REK.no.replace(/\D/g,'')}">Salin</button></div>
+      <div><div><span>Jumlah, untuk ${pl.n.toLowerCase()}</span><b>${rp(pl.p)}</b></div><button type="button" data-copy="${pl.p}">Salin</button></div>
+    </div>
+    <p class="note">Rekening dan nomor di atas contoh. Setelah transfer, pemilik Lotus mengecek dan mengonfirmasi lewat WhatsApp ke nomor ${fmtPh(cur.ph)}.</p>
+    <p class="hold">Tempatmu ditahan <b id="cd">60:00</b></p>
+    <button class="btn wide" type="button" data-a="paid">Saya sudah transfer</button>
     <button class="link" type="button" data-a="guest">Kembali</button>`},
-  expired:()=>`<p class="big">Waktu bayar habis.</p><p>Tempatnya kami lepas lagi supaya bisa dipakai orang lain. Kalau masih ada yang kosong, kamu bisa coba lagi.</p><button class="btn wide" type="button" data-a="guest">Coba lagi</button>`,
+  expired:()=>`<p class="big">Waktu transfer habis.</p><p>Tempatnya kami lepas lagi supaya bisa dipakai orang lain. Kalau masih ada yang kosong, kamu bisa coba lagi.</p><button class="btn wide" type="button" data-a="guest">Coba lagi</button>`,
   done:()=>{const c=cur.c,m=bk[c.id],p=people[m.ph];let info;
-    if(m.st==='wait')info='Kalau ada yang batal, kamu otomatis naik dan langsung dapat WhatsApp.'+(m.how==='cr'?' Kredit baru terpotong saat itu.':' Link bayarnya berlaku 30 menit.');
+    if(m.st==='wait')info='Kalau ada yang batal, kamu otomatis naik dan langsung dapat WhatsApp.'+(m.how==='cr'?' Kredit baru terpotong saat itu.':' Info transfernya dikirim saat itu, tempatnya ditahan 30 menit.');
     else if(m.how==='cr')info=`1 kredit terpakai, sisa ${p.cr}.`;
-    else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif: sisa ${p.cr} kredit, berlaku sampai ${dshort(new Date(p.until))}. Booking berikutnya cukup ketik nomor.`;
-    else info=`Pembayaran ${rp(PLAN[m.how].p)} diterima. Nomormu sudah tercatat, jadi booking berikutnya lebih cepat.`;
-    return `<p class="big">${m.st==='in'?'Kamu terdaftar.':`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
+    else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif setelah transfer dikonfirmasi: ${p.cr} kredit tersisa, berlaku sampai ${dshort(new Date(p.until))}. Booking berikutnya cukup ketik nomor.`;
+    else info=`Transfer ${rp(PLAN[m.how].p)} sedang dicek pemilik Lotus. Nomormu sudah tercatat, jadi booking berikutnya lebih cepat.`;
+    return `<p class="big">${m.st==='in'?(m.pend?'Menunggu konfirmasi.':'Kamu terdaftar.'):`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${mins(c)} menit bersama ${esc(c.te)}</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
     ${m.st==='in'&&atRisk(c)?`<p class="note">Kelas ini jalan kalau minimal ${MIN} peserta. Kalau sampai ${LOCK} jam sebelum mulai masih kurang, pengajar bisa membatalkannya dan kamu dikabari lewat WhatsApp.</p>`:''}
-    <p class="note">Tiket dan link batal kami kirim ke WhatsApp. Kalau berhalangan, batalkan paling lambat ${CUT} jam sebelum kelas. Pengingat datang 3 jam sebelumnya, lengkap dengan alamat cabang ${BR[c.br]}.</p>
+    <p class="note">${m.pend?'Tempatmu ditahan sampai transfer dikonfirmasi, biasanya lewat WhatsApp. ':''}Tiket dan link batal kami kirim ke WhatsApp. Kalau berhalangan, batalkan paling lambat ${CUT} jam sebelum kelas. Pengingat datang 3 jam sebelumnya, lengkap dengan alamat cabang ${BR[c.br]}.</p>
     <button class="btn wide" type="button" data-a="close">Selesai</button>`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Keluar dari waitlist tidak ada biayanya.';
@@ -673,18 +680,10 @@ const V={
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Tutup</button>`
 };
 
-function qr(seed){
-  let r=hash(seed)||1;const rnd=()=>(r=(Math.imul(r,1664525)+1013904223)>>>0)/4294967296;
-  const fz=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);let s='';
-  for(let y=0;y<25;y++)for(let x=0;x<25;x++)if(!fz(x,y)&&rnd()<.48)s+=`M${x} ${y}h1v1h-1z`;
-  const f=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
-  return `<svg viewBox="-1 -1 27 27" role="img" aria-label="Kode QR pembayaran contoh" shape-rendering="crispEdges"><path fill="#111" fill-rule="evenodd" d="${s}${f(0,0)}${f(18,0)}${f(0,18)}"/></svg>`;
-}
-
 const dlg=$('#sheet'),sb=$('#sb');
 function go(step){
   clearInterval(timer);cur.step=step;sb.innerHTML=V[step]();
-  if(step==='pay'){let t=900;timer=setInterval(()=>{t--;const el=$('#cd');if(!el){clearInterval(timer);return}el.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(t<=0)go('expired')},1000)}
+  if(step==='pay'){let t=HOLD;timer=setInterval(()=>{t--;const el=$('#cd');if(!el){clearInterval(timer);return}el.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(t<=0)go('expired')},1000)}
   const f=sb.querySelector('input[type=tel],input[type=text]');
   if(f&&matchMedia('(min-width:601px)').matches)f.focus();
   dlg.scrollTop=0;
@@ -754,9 +753,11 @@ sb.addEventListener('input',e=>{
   if(e.target.id==='f-find')$('#ferr').hidden=true;
 });
 sb.addEventListener('change',e=>{
-  if(e.target.name==='plan'){cur.plan=e.target.value;$('#paybtn').textContent='Bayar '+rp(PLAN[cur.plan].p)}
+  if(e.target.name==='plan'){cur.plan=e.target.value;$('#paybtn').textContent='Lanjut, '+rp(PLAN[cur.plan].p)}
 });
 sb.addEventListener('click',e=>{
+  const cp=e.target.closest('[data-copy]');
+  if(cp){try{navigator.clipboard.writeText(cp.dataset.copy)}catch(_){}cp.textContent='Tersalin';setTimeout(()=>cp.textContent='Salin',1600);return}
   const pk=e.target.closest('[data-pick]');
   if(pk){cur.c=cls.find(c=>c.id===pk.dataset.pick);go('mine');return}
   const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
@@ -772,7 +773,7 @@ sb.addEventListener('click',e=>{
     const pl=PLAN[cur.plan],q=people[cur.ph]||(people[cur.ph]={name:cur.name,cr:0,v:0});
     q.v=(q.v||0)+1;
     if(pl.c){q.cr+=pl.c-1;q.until=plus(pl.w).getTime()}
-    c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan};go('done');
+    c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};go('done');
   }
   else if(a==='cancel'){
     const m=bk[c.id],q=people[m.ph],h=(c.s-Date.now())/36e5;
