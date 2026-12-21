@@ -11,10 +11,9 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111917);--ink:light-dark(#1d2a27,#edf1ef);--mut:light-dark(#5a6864,#a6b3af);
---line:light-dark(#ece5e7,#27322f);--field:light-dark(#f7d8df,#25161f);--soft:light-dark(#fdf1f4,#1c1519);
---pond:light-dark(#163d35,#0c2420);--acc:light-dark(#b3175a,#ff86ad);--accInk:light-dark(#ffffff,#2a0b18);
---sun:light-dark(#fdedf1,#36222f);--rip:light-dark(#fbe6eb,#3a2633);
---leaf:light-dark(#2d6a56,#2b6150);--leafL:light-dark(#5a9c84,#4a8a74);--leafD:light-dark(#1d4b3d,#0f2b23);--leafF:light-dark(#a3cbb9,#2a4a40);--sh:light-dark(#e4a9b8,#170c13)}
+--line:light-dark(#e6e9e8,#27322f);--field:light-dark(#ffffff,#111917);--soft:light-dark(#f4f6f5,#1a2321);
+--pond:light-dark(#163d35,#0c2420);--acc:light-dark(#163d35,#e8f3ee);--accInk:light-dark(#ffffff,#0c2420);
+--leaf:light-dark(#2d6a56,#2b6150);--leafL:light-dark(#5a9c84,#4a8a74);--leafD:light-dark(#1d4b3d,#0f2b23);--leafF:light-dark(#a3cbb9,#2a4a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -33,7 +32,7 @@ img,svg{max-width:100%}
 .acc{color:var(--acc)}
 .g{display:grid;gap:12px}
 
-header{position:sticky;top:0;z-index:5;background:var(--field);padding-inline:max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:var(--field);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav{display:flex;align-items:center;gap:24px;min-height:68px;max-width:1240px;margin-inline:auto}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-height:44px}
 .logo .mark{height:30px;width:auto;display:block}
@@ -53,16 +52,15 @@ nav{display:flex;align-items:center;gap:24px;min-height:68px;max-width:1240px;ma
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .hero{background:var(--field);padding-top:clamp(12px,2vw,28px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(16px,4vw,56px);align-items:end}
-.txt{display:grid;gap:24px;align-self:center;padding-bottom:clamp(32px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.txt{display:grid;gap:24px;max-width:640px;padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px)}
 .lead{font-size:clamp(17px,1.6vw,19px);max-width:30em;text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-#next{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:16px 18px;background:var(--bg);border-radius:18px;max-width:470px}
+#next{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:16px 18px;background:var(--soft);border-radius:18px;max-width:470px}
 #next strong{font-weight:500;flex:1 1 220px}
 #next .note{flex-basis:100%}
 #next .btn{min-height:44px;padding:0 18px}
-.art svg{display:block;width:100%;height:auto;max-height:min(68vh,560px)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.txt{padding-bottom:0}.art svg{max-height:320px;margin-inline:auto}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
 .head p{max-width:34em}
@@ -96,12 +94,12 @@ nav{display:flex;align-items:center;gap:24px;min-height:68px;max-width:1240px;ma
 .flow{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;position:relative}
 .flow::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:#ffffff2e}
 .flow li{position:relative;padding-top:38px;display:grid;gap:8px;align-content:start}
-.flow li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#ff9fbd;box-shadow:0 0 0 6px var(--pond)}
+.flow li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#e8f3ee;box-shadow:0 0 0 6px var(--pond)}
 .flow h3{font-size:22px;font-weight:400}
 .flow p{color:#c3d5ce;font-size:15px}
 .fork{display:grid;gap:8px}
 .fork div{padding:12px 14px;border-radius:14px;background:#ffffff12}
-.fork b{display:block;color:#ff9fbd;font-weight:600;margin-bottom:2px}
+.fork b{display:block;color:#e8f3ee;font-weight:600;margin-bottom:2px}
 .fork span{font-size:13px;color:#9fb8b0;padding-left:14px}
 @media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr);gap:30px}.flow::before{top:0;bottom:0;left:7px;width:2px;height:auto;right:auto}.flow li{padding:0 0 0 44px}.fork{max-width:460px}}
 
@@ -123,7 +121,7 @@ footer{background:var(--pond);color:#eef4f1}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:28px}
 footer p{color:#c3d5ce}
 footer h3{margin-bottom:8px;font-size:18px}
-footer a{color:#ff9fbd;text-underline-offset:3px}
+footer a{color:#e8f3ee;text-underline-offset:3px}
 footer .note{color:#9fb8b0;grid-column:1/-1}
 
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100%);max-width:100%;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink);box-shadow:-24px 0 64px #0000002e;overflow:auto}
@@ -175,42 +173,6 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:0}
     <p class="lead">Dua ruang tenang di Ketintang dan Klampis. Baru pertama kali menggelar matras atau sudah bertahun-tahun berlatih, ada kelas yang pas buatmu.</p>
     <div class="cta"><a class="btn" href="#ketintang" data-go="ketintang">Jadwal Ketintang</a><a class="btn" href="#klampis" data-go="klampis">Jadwal Klampis</a></div>
     <div id="next"></div>
-  </div>
-  <div class="art">
-  <svg viewBox="0 0 640 520" role="img" aria-label="Bunga teratai mekar di atas daun, mengapung di kolam">
-    <defs>
-      <linearGradient id="gf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0507c"/><stop offset="1" stop-color="#fff2f5"/></linearGradient>
-      <linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b52f5c"/><stop offset="1" stop-color="#f6b6c8"/></linearGradient>
-      <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#d9a43c"/></linearGradient>
-      <g id="pf"><path d="M0 0C-36-44-30-122 0-168C30-122 36-44 0 0Z" fill="url(#gf)"/><path d="M0 0C8-50 10-118 0-168C30-122 36-44 0 0Z" fill="#9c1d4a" opacity=".2"/><path d="M-3-8C-30-50-26-116 0-163" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/></g>
-      <g id="pb"><path d="M0 0C-36-44-30-122 0-168C30-122 36-44 0 0Z" fill="url(#gb)"/><path d="M0 0C8-50 10-118 0-168C30-122 36-44 0 0Z" fill="#6e0f31" opacity=".22"/><path d="M-3-8C-30-50-26-116 0-163" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"/></g>
-      <path id="pp" d="M0 0L166-9A170 40 0 1 0 158 15Z"/>
-    </defs>
-    <circle cx="360" cy="222" r="160" style="fill:var(--sun)"/>
-    <g fill="none" style="stroke:var(--rip)" stroke-width="2"><ellipse cx="330" cy="458" rx="300" ry="50"/><ellipse cx="330" cy="458" rx="236" ry="38"/><ellipse cx="96" cy="414" rx="90" ry="14"/></g>
-    <use href="#pp" transform="translate(84 410) scale(.42)" style="fill:var(--leafF)"/>
-    <use href="#pp" transform="translate(578 428) scale(-.38 .38)" style="fill:var(--leafF)"/>
-    <path d="M128 492C119 432 128 372 118 320" fill="none" style="stroke:var(--leaf)" stroke-width="5" stroke-linecap="round"/>
-    <use href="#pb" transform="translate(118 326) rotate(-7) scale(.38 .52)"/>
-    <use href="#pf" transform="translate(119 326) rotate(9) scale(.3 .47)"/>
-    <g transform="translate(330 446)">
-      <ellipse cx="10" cy="13" rx="172" ry="40" style="fill:var(--sh)" opacity=".8"/>
-      <use href="#pp" style="fill:var(--leaf)"/>
-      <path d="M-150-19A170 40 0 0 1 120-28" fill="none" style="stroke:var(--leafL)" stroke-width="3"/>
-      <path d="M0 0L-118-28M0 0L-164 6M0 0L-84 36M0 0L72 36M0 0L118-28" style="stroke:var(--leafD)" stroke-width="1.5" opacity=".45"/>
-    </g>
-    <ellipse cx="350" cy="444" rx="104" ry="12" style="fill:var(--leafD)" opacity=".5"/>
-    <g transform="translate(330 432)">
-      <use href="#pb" transform="rotate(-70) scale(.85)"/><use href="#pb" transform="rotate(70) scale(.85)"/>
-      <use href="#pb" transform="rotate(-40)"/><use href="#pb" transform="rotate(40)"/>
-      <use href="#pb" transform="rotate(-12) scale(1.05)"/><use href="#pb" transform="rotate(12) scale(1.05)"/>
-      <ellipse cx="0" cy="-92" rx="26" ry="10" fill="url(#gp)"/>
-      <use href="#pf" transform="rotate(-58) scale(.75)"/><use href="#pf" transform="rotate(58) scale(.75)"/>
-      <use href="#pf" transform="rotate(-24) scale(.95)"/><use href="#pf" transform="rotate(24) scale(.95)"/>
-      <use href="#pf" transform="rotate(-86) scale(.6)"/><use href="#pf" transform="rotate(86) scale(.6)"/>
-    </g>
-    <use href="#pp" transform="translate(170 498) rotate(176) scale(.6)" style="fill:var(--leaf)"/>
-  </svg>
   </div>
 </div>
 </section>
