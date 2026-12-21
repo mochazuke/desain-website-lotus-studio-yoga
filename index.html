@@ -122,6 +122,7 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .seat::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .seat.low{color:var(--warn)}.seat.low::before{background:var(--warn)}
 .seat.min{color:var(--bronze)}.seat.min::before{background:none;box-shadow:inset 0 0 0 1.5px var(--bronze)}
+.prov{font-size:14px;color:var(--mut);background:var(--soft);padding:12px 16px;border-radius:14px;margin-bottom:14px}
 .seat.off{color:var(--warn)}.seat.off::before{background:var(--warn)}
 .cl.off h3{text-decoration:line-through;text-decoration-thickness:1px}.cl.off .tm{opacity:.55}
 .seat.full,.seat.old{color:var(--mut)}.seat.full::before,.seat.old::before{background:var(--mut)}
@@ -436,6 +437,9 @@ const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Brom
    Perubahan satu kelas ditulis di baris yang sama:
      18.30 Mat Pilates - Rosa (ganti Natalie)   pengajar diganti, peserta boleh batal tanpa potongan
      18.30 Mat Pilates - OFF                    kelas batal, tombol booking hilang */
+// true: tanggal setelah pengumuman terakhir sementara mengulang minggu terakhir, ditandai di halaman.
+// false: tanggal itu tampil "belum terbit".
+const ULANG=true;
 const DUR=60; // durasi semua kelas dalam menit, sudah dikonfirmasi studio
 const JADWAL={
 ketintang:`
@@ -542,12 +546,17 @@ const isPast=c=>c.s<=Date.now();
 const cls=[];
 for(const br in S)for(let i=0;i<7;i++){
   const d=plus(i);
-  for(const [t,m,n,te,st,was] of S[br][iso(d)]||[]){
+  const k=iso(d),P=PUB[br];let rows=S[br][k],prov=false;
+  if(!rows&&ULANG&&P&&k>P.z){
+    const z=new Date(P.z+'T00:00'),o=new Date(d);o.setDate(o.getDate()-7*Math.ceil(Math.round((d-z)/864e5)/7));
+    rows=(S[br][iso(o)]||[]).filter(r=>r[4]!=='off').map(r=>[r[0],r[1],r[2],r[5]||r[3],'ok','']);prov=true;
+  }
+  for(const [t,m,n,te,st,was] of rows||[]){
     const [H,M]=t.split(':').map(Number);
     const s=new Date(d);s.setHours(H,M,0,0);
     const h=hash(br+d.toDateString()+t);
     const cap=CAPS[br],b=st==='off'?0:1+h%cap;
-    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,st,was,cap,b,w:b>=cap?1+h%3:0});
+    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,st,was,prov,cap,b,w:b>=cap?1+h%3:0});
   }
 }
 for(const br in S){const y=cls.find(c=>c.br===br&&/aerial/i.test(c.n)&&!isPast(c)&&c.st!=='off');if(y){y.b=y.cap;y.w=Math.max(y.w,2)}}
@@ -594,7 +603,7 @@ function render(){
   document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
   document.querySelectorAll('.brName').forEach(e=>e.textContent=BR[br]);
   const list=cls.filter(c=>c.br===br&&c.i===day);
-  let h=list.map(card).join('');
+  let h=(list.some(c=>c.prov)?'<p class="prov">Jadwal sementara: mengikuti minggu sebelumnya sampai pengumuman baru keluar. Bisa berubah.</p>':'')+list.map(card).join('');
   if(!list.some(c=>!isPast(c))){
     const nd=nextDay(day),when=i=>i===0?'hari ini':i===1?'besok':'hari '+DAY[plus(i).getDay()],P=PUB[br],unpub=!P||iso(plus(day))>P.z||iso(plus(day))<P.a;
     h+=`<div class="empty"><p>${list.length?(list.every(c=>c.st==='off')?'Semua kelas di hari ini dibatalkan.':'Kelas hari ini sudah selesai semua.'):unpub?`Jadwal ${dlong(plus(day))} belum terbit. Jadwal baru biasanya keluar hari Minggu.`:`Tidak ada kelas di ${BR[br]} ${when(day)}.`}</p>${nd>=0?`<button class="btn ghost" type="button" data-d="${nd}">Lihat ${when(nd).replace('hari ','')}</button>`:''}</div>`;
@@ -614,7 +623,7 @@ for(const b in S){
   if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
 }
 
-const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b>${who(c)?`<span>${esc(who(c))}</span>`:''}<span class="${left(c)<=3?'acc':''}">${c.st==='off'?'Dibatalkan':c.b>=c.cap?`Full, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
+const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit${c.prov?'. Jadwal sementara, bisa berubah':''}</span><b>${esc(c.n)}</b>${who(c)?`<span>${esc(who(c))}</span>`:''}<span class="${left(c)<=3?'acc':''}">${c.st==='off'?'Dibatalkan':c.b>=c.cap?`Full, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
@@ -809,9 +818,9 @@ addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').
 addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Pengajar:c.te,Durasi:mins(c)+' menit',Status:isPast(c)?'Sudah selesai':seatTxt(c),Catatan:c.st==='sub'?'Pengganti '+c.was:''}))));
 
 const hot=self.claude?.hot;
-hot?.snapshot?.(()=>({k:'v6'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
+hot?.snapshot?.(()=>({k:'v7'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
 const start=d=>{
-  if(d&&d.k==='v6'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
+  if(d&&d.k==='v7'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
   else day=firstDay();
   render();
   if(hashBr())$('#jadwal').scrollIntoView();
