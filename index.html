@@ -276,7 +276,9 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--hue);outline:2px
 .bcard .addr,.bcard .note,.bcard h3,.bcard .tl{color:var(--navy)}
 .brc .bcard:nth-child(2) .addr,.brc .bcard:nth-child(2) .note,.brc .bcard:nth-child(2) h3,.brc .bcard:nth-child(2) .tl{color:#fff}
 .tags li{background:#ffffffc7;border:0;color:var(--navy)}
-.pond{background:var(--bg);border-block:1.5px solid var(--bd)}
+.pond{background:var(--bg)}
+/* one thin line between every section */
+main>section+section,footer.band{border-top:1.5px solid var(--bd)}
 .steps li{border-top:2px solid var(--inky)}
 .steps .n{color:var(--inky)}
 .split div{background:var(--card);border:1.5px solid var(--bd);color:var(--mut)}
