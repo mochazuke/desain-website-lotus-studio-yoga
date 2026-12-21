@@ -6,7 +6,7 @@
 <title>Lotus Studio</title>
 <meta name="description" content="Lotus Studio, studio yoga di Ketintang dan Klampis, Surabaya. Kelas harian untuk semua level, booking cukup pakai nomor WhatsApp.">
 <meta name="theme-color" content="#1c2a23">
-<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua cabang, Ketintang dan Klampis. Hero hijau tua dengan panel kelas terdekat di dua cabang, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua cabang berisi alamat dan jenis kelas, pita gelap tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, aturan dalam akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, tamu bayar QRIS, kelas penuh masuk waitlist. Warna krem, hijau daun, dan emas, huruf serif seperti logo.">
+<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua cabang, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero hijau tua dengan panel kelas terdekat di dua cabang, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua cabang berisi alamat dan jumlah kelas per jenis (yoga, aerial, pilates, wheel yoga, TRX), pita gelap tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, aturan studio dan usulan dalam dua kolom akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, tamu bayar QRIS, kelas penuh masuk waitlist. Warna krem, hijau daun, dan emas, huruf serif seperti logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -117,11 +117,11 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .tm{font:400 31px/1 var(--sans);letter-spacing:-.03em}
 .tm small{display:block;font:400 13px/1 var(--sans);letter-spacing:0;color:var(--mut);margin-top:8px}
 .cl h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.lv{font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
 .meta{color:var(--mut);font-size:15px;margin-top:4px}
 .seat{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
 .seat::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .seat.low{color:var(--warn)}.seat.low::before{background:var(--warn)}
+.seat.min{color:var(--bronze)}.seat.min::before{background:none;box-shadow:inset 0 0 0 1.5px var(--bronze)}
 .seat.full,.seat.old{color:var(--mut)}.seat.full::before,.seat.old::before{background:var(--mut)}
 .cl .btn{min-width:148px}
 .cl.past{opacity:.55}
@@ -137,6 +137,7 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .bno{font:500 12px/1 var(--sans);letter-spacing:.22em}
 .tags{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.tags li b{font-weight:500;color:var(--ink);margin-left:2px}
 .bd h3{font:500 40px/1 var(--serif)}
 .addr{color:var(--mut);max-width:26em}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:10px}
@@ -178,14 +179,14 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 @media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}.first{padding:26px}}
 
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
-.rules>div{border-top:1px solid var(--line)}
+.rl{font:500 12px/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);margin:0;padding-bottom:18px;border-bottom:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font:500 18px/1.35 var(--sans);min-height:44px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--bronze),var(--bronze)) center/14px 1.5px no-repeat,linear-gradient(var(--bronze),var(--bronze)) center/1.5px 14px no-repeat;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding:0 32px 24px 0;color:var(--mut)}
-@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}.rules>div+div{border-top:0}}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}.rules>div+div{margin-top:48px}}
 
 footer{background:var(--pond);color:var(--pondInk);position:relative;overflow:hidden}
 footer .wm{position:absolute;right:-4%;bottom:-14%;width:min(620px,80vw);height:auto;color:#fff;opacity:.045;pointer-events:none}
@@ -285,7 +286,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Jadwal 7 hari</p>
     <h2>Kelas di <span class="brName">Ketintang</span></h2>
     <div class="seg" id="brs" role="group" aria-label="Pilih cabang"><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
-    <p class="note">Jadwal, pengajar, harga, dan jumlah peserta di halaman ini contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
+    <p class="note">Jadwal dari pengumuman studio untuk 21 sampai 27 Desember, diulang tiap minggu. Durasi dan jumlah peserta masih contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
   </aside>
   <div>
     <div id="days" role="group" aria-label="Pilih hari"></div>
@@ -298,7 +299,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <div class="wrap">
   <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Dua cabang</p>
   <h2>Satu paket, dua cabang</h2>
-  <p class="sub">Kredit yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batal dan waitlist juga sama.</p>
+  <p class="sub">Kredit yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batalnya juga sama.</p>
   <div class="brc">
     <article class="bcard">
       <!-- Foto cabang (opsional): <div class="ph" style="--img:url(assets/ketintang.jpg)"></div> -->
@@ -332,9 +333,9 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
   <h2>Tiga langkah, tanpa akun</h2>
   <p class="sub">Kelas dipilih dulu, identitas belakangan. Member dan tamu lewat pintu yang sama.</p>
   <ol class="steps">
-    <li><span class="n">01</span><h3>Pilih kelas</h3><p>Pilih cabang, hari, dan jam. Sisa mat kelihatan langsung, tanpa login.</p></li>
-    <li><span class="n">02</span><h3>Ketik nomor WhatsApp</h3><div class="split"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><div><b>Tamu</b>Pilih drop-in atau paket, bayar QRIS. Mat ditahan 15 menit.</div></div></li>
-    <li><span class="n">03</span><h3>Datang</h3><p>Tiket dan pengingat masuk ke WhatsApp 3 jam sebelum kelas. Sebut namamu di meja depan, matmu sudah disiapkan.</p></li>
+    <li><span class="n">01</span><h3>Pilih kelas</h3><p>Pilih cabang, hari, dan jam. Sisa tempat kelihatan langsung, tanpa login.</p></li>
+    <li><span class="n">02</span><h3>Ketik nomor WhatsApp</h3><div class="split"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><div><b>Tamu</b>Pilih drop-in atau paket, bayar QRIS. Tempat ditahan 15 menit.</div></div></li>
+    <li><span class="n">03</span><h3>Datang</h3><p>Tiket langsung masuk ke WhatsApp. Pengingat datang 3 jam sebelum kelas, sekaligus memastikan kelasnya jalan. Sebut namamu di meja depan.</p></li>
   </ol>
 </div>
 </section>
@@ -363,17 +364,20 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <div class="wrap">
   <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Aturan</p>
   <h2>Sebelum kamu datang</h2>
-  <p class="note mt">Aturan kredit dua cabang sudah pasti. Aturan lainnya masih usulan.</p>
   <div class="rules">
     <div>
-      <details open><summary>Satu kredit, dua cabang</summary><p>Paket yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batal dan waitlist sama di kedua cabang.</p></details>
-      <details><summary>Batal paling lambat 6 jam sebelumnya</summary><p>Kredit kembali utuh. Tamu drop-in juga: pembayarannya jadi 1 kredit yang berlaku 30 hari. Lewat dari 6 jam, kredit hangus.</p></details>
-      <details><summary>Kelas penuh? Masuk waitlist</summary><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Tamu baru bayar setelah dapat tempat, link bayarnya berlaku 30 menit.</p></details>
+      <p class="rl">Aturan studio</p>
+      <details open><summary>Satu kredit, dua cabang</summary><p>Paket yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batalnya juga sama di kedua cabang.</p></details>
+      <details><summary>Batal paling lambat 2 jam sebelum kelas</summary><p>Kredit kembali utuh. Kalau batal kurang dari 2 jam sebelum kelas, sesi tetap dihitung terpakai.</p></details>
+      <details><summary>Kelas jalan mulai 3 peserta</summary><p>Kalau pesertanya kurang dari 3, pengajar boleh membatalkan kelas paling lambat 4 jam sebelum mulai. Kalau sampai batas itu tidak dibatalkan, kelas tetap jalan berapa pun pesertanya.</p></details>
+      <details><summary>Ikut jaga kebersihan studio</summary><p>Berlaku untuk semua pengajar dan member.</p></details>
     </div>
     <div>
-      <details><summary>Datang langsung tetap boleh</summary><p>Selama mat masih ada. Sebut nomor WhatsApp di meja depan dan bayar QRIS; nomormu langsung tercatat untuk booking berikutnya.</p></details>
-      <details><summary>Kalau studio yang membatalkan</summary><p>Semua peserta dapat WhatsApp, kredit atau pembayaran kembali penuh tanpa perlu diminta.</p></details>
-      <details><summary>Datang 10 menit lebih awal</summary><p>Mat, balok, dan strap sudah disiapkan. Bawa handuk kecil dan botol minum.</p></details>
+      <p class="rl">Usulan, belum diputuskan</p>
+      <details><summary>Kelas penuh? Masuk waitlist</summary><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Tamu baru bayar setelah dapat tempat, link bayarnya berlaku 30 menit.</p></details>
+      <details><summary>Kalau kelas dibatalkan</summary><p>Semua peserta dapat WhatsApp, kredit atau pembayaran kembali penuh tanpa perlu diminta.</p></details>
+      <details><summary>Tamu drop-in yang batal</summary><p>Pembayarannya jadi 1 kredit yang berlaku 30 hari, dengan batas batal yang sama: 2 jam sebelum kelas.</p></details>
+      <details><summary>Datang langsung tetap boleh</summary><p>Selama masih ada tempat. Sebut nomor WhatsApp di meja depan dan bayar QRIS; nomormu langsung tercatat untuk booking berikutnya.</p></details>
     </div>
   </div>
 </div>
@@ -389,7 +393,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     <div><h3>Klampis</h3><p>Bromo Swalayan lantai 2<br>Jl. Klampis Jaya, Klampis Ngasem<br>Sukolilo, Surabaya 60117</p><p class="mt"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+East+Surabaya%2C+Bromo+Swalayan%2C+Jl.+Klampis+Jaya%2C+Surabaya" target="_blank" rel="noopener">Buka di Google Maps</a></p></div>
     <div><h3>Kontak</h3><p>WhatsApp <span class="nw">0812 555 0199</span></p><p class="mt"><button class="lnk" type="button" data-find>Booking saya</button></p></div>
   </div>
-  <div class="bot"><span>© 2026 Lotus Studio</span><span>Nomor WhatsApp, jadwal, dan harga di halaman ini contoh.</span></div>
+  <div class="bot"><span>© 2026 Lotus Studio</span><span>Nomor WhatsApp, harga, dan jumlah peserta di halaman ini contoh.</span></div>
 </div>
 </footer>
 
@@ -416,33 +420,96 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const CAP=14,CUT=6;
+const CAP=14,CUT=2,MIN=3,LOCK=4; // CAP contoh; CUT, MIN, LOCK dari aturan studio
 const rp=n=>'Rp '+n.toLocaleString('id-ID');
 const hm=d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
 const dlong=d=>`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
 const dshort=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
 const BR={ketintang:'Ketintang',klampis:'Klampis'};
 const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Bromo Swalayan lantai 2, Jl. Klampis Jaya'};
-const T={
-  ketintang:{
-    1:[['07:00',60,'Hatha Pagi','Semua level','Sekar'],['18:30',75,'Vinyasa Flow','Menengah','Dimas']],
-    2:[['07:00',60,'Yoga Pemula','Pemula','Rara'],['19:00',75,'Yin & Restorative','Semua level','Sekar']],
-    3:[['07:00',60,'Hatha Pagi','Semua level','Sekar'],['18:30',60,'Power Vinyasa','Menengah','Bayu']],
-    4:[['07:00',60,'Vinyasa Flow','Menengah','Dimas'],['19:00',60,'Yoga Pemula','Pemula','Rara']],
-    5:[['07:00',60,'Hatha Pagi','Semua level','Bayu'],['18:30',75,'Yin & Restorative','Semua level','Sekar']],
-    6:[['08:00',75,'Vinyasa Flow','Menengah','Dimas'],['10:00',60,'Yoga Pemula','Pemula','Rara']],
-    0:[['08:00',75,'Slow Flow','Semua level','Bayu']]
-  },
-  klampis:{
-    1:[['06:30',60,'Slow Flow','Semua level','Rara'],['19:00',60,'Yoga Pemula','Pemula','Bayu']],
-    2:[['12:15',45,'Yoga Jam Makan Siang','Semua level','Rara'],['18:30',75,'Vinyasa Flow','Menengah','Dimas']],
-    3:[['06:30',60,'Hatha Pagi','Semua level','Sekar'],['19:00',75,'Yin & Restorative','Semua level','Sekar']],
-    4:[['18:30',60,'Power Vinyasa','Menengah','Bayu']],
-    5:[['06:30',60,'Slow Flow','Semua level','Rara'],['19:00',75,'Vinyasa Flow','Menengah','Dimas']],
-    6:[['09:00',60,'Hatha Pagi','Semua level','Sekar'],['16:00',75,'Yin & Restorative','Semua level','Sekar']],
-    0:[['09:00',60,'Yoga Pemula','Pemula','Rara']]
-  }
+/* Jadwal tiap cabang. Tempel pengumuman WhatsApp dari studio di antara dua tanda ` di bawah.
+   Yang dibaca hanya baris hari (Senin sampai Minggu, atau Monday sampai Sunday, tanggal boleh ikut)
+   dan baris kelas berformat "jam nama kelas - pengajar", misalnya 18.30 Vinyasa Yoga - Widuri.
+   Baris lain dilewati. Jadwal diulang tiap minggu sampai teksnya diganti. */
+const DUR=60; // durasi kelas dalam menit, belum dikonfirmasi studio
+const JADWAL={
+ketintang:`
+Senin,21/12/2026
+18.30 Vinyasa Yoga - Widuri
+
+Selasa,22/12/2026
+09.00 Hatha Yoga - Widuri
+17.30 Aerial Yoga - Natalie
+
+Rabu,23/12/2026
+07.00 Mat Pilates - Natalie
+09.00 Vinyasa Yoga - Widuri
+18.30 Evening Flow - Ochabdt
+
+Kamis,24/12/2026
+18.30 Hatha Yoga - Widuri
+
+Jumat,25/12/2026
+08.00 Ashtanga for Beginner - Ius
+15.30 Ashtanga for Beginner - Ius
+
+Sabtu,26/12/2026
+07.30 Hatha Yoga - Ochabdt
+09.00 Aerial Yoga for Beginner - Ochabdt
+16.00 Restorative Pilates - Eko
+
+Minggu,27/12/2026
+07.30 Wheel Yoga - Surya
+09.00 TRX - Ifan
+16.00 Yoga for Scoliosis - Surya
+`,
+klampis:`
+Monday,21/12/2026
+17.00 Vinyasa Flow - Kendra
+18.15 Aerial Yoga - Natalie
+
+Tuesday,22/12/2026
+07.00 Hatha Yoga - Ochabdt
+08.30 Aerial Yoga - Ochabdt
+19.00 Hatha Yoga - Kendra
+
+Wednesday,23/12/2026
+06.30 Vinyasa Yoga - Sherly
+08.00 Wheel Yoga - Widi
+09.15 Vinyasa Yoga - Widi
+18.30 Mat Pilates - Rosa
+
+Thursday,24/12/2026
+07.00 Mat Pilates - Natalie
+18.15 Inside Flow - Petra
+
+Friday,25/12/2026
+08.30 Hatha Yoga - Dewi
+18.00 Power Yoga - Sesa
+20.10 Intermediate Aerial Yoga - Surya
+
+Saturday,26/12/2026
+09.00 Hatha Yoga - Aline
+10.15 Aerial Yoga - Aline
+16.00 Aerial for Beginner - Natalie
+
+Sunday,27/12/2026
+07.00 TRX - Ifan
+09.00 Mat Pilates - Rosa
+`
 };
+const HARI={minggu:0,sunday:0,senin:1,monday:1,selasa:2,tuesday:2,rabu:3,wednesday:3,kamis:4,thursday:4,jumat:5,"jum'at":5,friday:5,sabtu:6,saturday:6};
+const T={};
+for(const b in JADWAL){
+  const w=T[b]={};let d=-1;
+  for(const raw of JADWAL[b].split('\n')){
+    const t=raw.replace(/^[\s*_~]+|[\s*_~]+$/g,''),h=t.toLowerCase().match(/^([a-z']+)[\s,]*(?:\d|$)/);
+    if(h&&typeof HARI[h[1]]==='number'){d=HARI[h[1]];w[d]=w[d]||[];continue}
+    const m=t.match(/^(\d{1,2})[.:](\d{2})\s+(.+?)(?:\s+[-\u2013\u2014]\s*|\s*[-\u2013\u2014]\s+)(.+)$/);
+    if(m&&d>=0)w[d].push([m[1].padStart(2,'0')+':'+m[2],DUR,m[3].replace(/\s+/g,' '),m[4]]);
+  }
+  for(const k in w)w[k].sort((x,y)=>x[0]<y[0]?-1:1);
+}
 const PLAN={
   trial:{n:'Kelas perdana',p:100000,c:0,d:'Harga khusus kunjungan pertama.'},
   drop:{n:'Drop-in',p:150000,c:0,d:'Sekali datang, kelas apa saja.'},
@@ -459,15 +526,15 @@ const isPast=c=>c.s<=Date.now();
 const cls=[];
 for(const br in T)for(let i=0;i<7;i++){
   const d=plus(i);
-  for(const [t,m,n,l,te] of T[br][d.getDay()]||[]){
+  for(const [t,m,n,te] of T[br][d.getDay()]||[]){
     const [H,M]=t.split(':').map(Number);
     const s=new Date(d);s.setHours(H,M,0,0);
     const h=hash(br+d.toDateString()+t);
-    const b=Math.min(CAP,5+h%11);
-    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,l,te,b,w:b>=CAP?1+h%3:0});
+    const b=1+h%14;
+    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,b,w:b>=CAP?1+h%3:0});
   }
 }
-for(const br in T){const y=cls.find(c=>c.br===br&&c.n.startsWith('Yin')&&!isPast(c));if(y){y.b=CAP;y.w=Math.max(y.w,2)}}
+for(const br in T){const y=cls.find(c=>c.br===br&&/aerial/i.test(c.n)&&!isPast(c));if(y){y.b=CAP;y.w=Math.max(y.w,2)}}
 const store={get(){try{return localStorage.getItem('lotus-cabang')}catch(e){return null}},set(v){try{localStorage.setItem('lotus-cabang',v)}catch(e){}}};
 
 let people={
@@ -496,12 +563,13 @@ function rowBtn(c){
   if(isPast(c))return '';
   return c.b>=CAP?`<button class="btn ghost" type="button" data-b="${c.id}">Waitlist</button>`:`<button class="btn" type="button" data-b="${c.id}">Booking</button>`;
 }
+const atRisk=c=>c.b<MIN&&(c.s-Date.now())/36e5>=LOCK;
+function seatTxt(c){const l=left(c);return l<=0?`Penuh, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Masih ada tempat'}
 function seat(c){
   const past=isPast(c),l=left(c);
-  const txt=past?'Sudah selesai':l<=0?`Penuh, ${c.w} di waitlist`:l<=3?`Tinggal ${l} mat`:`Sisa ${l} dari ${CAP} mat`;
-  return `<p class="seat${past?' old':l<=0?' full':l<=3?' low':''}">${txt}</p>`;
+  return `<p class="seat${past?' old':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${past?'Sudah selesai':seatTxt(c)}</p>`;
 }
-const card=c=>`<article class="cl${isPast(c)?' past':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}<span class="lv">${esc(c.l)}</span></h3><p class="meta">bersama ${esc(c.te)} · selesai ${hm(c.e)}</p>${seat(c)}</div>${rowBtn(c)}</article>`;
+const card=c=>`<article class="cl${isPast(c)?' past':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}</h3><p class="meta">bersama ${esc(c.te)} · selesai ${hm(c.e)}</p>${seat(c)}</div>${rowBtn(c)}</article>`;
 function render(){
   $('#days').innerHTML=[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Hari ini':i===1?'Besok':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
   document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
@@ -514,16 +582,19 @@ function render(){
   }
   $('#list').innerHTML=h;
   const nl=$('#nextList');
-  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c));return c?`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Hari ini':c.i===1?'Besok':DAY[c.s.getDay()]}, ${hm(c.s)} · ${left(c)<=0?'Penuh':'Sisa '+left(c)+' mat'}</span></div>${rowBtn(c)}</div>`:''}).join('');
+  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c));return c?`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Hari ini':c.i===1?'Besok':DAY[c.s.getDay()]}, ${hm(c.s)} bersama ${esc(c.te)}</span></div>${rowBtn(c)}</div>`:''}).join('');
 }
+const FAM=[['Yoga',/./],['Aerial',/aerial/i],['Pilates',/pilates/i],['Wheel yoga',/wheel/i],['TRX',/trx/i]];
+const fam=n=>(FAM.slice(1).find(([,r])=>r.test(n))||FAM[0])[0];
 for(const b in T){
-  const days=Object.values(T[b]),names=[...new Set(days.flat().map(x=>x[2]))];
+  const all=Object.values(T[b]).flat(),cnt={};
+  for(const x of all)cnt[fam(x[2])]=(cnt[fam(x[2])]||0)+1;
   const ct=document.querySelector(`[data-count="${b}"]`),tg=document.querySelector(`[data-tags="${b}"]`);
-  if(ct)ct.textContent=`${days.reduce((a,d)=>a+d.length,0)} kelas per minggu, ${names.length} jenis:`;
-  if(tg)tg.innerHTML=names.map(x=>`<li>${esc(x)}</li>`).join('');
+  if(ct)ct.textContent=`${all.length} kelas per minggu:`;
+  if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
 }
 
-const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.l)} · bersama ${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=CAP?`Penuh, ${c.w} orang di waitlist`:`Sisa ${left(c)} dari ${CAP} mat`}</span></div>`;
+const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>bersama ${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=CAP?`Penuh, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
@@ -559,11 +630,11 @@ const V={
     <p>Total <b>${rp(pl.p)}</b> untuk ${pl.n.toLowerCase()}. Bisa dari aplikasi bank atau e-wallet apa saja.</p>
     <div class="qr">${qr(cur.ph+cur.plan)}</div>
     <p class="note c">QR contoh, tidak bisa dipindai.</p>
-    <p class="hold">Mat kamu ditahan <b id="cd">15:00</b></p>
+    <p class="hold">Tempatmu ditahan <b id="cd">15:00</b></p>
     <button class="btn wide" type="button" data-a="paid">Saya sudah bayar</button>
     <p class="note">Di sistem sungguhan, langkah ini lanjut sendiri begitu pembayaran masuk lewat payment gateway.</p>
     <button class="link" type="button" data-a="guest">Kembali</button>`},
-  expired:()=>`<p class="big">Waktu bayar habis.</p><p>Matnya kami lepas lagi supaya bisa dipakai orang lain. Kalau masih ada tempat, kamu bisa coba lagi.</p><button class="btn wide" type="button" data-a="guest">Coba lagi</button>`,
+  expired:()=>`<p class="big">Waktu bayar habis.</p><p>Tempatnya kami lepas lagi supaya bisa dipakai orang lain. Kalau masih ada yang kosong, kamu bisa coba lagi.</p><button class="btn wide" type="button" data-a="guest">Coba lagi</button>`,
   done:()=>{const c=cur.c,m=bk[c.id],p=people[m.ph];let info;
     if(m.st==='wait')info='Kalau ada yang batal, kamu otomatis naik dan langsung dapat WhatsApp.'+(m.how==='cr'?' Kredit baru terpotong saat itu.':' Link bayarnya berlaku 30 menit.');
     else if(m.how==='cr')info=`1 kredit terpakai, sisa ${p.cr}.`;
@@ -572,12 +643,13 @@ const V={
     return `<p class="big">${m.st==='in'?'Kamu terdaftar.':`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${mins(c)} menit bersama ${esc(c.te)}</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
-    <p class="note">Tiket dan link batal kami kirim ke WhatsApp. Pengingat datang 3 jam sebelum kelas, lengkap dengan alamat cabang ${BR[c.br]}.</p>
+    ${m.st==='in'&&atRisk(c)?`<p class="note">Kelas ini jalan kalau minimal ${MIN} peserta. Kalau sampai ${LOCK} jam sebelum mulai masih kurang, pengajar bisa membatalkannya dan kamu dikabari lewat WhatsApp.</p>`:''}
+    <p class="note">Tiket dan link batal kami kirim ke WhatsApp. Kalau berhalangan, batalkan paling lambat ${CUT} jam sebelum kelas. Pengingat datang 3 jam sebelumnya, lengkap dengan alamat cabang ${BR[c.br]}.</p>
     <button class="btn wide" type="button" data-a="close">Selesai</button>`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Keluar dari waitlist tidak ada biayanya.';
-    else if(h>=CUT)msg='Kelas masih lebih dari 6 jam lagi, jadi 1 kredit kembali ke nomormu kalau kamu batal.';
-    else msg='Kelas mulai kurang dari 6 jam lagi, jadi kredit atau pembayaran tidak kembali kalau kamu batal.';
+    else if(h>=CUT)msg=`Kelas masih lebih dari ${CUT} jam lagi, jadi 1 kredit kembali ke nomormu kalau kamu batal.`;
+    else msg=`Kelas mulai kurang dari ${CUT} jam lagi, jadi sesi ini tetap dihitung terpakai kalau kamu batal.`;
     if(m.st==='in'&&c.w>0)msg+=' Tempatmu langsung diberikan ke urutan pertama di waitlist.';
     return `${sum(c)}
     <p class="big">${m.st==='in'?'Kamu sudah terdaftar.':`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
@@ -708,7 +780,7 @@ sb.addEventListener('click',e=>{
     else{
       c.b--;cur.title='Booking dibatalkan.';
       if(h>=CUT){q.cr++;if(!q.until||q.until<plus(30).getTime())q.until=plus(30).getTime();cur.msg=`1 kredit kembali ke nomormu, sekarang ada ${q.cr} kredit.`}
-      else cur.msg='Kredit tidak kembali karena kelas mulai kurang dari 6 jam lagi.';
+      else cur.msg=`Sesi tetap dihitung terpakai karena kelas mulai kurang dari ${CUT} jam lagi.`;
       if(c.w>0){c.w--;c.b++;cur.msg+=' Urutan pertama di waitlist sudah dapat tempatmu dan menerima WhatsApp.'}
     }
     delete bk[c.id];go('bye');
@@ -717,12 +789,12 @@ sb.addEventListener('click',e=>{
 
 function setBr(v){if(!BR[v])return;br=v;store.set(v);render()}
 addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').scrollIntoView()}});
-addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Level:c.l,Pengajar:c.te,Durasi:mins(c)+' menit','Sisa mat':c.b>=CAP?'Penuh':String(left(c))}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Pengajar:c.te,Durasi:mins(c)+' menit',Status:isPast(c)?'Sudah selesai':seatTxt(c)}))));
 
 const hot=self.claude?.hot;
-hot?.snapshot?.(()=>({k:'v3'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
+hot?.snapshot?.(()=>({k:'v4'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
 const start=d=>{
-  if(d&&d.k==='v3'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
+  if(d&&d.k==='v4'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
   else day=firstDay();
   render();
   if(hashBr())$('#jadwal').scrollIntoView();
