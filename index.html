@@ -123,7 +123,6 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .seat{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
 .seat .ic{color:var(--ok)}
 .seat.low,.seat.low .ic{color:var(--warn)}
-.seat.min .ic{color:var(--bronze)}
 .prov{font-size:14px;color:var(--mut);background:var(--soft);padding:12px 16px;border-radius:14px;margin-bottom:14px}
 .seat.off,.seat.off .ic{color:var(--warn)}
 .cl.off h3{text-decoration:line-through;text-decoration-thickness:1px}.cl.off .tm{opacity:.55}
@@ -606,11 +605,10 @@ function rowBtn(c){
   if(isPast(c)||c.st==='off')return '';
   return c.b>=c.cap?`<button class="btn ghost" type="button" data-b="${c.id}">Waitlist</button>`:`<button class="btn" type="button" data-b="${c.id}">Booking</button>`;
 }
-const atRisk=c=>c.st!=='off'&&c.b<MIN&&(c.s-Date.now())/36e5>=LOCK;
-function seatTxt(c){const l=left(c);return c.st==='off'?'Dibatalkan':l<=0?`Full, ${c.w} di waitlist`:`${l}/${c.cap} available${atRisk(c)?` · jalan mulai ${MIN} peserta`:''}`}
+function seatTxt(c){const l=left(c);return c.st==='off'?'Dibatalkan':l<=0?`Full, ${c.w} di waitlist`:`${l}/${c.cap} available`}
 function seat(c){
   const past=isPast(c),l=left(c);
-  return `<p class="seat${past?' old':c.st==='off'?' off':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${ic('i-g')}${past?'Sudah selesai':seatTxt(c)}</p>`;
+  return `<p class="seat${past?' old':c.st==='off'?' off':l<=0?' full':l<=3?' low':''}">${ic('i-g')}${past?'Sudah selesai':seatTxt(c)}</p>`;
 }
 const card=c=>`<article class="cl${isPast(c)?' past':''}${c.st==='off'?' off':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}</h3>${who(c)?`<p class="meta">${ic('i-p')}${esc(who(c))}</p>`:''}${seat(c)}</div>${rowBtn(c)}</article>`;
 function render(){
@@ -689,7 +687,6 @@ const V={
     return `<p class="big">${m.st==='in'?(m.pend?'Menunggu konfirmasi.':'Kamu terdaftar.'):`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} menit</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
-    ${m.st==='in'&&atRisk(c)?`<p class="note">Kelas ini jalan kalau minimal ${MIN} peserta. Kalau sampai ${LOCK} jam sebelum mulai masih kurang, pengajar bisa membatalkannya dan kamu dikabari lewat WhatsApp.</p>`:''}
     <p class="note">${m.pend?'Tempatmu ditahan sampai transfer dikonfirmasi, biasanya lewat WhatsApp. ':''}Tiket dan link batal kami kirim ke WhatsApp. Kalau berhalangan, batalkan paling lambat ${CUT} jam sebelum kelas. Pengingat datang 3 jam sebelumnya, lengkap dengan alamat cabang ${BR[c.br]}.</p>
     <button class="btn wide" type="button" data-a="close">Selesai</button>`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
