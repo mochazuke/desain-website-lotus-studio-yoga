@@ -759,7 +759,7 @@ for(const br in S)for(let i=0;i<7;i++){
     const s=new Date(d);s.setHours(H,M,0,0);
     const h=hash(br+d.toDateString()+t);
     const cap=CAPS[br],b=st==='off'?0:1+h%cap;
-    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,st,was,prov,cap,b,w:b>=cap?1+h%3:0});
+    cls.push({id:`${br}-${k}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,st,was,prov,cap,b,w:b>=cap?1+h%3:0});
   }
 }
 for(const br in S){const y=cls.find(c=>c.br===br&&/aerial/i.test(c.n)&&!isPast(c)&&c.st!=='off');if(y){y.b=y.cap;y.w=Math.max(y.w,2)}}
@@ -773,6 +773,15 @@ let bk={},day=0,cur=null,timer=0,changed=null;
 const hashBr=()=>BR[location.hash.slice(1)]?location.hash.slice(1):null;
 let br=hashBr()||(BR[store.get()]?store.get():'ketintang');
 
+/* Disimpan di HP ini saja: nomor yang sudah dipakai booking, dan booking demo.
+   Data ini tidak sampai ke pemilik studio sebelum ada backend. */
+const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let myPh=typeof mem.get('lotus-nomor')==='string'?mem.get('lotus-nomor'):'';
+const remember=n=>{myPh=n||'';mem.set('lotus-nomor',n||null)};
+const touched=new Set();
+const save=()=>mem.set('lotus-data',{bk,people,seats:Object.fromEntries(cls.filter(c=>touched.has(c.id)).map(c=>[c.id,[c.b,c.w]]))});
+{const d=mem.get('lotus-data');if(d&&d.bk&&d.people){people=d.people;
+  for(const c of cls){const x=d.seats&&d.seats[c.id];if(x){c.b=x[0];c.w=x[1];touched.add(c.id)}if(d.bk[c.id])bk[c.id]=d.bk[c.id]}}}
 const norm=r=>{let d=r.replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
 const fmtPh=n=>{const s='0'+n.slice(2);return s.length<=11?s.replace(/^(\d{4})(\d{3})(\d+)$/,'$1 $2 $3'):s.replace(/^(\d{4})(\d{4})(\d+)$/,'$1 $2 $3')};
 const left=c=>c.cap-c.b;
@@ -786,7 +795,7 @@ const nextDay=f=>{for(let i=f+1;i<7;i++)if(hasUp(i))return i;return -1};
 function seedDemo(n){
   const p=people[n];if(n!=='628125550101'||!p||p.seeded)return;p.seeded=1;
   const c=cls.find(c=>c.br==='ketintang'&&c.i>=1&&c.b<c.cap&&!bk[c.id]);
-  if(c){c.b++;bk[c.id]={ph:n,name:p.name,st:'in',how:'cr'}}
+  if(c){c.b++;bk[c.id]={ph:n,name:p.name,st:'in',how:'cr'};touched.add(c.id)}
 }
 
 function rowBtn(c){
@@ -848,7 +857,7 @@ const V={
     <form id="fp" class="g" novalidate>
       <label class="f" for="f-phone">WhatsApp number</label>
       <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08" value="${cur.ph?fmtPh(cur.ph):''}">
-      <p class="note">This number is your identity at Lotus. No account, no password.</p>
+      <p class="note">This number is your identity at Lotus. No account, no password. After you book, it is remembered on this device.</p>
       <p class="err" id="perr" hidden></p>
       <button class="btn wide">Continue</button>
     </form>
@@ -863,11 +872,12 @@ const V={
     if(!opts.includes(cur.plan))cur.plan=opts[0];
     return `${sum(c)}
     <p class="big">${p?`Welcome back, ${esc(p.name)}.`:'First time at Lotus?'}</p>
+    ${myPh===cur.ph?`<p class="note">Booking with ${fmtPh(cur.ph)}.</p>`:''}
     ${elsewhere(p,c.br)?`<p class="note">Your credits are valid at ${BR[elsewhere(p,c.br)]}. For a class at ${BR[c.br]}, choose a drop-in or a new package.</p>`:''}
     <form id="fg" class="g" novalidate>
       ${p?'':`<label class="f" for="f-name">First name</label><input id="f-name" type="text" autocomplete="given-name" value="${esc(cur.name)}"><p class="err" id="nerr" hidden>Please enter your name so we know who is coming.</p>`}
       ${full?`<p>This class is full. The waitlist is free, you would be #${c.w+1}. If someone cancels, transfer details are sent to your WhatsApp and the spot is held for 30 minutes.</p><button class="btn wide">Join waitlist</button>`
-      :`<fieldset class="g"><legend class="f">${p&&!elsewhere(p,c.br)?'Your credits are used up. Choose how to pay':'Choose how to pay'}</legend>
+      :`<fieldset class="g"><legend class="f">${pk(p,c.br)&&!elsewhere(p,c.br)?'Your credits are used up. Choose how to pay':'Choose how to pay'}</legend>
         ${opts.map(k=>`<label class="opt" for="p-${k}"><input type="radio" name="plan" id="p-${k}" value="${k}"${k===cur.plan?' checked':''}><span>${PLAN[k].n}</span><b>${rp(PLAN[k].p)}</b><small>${PLAN[k].d}</small></label>`).join('')}
       </fieldset>
       <button class="btn wide" id="paybtn"><span class="lbl">Continue, ${rp(PLAN[cur.plan].p)}</span></button>`}
@@ -917,8 +927,8 @@ const V={
   list:()=>{const l=Object.keys(bk).filter(id=>bk[id].ph===cur.ph).map(id=>cls.find(c=>c.id===id)).filter(c=>c&&!isPast(c)).sort((a,b)=>a.s-b.s);
     return l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
     <div class="g">${l.map(c=>{const m=bk[c.id];return `<button class="pick" type="button" data-pick="${c.id}"><span class="br">${BR[c.br]} location</span><b>${esc(c.n)}</b><span>${dlong(c.s)}, ${hm(c.s)}</span><span class="note">${m.st==='in'?'Booked':'Waitlist #'+m.pos}</span></button>`}).join('')}</div>
-    <button class="link" type="button" data-a="find">Change number</button>`
-    :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button><button class="link" type="button" data-a="find">Change number</button>`},
+    <button class="link" type="button" data-a="find">Not you? Change number</button>`
+    :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button><button class="link" type="button" data-a="find">Not you? Change number</button>`},
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Close</button>`
 };
 
@@ -927,6 +937,8 @@ const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3
 function go(step,first){
   clearInterval(timer);
   const prev=cur.step;cur.step=step;
+  if(step==='done'||step==='bye'){touched.add(cur.c.id);if(step==='done')remember(bk[cur.c.id].ph);save()}
+  if(step==='list'&&Object.values(bk).some(m=>m.ph===cur.ph)){remember(cur.ph);save()}
   sb.innerHTML=V[step]();
   if(step==='pay'){let t=HOLD;timer=setInterval(()=>{t--;const el=$('#cd');if(!el){clearInterval(timer);return}el.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(t<=0)go('expired')},1000)}
   if(!RM.matches){
@@ -952,13 +964,16 @@ function open(c){
   if(!c)return;
   cur={c,ph:'',name:'',plan:null};
   $('#shT').textContent='Book a class';
-  go(bk[c.id]?'mine':'phone',true);
+  cur.ph=myPh;
+  const k=pk(people[myPh],c.br);
+  go(bk[c.id]?'mine':!myPh?'phone':k&&k.cr>0?'member':'guest',true);
   show(dlg);
 }
 function openFind(){
   cur={c:null,ph:'',name:'',plan:null};
   $('#shT').textContent='My bookings';
-  go('find',true);
+  cur.ph=myPh;
+  go(myPh?'list':'find',true);
   show(dlg);
 }
 function close(){clearInterval(timer);return shut(dlg)}
@@ -1047,10 +1062,10 @@ sb.addEventListener('click',e=>{
   if(pick){cur.c=cls.find(c=>c.id===pick.dataset.pick);go('mine');return}
   const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
   const c=cur.c,p=people[cur.ph];
-  if(a==='back')go('phone');
+  if(a==='back'){remember('');cur.ph='';go('phone')}
   else if(a==='guest')go('guest');
   else if(a==='close')close();
-  else if(a==='find')go('find');
+  else if(a==='find'){remember('');cur.ph='';go('find')}
   else if(a==='sched'){close().then(()=>$('#jadwal').scrollIntoView())}
   else if(a==='use'){changed=c.id;pk(p,c.br).cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr'};go('done')}
   else if(a==='wait'){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p.name,st:'wait',pos:c.w,how:'cr'};go('done')}
