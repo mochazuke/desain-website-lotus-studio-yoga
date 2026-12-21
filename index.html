@@ -429,7 +429,7 @@ const rp=n=>'Rp '+n.toLocaleString('id-ID');
 const hm=d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
 const dlong=d=>`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
 const dshort=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
-const REK={bank:'BCA',no:'000 000 0000',an:'Nama pemilik Lotus (contoh)'}; // ganti dengan rekening pemilik
+const REK={bank:'BCA',no:'862 046 6671',an:'Eko Surya Putra Honggara'};
 const HOLD=3600; // detik tempat ditahan menunggu transfer, usulan
 const BR={ketintang:'Ketintang',klampis:'Klampis'};
 const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Bromo Swalayan lantai 2, Jl. Klampis Jaya'};
@@ -637,7 +637,7 @@ const V={
       <div><div><span>${REK.bank} atas nama ${esc(REK.an)}</span><b>${REK.no}</b></div><button type="button" data-copy="${REK.no.replace(/\D/g,'')}">Salin</button></div>
       <div><div><span>Jumlah, untuk ${pl.n.toLowerCase()}</span><b>${rp(pl.p)}</b></div><button type="button" data-copy="${pl.p}">Salin</button></div>
     </div>
-    <p class="note">Rekening dan nomor di atas contoh. Setelah transfer, pemilik Lotus mengecek dan mengonfirmasi lewat WhatsApp ke nomor ${fmtPh(cur.ph)}.</p>
+    <p class="note">Setelah transfer, pemilik Lotus mengecek dan mengonfirmasi lewat WhatsApp ke nomor ${fmtPh(cur.ph)}.</p>
     <p class="hold">Tempatmu ditahan <b id="cd">60:00</b></p>
     <button class="btn wide" type="button" data-a="paid">Saya sudah transfer</button>
     <button class="link" type="button" data-a="guest">Kembali</button>`},
