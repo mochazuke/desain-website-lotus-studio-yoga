@@ -396,6 +396,22 @@ summary::after{transition:transform .45s var(--ease)}
 details.shut summary::after{transform:none}
 
 @media (prefers-reduced-motion:reduce){::backdrop{animation:none!important}.okc .dr{stroke-dashoffset:0!important}}
+
+/* compact location cards on phones so both fit one screen */
+@media(max-width:760px){
+.brc{gap:12px;margin-top:28px}
+.bcard{border-radius:18px}
+.bd{padding:18px 18px 16px;gap:6px}
+.bd h3{font-size:30px}
+.bd .addr{font-size:14px;line-height:1.45}
+.bd .note{font-size:12px}
+.tags{gap:5px;margin:0}
+.tags li{font-size:11px;padding:5px 9px}
+.acts{gap:4px 18px;margin-top:6px}
+.acts .btn{min-height:40px;padding:0 18px;font-size:14px}
+.acts .tl{font-size:14px;min-height:40px}
+#cabang .sub{font-size:16px;margin-top:12px}
+}
 </style>
 </head>
 <body>
