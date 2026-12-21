@@ -6,7 +6,7 @@
 <title>Lotus Studio</title>
 <meta name="description" content="Lotus Studio, a yoga studio in Ketintang and Klampis, Surabaya. Daily classes for all levels. Book with just your WhatsApp number.">
 <meta name="theme-color" content="#ffffff">
-<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua lokasi, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero lilac lembut dengan panel kelas terdekat di dua lokasi, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua lokasi berisi alamat dan jumlah kelas per jenis (yoga, ashtanga, aerial, pilates, TRX), pita lilac lembut tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, review Google, FAQ kunjungan pertama, aturan studio dalam akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, drop-in transfer ke rekening pemilik, kelas penuh masuk waitlist. Warna putih dan lilac lembut dengan aksen hitam seperti logo, huruf serif seperti logo.">
+<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua lokasi, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero putih dengan kartu kelas terdekat berwarna per lokasi, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua lokasi berisi alamat dan jumlah kelas per jenis (yoga, ashtanga, aerial, pilates, TRX), bagian tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, review Google, FAQ kunjungan pertama, aturan studio dalam akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, drop-in transfer ke rekening pemilik, kelas penuh masuk waitlist. Warna putih dengan teks navy, kuning-hijau untuk Ketintang dan oranye-merah untuk Klampis, animasi halus di semua yang bisa diklik, huruf serif seperti logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -190,8 +190,6 @@ footer .mt a:not(.ig),footer .nw{display:inline-block;padding-block:10px}
 
 #menu{border:0;margin:0;padding:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;background:var(--bg);color:var(--ink);overflow:auto}
 #menu::backdrop{background:transparent}
-#menu[open]{animation:mIn .28s ease}
-@keyframes mIn{from{opacity:0;transform:translateY(-10px)}}
 .mhead{display:flex;align-items:center;gap:16px;min-height:76px;padding:0 max(5vw,20px)}
 .mclose{display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;color:inherit;font:500 15px var(--sans);cursor:pointer;padding:0}
 .mlinks{display:grid;padding:28px max(5vw,20px) 36px}
@@ -243,7 +241,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--hue);outline:2px
 @media(max-width:600px){#sheet{margin:auto 0 0;width:100%;height:auto;max-height:92dvh;border-radius:20px 20px 0 0;box-shadow:0 -16px 48px #0000002e}}
 
 /* ===== LOUD MOUTH PALETTE MOCK: Inky, Zesty, Tango ===== */
-:root{--navy:#12297F;--zest:#DEDF2C;--tango:#D93A17;--inky:light-dark(#12297F,#eceefb);--onink:light-dark(#fff,#0b1030);--foot:light-dark(#12297F,#080c26);--bd:light-dark(var(--bd),#ffffff29);--bd2:light-dark(var(--bd2),#ffffff40);--bd3:light-dark(var(--bd3),#ffffff4d);
+:root{--navy:#12297F;--zest:#DEDF2C;--tango:#D93A17;--inky:light-dark(#12297F,#eceefb);--onink:light-dark(#fff,#0b1030);--foot:light-dark(#12297F,#080c26);--bd:light-dark(#12297f26,#ffffff29);--bd2:light-dark(#12297f33,#ffffff40);--bd3:light-dark(#12297f40,#ffffff4d);
 --bg:light-dark(#fff,#0b1030);--card:light-dark(#fff,#121a4a);--alt:light-dark(#fff,#0d1338);--soft:light-dark(#f1f2f9,#18205a);--tint:light-dark(#fff,#0d1338);--tintLine:var(--bd);--ink:light-dark(#12297F,#eceefb);--mut:light-dark(#4a5a94,#a3acd6);--line:light-dark(#dfe3f1,#252e6b);--acc:var(--inky);--accInk:var(--onink);--accSoft:light-dark(#eef0f8,#1b2352);--hue:var(--inky)}
 .kick{letter-spacing:.14em}
 .hero{background:var(--bg);min-height:0;padding-bottom:84px}
@@ -305,6 +303,99 @@ footer h3{color:var(--inky)}
 .sum[data-loc=klampis] .br,.sum[data-loc=klampis] .meta,.sum[data-loc=klampis] .note,.sum[data-loc=klampis] b,.sum[data-loc=klampis] .ic{color:#fff}
 .opt:has(input:checked){border-color:var(--inky);box-shadow:inset 0 0 0 1px var(--inky)}
 .opt input{accent-color:var(--inky)}
+
+/* ===== Motion ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.5,0,.75,0)}
+.btn,.seg button,#days button,.x,.mine-i,.mbtn,.mclose,.pick,.rek button,.opt,.link,.lnk,.tl,summary,.mlinks a{-webkit-tap-highlight-color:transparent}
+.btn{transition:background-color .25s,color .25s,box-shadow .25s,transform .5s var(--ease)}
+.btn:active:not([disabled]){transform:scale(.96);transition-duration:.12s}
+.btn.wide:active:not([disabled]){transform:scale(.985)}
+.seg button,#days button{transition:color .3s .06s,border-color .3s,transform .5s var(--ease)}
+#days b{transition:color .3s .06s}
+.seg button:active,#days button:active{transform:scale(.94);transition-duration:.12s}
+.mine-i,.mbtn,.mclose{transition:background-color .2s,opacity .2s,transform .5s var(--ease)}
+.mine-i:active,.mbtn:active,.mclose:active{transform:scale(.9);transition-duration:.12s}
+.x{transition:background-color .2s,transform .5s var(--ease)}
+.x:active{transform:scale(.88);transition-duration:.12s}
+@media(hover:hover){.x:hover{transform:rotate(90deg)}.x:hover:active{transform:rotate(90deg) scale(.88)}}
+.pick{transition:border-color .25s,box-shadow .3s,transform .5s var(--ease)}
+.pick:active{transform:scale(.98);transition-duration:.12s}
+@media(hover:hover){.pick:hover{box-shadow:0 14px 28px -22px #12297f99}}
+.opt{transition:border-color .25s,box-shadow .25s,transform .5s var(--ease)}
+.opt:active{transform:scale(.985);transition-duration:.12s}
+.rek button{transition:background-color .25s,color .25s,transform .5s var(--ease)}
+.rek button:active{transform:scale(.92);transition-duration:.12s}
+.rek button.copied{background:var(--inky);color:var(--onink);animation:pop .45s var(--ease)}
+.mlinks a{transition:background-color .2s,transform .5s var(--ease)}
+.mlinks a:active{transform:scale(.98);transition-duration:.12s}
+.links a{background:linear-gradient(currentColor,currentColor) 0 calc(50% + 11px)/0 1.5px no-repeat;transition:background-size .45s var(--ease),opacity .2s}
+.links a:hover{text-decoration:none}
+.links a:focus-visible{background-size:100% 1.5px}
+@media(hover:hover){.links a:hover{background-size:100% 1.5px}}
+
+/* sheet and menu: slide in, slide out */
+#sheet[open]{animation:shIn .55s var(--ease)}
+#sheet[open]::backdrop{animation:fade .45s ease}
+#sheet[open].out{animation:shOut .3s var(--ease-in) forwards;pointer-events:none}
+#sheet[open].out::backdrop{animation:fadeOut .3s ease forwards}
+@media(max-width:600px){#sheet[open]{animation-name:shUp}#sheet[open].out{animation-name:shDown}}
+#menu[open]{animation:curtain .6s var(--ease)}
+#menu[open] .mlinks a,#menu[open] .mfoot{animation:rise .6s var(--ease) backwards;animation-delay:calc(70ms + var(--i,0)*45ms)}
+#menu[open].out{animation:curtainUp .32s var(--ease-in) forwards;pointer-events:none}
+@keyframes curtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes curtainUp{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+#sb.anim>*{animation:stepIn .5s var(--ease) backwards;animation-delay:calc(var(--d0,0ms) + var(--i,0)*45ms)}
+@keyframes shIn{from{transform:translateX(100%)}}
+@keyframes shOut{to{transform:translateX(100%)}}
+@keyframes shUp{from{transform:translateY(100%)}}
+@keyframes shDown{to{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes stepIn{from{opacity:0;transform:translate(var(--sx,0px),var(--sy,12px))}}
+
+/* booking result */
+.okc{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--zest);color:var(--navy)}
+.okc[data-loc=klampis]{background:var(--tango);color:#fff}
+.okc svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.okc .dr{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .5s cubic-bezier(.65,0,.35,1) forwards;animation-delay:calc(var(--d0,0ms) + var(--w,.35s))}
+#sb.anim>.okc{animation:popIn .6s var(--ease) backwards;animation-delay:calc(var(--d0,0ms) + 40ms)}
+@keyframes popIn{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* forms */
+input[type=tel],input[type=text]{transition:border-color .2s,box-shadow .3s}
+input[type=tel]:focus,input[type=text]:focus{outline:2px solid transparent;border-color:var(--inky);box-shadow:0 0 0 4px color-mix(in srgb,var(--inky) 16%,transparent)}
+.shake{animation:shake .45s var(--ease)}
+@keyframes shake{15%,55%{transform:translateX(-7px)}35%,75%{transform:translateX(6px)}90%{transform:translateX(-2px)}}
+.err:not([hidden]){animation:rise .35s var(--ease) backwards}
+.lbl{display:inline-block}
+.lbl.tick{animation:tick .4s var(--ease) backwards}
+@keyframes tick{from{opacity:0;transform:translateY(6px)}}
+
+/* schedule: sliding location pill and day tile */
+.seg{position:relative;isolation:isolate}
+.seg .pill{position:absolute;left:0;top:0;z-index:-1;border-radius:999px;background:var(--zest);pointer-events:none;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),background-color .45s ease}
+.seg[data-on=klampis] .pill{background:var(--tango)}
+.seg [aria-pressed=true][data-br]{background:transparent}
+#days{position:relative;isolation:isolate}
+#days .ind{position:absolute;left:0;top:0;z-index:-1;border-radius:14px;background:var(--inky);pointer-events:none;transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease)}
+#days [aria-pressed=true]{background:transparent;border-color:transparent}
+#list.anim>*{animation:listIn .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes listIn{from{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px))}}
+.brName{display:inline-block}
+.brName.swap{animation:swapIn .55s var(--ease) backwards}
+@keyframes swapIn{from{opacity:0;transform:translateY(.25em)}}
+.btn.pop{animation:pop .55s var(--ease)}
+.cl.flash{animation:flash 1.4s ease}
+@keyframes pop{0%{transform:scale(.86)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes flash{from{border-color:var(--inky);box-shadow:0 0 0 4px color-mix(in srgb,var(--inky) 12%,transparent)}}
+
+/* accordions */
+summary::after{transition:transform .45s var(--ease)}
+details.shut summary::after{transform:none}
+
+@media (prefers-reduced-motion:reduce){::backdrop{animation:none!important}.okc .dr{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
@@ -340,7 +431,7 @@ footer h3{color:var(--inky)}
   <aside>
     <p class="kick">Next 7 days</p>
     <h2>Classes at <span class="brName">Ketintang</span></h2>
-    <div class="seg" id="brs" role="group" aria-label="Choose location"><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
+    <div class="seg" id="brs" role="group" aria-label="Choose location"><span class="pill" aria-hidden="true"></span><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
     <p class="note">Schedule comes from the studio announcement, posted every Sunday for the week ahead. Seat counts are samples. Demo mode: no payment or WhatsApp message is actually sent.</p>
   </aside>
   <div>
@@ -475,8 +566,8 @@ footer h3{color:var(--inky)}
     <a class="logo" href="#top" aria-label="Lotus Studio"><svg class="mark" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg><svg class="word" viewBox="0 0 2316 700" aria-hidden="true"><use href="#wm"/></svg></a>
     <button class="mclose" id="mclose" type="button">Close<svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
-  <nav class="mlinks" aria-label="Menu links"><a href="#jadwal">Schedule</a><a href="#cabang">Locations</a><a href="#cara">How to book</a><a href="#harga">Pricing</a><a href="#first">First visit</a><a href="#aturan">Terms</a></nav>
-  <div class="mfoot">
+  <nav class="mlinks" aria-label="Menu links"><a href="#jadwal" style="--i:0">Schedule</a><a href="#cabang" style="--i:1">Locations</a><a href="#cara" style="--i:2">How to book</a><a href="#harga" style="--i:3">Pricing</a><a href="#first" style="--i:4">First visit</a><a href="#aturan" style="--i:5">Terms</a></nav>
+  <div class="mfoot" style="--i:6">
     <div><h3>Locations</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+Ketintang%2C+Jl.+Ketintang+Baru+Selatan+I+Blok+F+No.+35%2C+Surabaya" target="_blank" rel="noopener">Ketintang, Maps</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+East+Surabaya%2C+Bromo+Swalayan%2C+Jl.+Klampis+Jaya%2C+Surabaya" target="_blank" rel="noopener">Klampis, Maps</a></p></div>
     <div><h3>Contact us</h3><p>WhatsApp <a class="nw" href="https://wa.me/6282143868060">0821 4386 8060</a></p><p class="mt"><a class="ig" href="https://www.instagram.com/lotus.studio.surabaya/" target="_blank" rel="noopener" aria-label="Lotus Studio on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>lotus.studio.surabaya</a></p></div>
   </div>
@@ -490,6 +581,9 @@ footer h3{color:var(--inky)}
 <script>
 {
 const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),EASE='cubic-bezier(.22,1,.36,1)';
+const replay=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const stagger=el=>[...el.children].forEach((x,i)=>x.style.setProperty('--i',i));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -650,7 +744,7 @@ let people={
   '628125550101':{name:'Nadia',pk:{ketintang:{cr:7,until:plus(54).getTime()}}},
   '628125550202':{name:'Bima',pk:{},v:1}
 };
-let bk={},day=0,cur=null,timer=0;
+let bk={},day=0,cur=null,timer=0,changed=null;
 const hashBr=()=>BR[location.hash.slice(1)]?location.hash.slice(1):null;
 let br=hashBr()||(BR[store.get()]?store.get():'ketintang');
 
@@ -683,8 +777,10 @@ function seat(c){
 }
 const card=c=>`<article class="cl${isPast(c)?' past':''}${c.st==='off'?' off':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} min</small></div><div><h3>${esc(c.n)}</h3>${who(c)?`<p class="meta">${ic('i-p')}${esc(who(c))}</p>`:''}${seat(c)}</div>${rowBtn(c)}</article>`;
 function render(){
-  $('#days').innerHTML=[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Today':i===1?'Tomorrow':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
-  document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));$(".sched").dataset.loc=br;
+  const dz=$('#days');
+  if(!dz.querySelector('[data-d]'))dz.innerHTML='<span class="ind" aria-hidden="true"></span>'+[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}">${i===0?'Today':i===1?'Tomorrow':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
+  dz.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
+  document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));$('#brs').dataset.on=br;$(".sched").dataset.loc=br;
   document.querySelectorAll('.brName').forEach(e=>e.textContent=BR[br]);
   const list=cls.filter(c=>c.br===br&&c.i===day);
   let h=(list.some(c=>c.prov)?'<p class="prov">Provisional schedule: it follows last week until the new announcement is out. It may change.</p>':'')+list.map(card).join('');
@@ -692,10 +788,22 @@ function render(){
     const nd=nextDay(day),when=i=>i===0?'today':i===1?'tomorrow':DAY[plus(i).getDay()],P=PUB[br],unpub=!P||iso(plus(day))>P.z||iso(plus(day))<P.a;
     h+=`<div class="empty"><p>${list.length?(list.every(c=>c.st==='off')?'All classes today are cancelled.':'All of today\'s classes are finished.'):unpub?`The schedule for ${dlong(plus(day))} is not out yet. New schedules usually come out on Sundays.`:`No classes at ${BR[br]} ${when(day)}.`}</p>${nd>=0?`<button class="btn ghost" type="button" data-d="${nd}">See ${when(nd)}</button>`:''}</div>`;
   }
-  $('#list').innerHTML=h;
+  const ls=$('#list');ls.classList.remove('anim');ls.innerHTML=h;
   const nl=$('#nextList');
   if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c)&&c.st!=='off');return !c?`<div class="nx" data-loc="${b}"><div><span class="nb">${BR[b]}</span><span class="nt">Latest schedule not out yet</span></div></div>`:`<div class="nx" data-loc="${b}"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Today':c.i===1?'Tomorrow':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(who(c))}</span></div>${rowBtn(c)}</div>`}).join('');
+  slide();
 }
+/* move the location pill and the day tile under the selected button */
+function slide(inst){
+  for(const [g,k] of [['#brs','.pill'],['#days','.ind']]){
+    const G=$(g),x=G&&G.querySelector(k),b=G&&G.querySelector('[aria-pressed=true]');if(!x||!b)continue;
+    const q=inst||!x.style.width;
+    if(q)x.style.transition='none';
+    x.style.width=b.offsetWidth+'px';x.style.height=b.offsetHeight+'px';x.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+    if(q){void x.offsetWidth;x.style.transition=''}
+  }
+}
+function animList(dx,dy){if(RM.matches)return;const l=$('#list');stagger(l);l.style.setProperty('--dx',dx+'px');l.style.setProperty('--dy',dy+'px');replay(l,'anim')}
 const FAM=[['Yoga',/./],['Ashtanga',/ashtanga/i],['Aerial',/aerial/i],['Pilates',/pilates/i],['TRX',/trx/i]];
 const fam=n=>(FAM.slice(1).find(([,r])=>r.test(n))||FAM[0])[0];
 for(const b in S){
@@ -709,6 +817,7 @@ for(const b in S){
 
 const sum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} min${c.prov?'. Provisional schedule, may change':''}</span><b>${esc(c.n)}</b>${who(c)?`<span class="meta">${ic('i-p')}${esc(who(c))}</span>`:''}<span class="meta ${left(c)<=3?'acc':''}">${ic('i-g')}${c.st==='off'?'Cancelled':c.b>=c.cap?`Full, ${c.w} on waitlist`:seatTxt(c)}</span></div>`;
 
+const okIcon=(c,m)=>`<div class="okc" data-loc="${c.br}" aria-hidden="true"><svg viewBox="0 0 24 24">${m.st==='in'&&!m.pend?'<path class="dr" style="--l:19" d="M5.5 12.5l4.2 4.2 8.8-8.9"/>':'<path class="dr" style="--l:54;--w:.3s" d="M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17"/><path class="dr" style="--l:9;--w:.6s" d="M12 7.5V12l3 1.8"/>'}</svg></div>`;
 const V={
   phone:()=>`${sum(cur.c)}
     <form id="fp" class="g" novalidate>
@@ -736,7 +845,7 @@ const V={
       :`<fieldset class="g"><legend class="f">${p&&!elsewhere(p,c.br)?'Your credits are used up. Choose how to pay':'Choose how to pay'}</legend>
         ${opts.map(k=>`<label class="opt" for="p-${k}"><input type="radio" name="plan" id="p-${k}" value="${k}"${k===cur.plan?' checked':''}><span>${PLAN[k].n}</span><b>${rp(PLAN[k].p)}</b><small>${PLAN[k].d}</small></label>`).join('')}
       </fieldset>
-      <button class="btn wide" id="paybtn">Continue, ${rp(PLAN[cur.plan].p)}</button>`}
+      <button class="btn wide" id="paybtn"><span class="lbl">Continue, ${rp(PLAN[cur.plan].p)}</span></button>`}
     </form>
     <button class="link" type="button" data-a="back">Change number</button>`},
   pay:()=>{const pl=PLAN[cur.plan],rk=REK[cur.c.br];
@@ -755,7 +864,7 @@ const V={
     else if(m.how==='cr')info=`1 credit used, ${pk(p,c.br).cr} left at ${BR[c.br]}.`;
     else if(PLAN[m.how].c)info=`Your ${PLAN[m.how].n} is active once the transfer is confirmed: ${pk(p,c.br).cr} credits left for ${BR[c.br]}, valid until ${dshort(new Date(pk(p,c.br).until))}. Next time at ${BR[c.br]}, just enter your number.`;
     else info=`Your ${rp(PLAN[m.how].p)} transfer is being checked by the Lotus owner. Your number is saved, so booking next time is faster.`;
-    return `<p class="big">${m.st==='in'?(m.pend?'Waiting for confirmation.':'You are booked.'):`You are on the waitlist, #${m.pos}.`}</p>
+    return `${okIcon(c,m)}<p class="big">${m.st==='in'?(m.pend?'Waiting for confirmation.':'You are booked.'):`You are on the waitlist, #${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span><span class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
     <p class="note">${m.pend?'Your spot is held until the transfer is confirmed, usually over WhatsApp. ':''}We send your ticket and a cancel link to WhatsApp. If you cannot make it, cancel at least ${CUT} hours before class. A reminder arrives 3 hours before, with the address of ${BR[c.br]}.</p>
@@ -789,42 +898,85 @@ const V={
 };
 
 const dlg=$('#sheet'),sb=$('#sb');
-function go(step){
-  clearInterval(timer);cur.step=step;sb.innerHTML=V[step]();
+const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3,bye:3};
+function go(step,first){
+  clearInterval(timer);
+  const prev=cur.step;cur.step=step;
+  sb.innerHTML=V[step]();
   if(step==='pay'){let t=HOLD;timer=setInterval(()=>{t--;const el=$('#cd');if(!el){clearInterval(timer);return}el.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(t<=0)go('expired')},1000)}
+  if(!RM.matches){
+    /* new step slides in from the right, a step back from the left, the first one rises */
+    const dir=first?0:Math.sign(RANK[step]-RANK[prev])||0;
+    sb.style.setProperty('--sx',dir*24+'px');sb.style.setProperty('--sy',dir?'0px':'12px');sb.style.setProperty('--d0',first?'150ms':'0ms');
+    stagger(sb);replay(sb,'anim');
+  }
   const f=sb.querySelector('input[type=tel],input[type=text]');
   if(f&&matchMedia('(min-width:601px)').matches)f.focus();
   dlg.scrollTop=0;
+}
+/* dialogs close with an animation; show() also cancels a close in progress */
+function show(d){if(d._t){clearTimeout(d._t);d._t=0;d._p=null;d.classList.remove('out')}if(!d.open)d.showModal()}
+function shut(d){
+  if(!d.open)return Promise.resolve();
+  if(d._p)return d._p;
+  if(RM.matches){d.close();return Promise.resolve()}
+  d.classList.add('out');
+  return d._p=new Promise(res=>{d._t=setTimeout(()=>{d._t=0;d._p=null;d.classList.remove('out');d.close();res()},d===dlg?300:340)});
 }
 function open(c){
   if(!c)return;
   cur={c,ph:'',name:'',plan:null};
   $('#shT').textContent='Book a class';
-  go(bk[c.id]?'mine':'phone');
-  if(!dlg.open)dlg.showModal();
+  go(bk[c.id]?'mine':'phone',true);
+  show(dlg);
 }
 function openFind(){
   cur={c:null,ph:'',name:'',plan:null};
   $('#shT').textContent='My bookings';
-  go('find');
-  if(!dlg.open)dlg.showModal();
+  go('find',true);
+  show(dlg);
 }
-function close(){clearInterval(timer);if(dlg.open)dlg.close()}
-dlg.addEventListener('close',()=>{clearInterval(timer);cur=null;render()});
+function close(){clearInterval(timer);return shut(dlg)}
+dlg.addEventListener('close',()=>{clearInterval(timer);cur=null;render();
+  if(changed&&!RM.matches)document.querySelectorAll(`[data-b="${changed}"]`).forEach(b=>{b.classList.add('pop');b.closest('.cl')?.classList.add('flash')});
+  changed=null});
+dlg.addEventListener('cancel',e=>{if(e.cancelable){e.preventDefault();close()}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 $('#x').addEventListener('click',close);
 
 const menu=$('#menu');
-$('#mbtn').addEventListener('click',()=>menu.showModal());
-$('#mclose').addEventListener('click',()=>menu.close());
-menu.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))menu.close()});
+$('#mbtn').addEventListener('click',()=>show(menu));
+$('#mclose').addEventListener('click',()=>shut(menu));
+menu.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));shut(menu).then(()=>t&&t.scrollIntoView())});
+menu.addEventListener('cancel',e=>{if(e.cancelable){e.preventDefault();shut(menu)}});
 const hd=$('#hd');
 const onScroll=()=>hd.classList.toggle('solid',scrollY>8);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* accordions open and close by height instead of jumping */
+document.querySelectorAll('details').forEach(d=>{
+  const s=d.querySelector('summary'),p=s.nextElementSibling;
+  s.addEventListener('click',e=>{
+    if(RM.matches)return;
+    e.preventDefault();
+    const h0=d.offsetHeight;d._a?.cancel();
+    const opening=!d.open||d.classList.contains('shut');
+    d.classList.remove('shut');
+    if(opening)d.open=true;else d.classList.add('shut');
+    const h1=opening?d.offsetHeight:s.offsetHeight+(d.offsetHeight-d.clientHeight);
+    d.style.overflow='hidden';
+    const a=d._a=d.animate({height:[h0+'px',h1+'px']},{duration:450,easing:EASE});
+    if(opening&&p)p.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'});
+    a.onfinish=()=>{if(d._a!==a)return;d._a=null;d.style.overflow='';if(!opening){d.open=false;d.classList.remove('shut')}};
+    a.oncancel=()=>{if(d._a===a)d.style.overflow=''};
+  });
+});
+document.addEventListener('touchstart',()=>{},{passive:true});
+if(self.ResizeObserver){const ro=new ResizeObserver(()=>slide(true));ro.observe($('#brs'));ro.observe($('#days'))}
+document.fonts?.ready?.then(()=>slide(true));
 
 document.addEventListener('click',e=>{
   const fd=e.target.closest('[data-find]');
-  if(fd){if(menu.open)menu.close();openFind();return}
+  if(fd){if(menu.open)shut(menu);openFind();return}
   const b=e.target.closest('[data-b]');
   if(b){open(cls.find(c=>c.id===b.dataset.b));return}
   const g=e.target.closest('[data-go]');
@@ -832,26 +984,26 @@ document.addEventListener('click',e=>{
   const r=e.target.closest('[data-br]');
   if(r){setBr(r.dataset.br);return}
   const d=e.target.closest('[data-d]');
-  if(d){day=+d.dataset.d;render();$(`[data-d="${day}"]`)?.focus()}
+  if(d){const n=+d.dataset.d;if(n===day)return;const dir=Math.sign(n-day);day=n;render();animList(dir*28,0);$(`#days [data-d="${day}"]`)?.focus()}
 });
 
 sb.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='fp'){
     const n=norm($('#f-phone').value);
-    if(n.length<11||n.length>15){const er=$('#perr');er.textContent='That number looks incomplete. Write it like 0812 555 0101.';er.hidden=false;$('#f-phone').focus();return}
+    if(n.length<11||n.length>15){const er=$('#perr');er.textContent='That number looks incomplete. Write it like 0812 555 0101.';er.hidden=false;$('#f-phone').focus();replay($('#f-phone'),'shake');return}
     cur.ph=n;const p=people[n];
     go(pk(p,cur.c.br)&&pk(p,cur.c.br).cr>0?'member':'guest');
   }
   if(e.target.id==='ff'){
     const n=norm($('#f-find').value);
-    if(n.length<11||n.length>15){const er=$('#ferr');er.textContent='That number looks incomplete. Write it like 0812 555 0101.';er.hidden=false;$('#f-find').focus();return}
+    if(n.length<11||n.length>15){const er=$('#ferr');er.textContent='That number looks incomplete. Write it like 0812 555 0101.';er.hidden=false;$('#f-find').focus();replay($('#f-find'),'shake');return}
     cur.ph=n;seedDemo(n);go('list');
   }
   if(e.target.id==='fg'){
     const c=cur.c,p=people[cur.ph];
-    if(!p){const v=$('#f-name').value.trim();if(!v){$('#nerr').hidden=false;$('#f-name').focus();return}cur.name=v}
-    if(c.b>=c.cap){c.w++;bk[c.id]={ph:cur.ph,name:p?p.name:cur.name,st:'wait',pos:c.w,how:cur.plan};if(!p)people[cur.ph]={name:cur.name,pk:{},v:0};go('done')}
+    if(!p){const v=$('#f-name').value.trim();if(!v){$('#nerr').hidden=false;$('#f-name').focus();replay($('#f-name'),'shake');return}cur.name=v}
+    if(c.b>=c.cap){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p?p.name:cur.name,st:'wait',pos:c.w,how:cur.plan};if(!p)people[cur.ph]={name:cur.name,pk:{},v:0};go('done')}
     else go('pay');
   }
 });
@@ -861,11 +1013,11 @@ sb.addEventListener('input',e=>{
   if(e.target.id==='f-find')$('#ferr').hidden=true;
 });
 sb.addEventListener('change',e=>{
-  if(e.target.name==='plan'){cur.plan=e.target.value;$('#paybtn').textContent='Continue, '+rp(PLAN[cur.plan].p)}
+  if(e.target.name==='plan'){cur.plan=e.target.value;$('#paybtn').innerHTML=`<span class="lbl tick">Continue, ${rp(PLAN[cur.plan].p)}</span>`}
 });
 sb.addEventListener('click',e=>{
   const cp=e.target.closest('[data-copy]');
-  if(cp){try{navigator.clipboard.writeText(cp.dataset.copy)}catch(_){}cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',1600);return}
+  if(cp){try{navigator.clipboard.writeText(cp.dataset.copy).catch(()=>{})}catch(_){}cp.textContent='Copied';cp.classList.add('copied');clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.textContent='Copy';cp.classList.remove('copied')},1600);return}
   const pick=e.target.closest('[data-pick]');
   if(pick){cur.c=cls.find(c=>c.id===pick.dataset.pick);go('mine');return}
   const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
@@ -874,14 +1026,14 @@ sb.addEventListener('click',e=>{
   else if(a==='guest')go('guest');
   else if(a==='close')close();
   else if(a==='find')go('find');
-  else if(a==='sched'){close();$('#jadwal').scrollIntoView()}
-  else if(a==='use'){pk(p,c.br).cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr'};go('done')}
-  else if(a==='wait'){c.w++;bk[c.id]={ph:cur.ph,name:p.name,st:'wait',pos:c.w,how:'cr'};go('done')}
+  else if(a==='sched'){close().then(()=>$('#jadwal').scrollIntoView())}
+  else if(a==='use'){changed=c.id;pk(p,c.br).cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr'};go('done')}
+  else if(a==='wait'){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p.name,st:'wait',pos:c.w,how:'cr'};go('done')}
   else if(a==='paid'){
     const pl=PLAN[cur.plan],q=people[cur.ph]||(people[cur.ph]={name:cur.name,pk:{},v:0});
     q.v=(q.v||0)+1;
     if(pl.c){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime()}
-    c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};go('done');
+    changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};go('done');
   }
   else if(a==='cancel'){
     const m=bk[c.id],q=people[m.ph],h=(c.s-Date.now())/36e5;
@@ -892,11 +1044,11 @@ sb.addEventListener('click',e=>{
       else cur.msg=`The session still counts as used because the class starts in less than ${CUT} hours.`;
       if(c.w>0){c.w--;c.b++;cur.msg+=' The first person on the waitlist got your spot and received a WhatsApp message.'}
     }
-    delete bk[c.id];go('bye');
+    changed=c.id;delete bk[c.id];go('bye');
   }
 });
 
-function setBr(v){if(!BR[v])return;br=v;store.set(v);render()}
+function setBr(v){if(!BR[v])return;const ch=v!==br;br=v;store.set(v);render();if(ch){animList(0,16);document.querySelectorAll('.brName').forEach(e=>replay(e,'swap'))}}
 addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').scrollIntoView()}});
 addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Location:BR[c.br],Day:dlong(c.s),Time:hm(c.s),Class:c.n,Instructor:c.te,Duration:mins(c)+' min',Status:isPast(c)?'Finished':seatTxt(c),Note:c.st==='sub'?'Covering '+c.was:''}))));
 
