@@ -122,6 +122,8 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .seat::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .seat.low{color:var(--warn)}.seat.low::before{background:var(--warn)}
 .seat.min{color:var(--bronze)}.seat.min::before{background:none;box-shadow:inset 0 0 0 1.5px var(--bronze)}
+.seat.off{color:var(--warn)}.seat.off::before{background:var(--warn)}
+.cl.off h3{text-decoration:line-through;text-decoration-thickness:1px}.cl.off .tm{opacity:.55}
 .seat.full,.seat.old{color:var(--mut)}.seat.full::before,.seat.old::before{background:var(--mut)}
 .cl .btn{min-width:148px}
 .cl.past{opacity:.55}
@@ -289,7 +291,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Jadwal 7 hari</p>
     <h2>Kelas di <span class="brName">Ketintang</span></h2>
     <div class="seg" id="brs" role="group" aria-label="Pilih cabang"><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
-    <p class="note">Jadwal dari pengumuman studio untuk 21 sampai 27 Desember, diulang tiap minggu. Jumlah peserta masih contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
+    <p class="note">Jadwal dari pengumuman studio, terbit tiap hari Minggu untuk minggu berikutnya. Jumlah peserta masih contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
   </aside>
   <div>
     <div id="days" role="group" aria-label="Pilih hari"></div>
@@ -427,9 +429,13 @@ const HOLD=3600; // detik tempat ditahan menunggu transfer, usulan
 const BR={ketintang:'Ketintang',klampis:'Klampis'};
 const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Bromo Swalayan lantai 2, Jl. Klampis Jaya'};
 /* Jadwal tiap cabang. Tempel pengumuman WhatsApp dari studio di antara dua tanda ` di bawah.
-   Yang dibaca hanya baris hari (Senin sampai Minggu, atau Monday sampai Sunday, tanggal boleh ikut)
-   dan baris kelas berformat "jam nama kelas - pengajar", misalnya 18.30 Vinyasa Yoga - Widuri.
-   Baris lain dilewati. Jadwal diulang tiap minggu sampai teksnya diganti. */
+   Dibaca: baris hari dengan tanggal (Senin,21/12/2026 atau Monday,21/12/2026) dan baris kelas
+   "jam nama kelas - pengajar", misalnya 18.30 Vinyasa Yoga - Widuri. Baris lain dilewati.
+   Jadwal terikat ke tanggal, jadi minggu baru cukup ditambahkan di bawah yang lama. Tanggal yang
+   belum ada di teks tampil "belum terbit", tidak ditebak dari minggu lalu.
+   Perubahan satu kelas ditulis di baris yang sama:
+     18.30 Mat Pilates - Rosa (ganti Natalie)   pengajar diganti, peserta boleh batal tanpa potongan
+     18.30 Mat Pilates - OFF                    kelas batal, tombol booking hilang */
 const DUR=60; // durasi semua kelas dalam menit, sudah dikonfirmasi studio
 const JADWAL={
 ketintang:`
@@ -498,16 +504,29 @@ Sunday,27/12/2026
 `
 };
 const HARI={minggu:0,sunday:0,senin:1,monday:1,selasa:2,tuesday:2,rabu:3,wednesday:3,kamis:4,thursday:4,jumat:5,"jum'at":5,friday:5,sabtu:6,saturday:6};
-const T={};
+const OFFRE=/\b(off|libur|batal|dibatalkan|cancel(?:l?ed)?|tidak jalan)\b/i;
+const SUBRE=/\(\s*(?:pengganti|diganti|gantikan|ganti|cover|sub)\s+([^)]+?)\s*\)/i;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const S={},PUB={};
 for(const b in JADWAL){
-  const w=T[b]={};let d=-1;
+  const w=S[b]={};let d=null;
   for(const raw of JADWAL[b].split('\n')){
-    const t=raw.replace(/^[\s*_~]+|[\s*_~]+$/g,''),h=t.toLowerCase().match(/^([a-z']+)[\s,]*(?:\d|$)/);
-    if(h&&typeof HARI[h[1]]==='number'){d=HARI[h[1]];w[d]=w[d]||[];continue}
+    const t=raw.replace(/^[\s*_~]+|[\s*_~]+$/g,'');
+    const h=t.match(/^([A-Za-z']+)[\s,]*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);
+    if(h&&typeof HARI[h[1].toLowerCase()]==='number'){d=`${h[4].length<4?'20'+h[4]:h[4]}-${h[3].padStart(2,'0')}-${h[2].padStart(2,'0')}`;w[d]=w[d]||[];continue}
+    if(typeof HARI[t.replace(/[\s,:]+$/,'').toLowerCase()]==='number'){d=null;continue}
     const m=t.match(/^(\d{1,2})[.:](\d{2})\s+(.+?)(?:\s+[-\u2013\u2014]\s*|\s*[-\u2013\u2014]\s+)(.+)$/);
-    if(m&&d>=0)w[d].push([m[1].padStart(2,'0')+':'+m[2],DUR,m[3].replace(/\s+/g,' '),m[4]]);
+    const o=!m&&t.match(/^(\d{1,2})[.:](\d{2})\s+(.+?)[\s(]+(?:off|libur|batal|dibatalkan|cancel(?:l?ed)?)\)?$/i);
+    if(!d||!(m||o))continue;
+    const tm=(m||o)[1].padStart(2,'0')+':'+(m||o)[2],name=(m||o)[3].replace(/\s+/g,' ');
+    let te=o?'':m[4].trim(),st=o?'off':'ok',was='';
+    const sub=te.match(SUBRE);
+    if(sub){was=sub[1];te=te.replace(SUBRE,'').trim();st='sub'}
+    if(OFFRE.test(te)){st='off';te=te.replace(OFFRE,'').replace(/^[\s(),-]+|[\s(),-]+$/g,'')}
+    w[d].push([tm,DUR,name,te,st,was]);
   }
   for(const k in w)w[k].sort((x,y)=>x[0]<y[0]?-1:1);
+  const ks=Object.keys(w).sort();if(ks.length)PUB[b]={a:ks[0],z:ks[ks.length-1]};
 }
 const PLAN={
   drop:{n:'Drop-in',p:100000,c:0,d:'Sekali datang, kelas apa saja.'},
@@ -521,17 +540,17 @@ const mins=c=>Math.round((c.e-c.s)/6e4);
 const isPast=c=>c.s<=Date.now();
 
 const cls=[];
-for(const br in T)for(let i=0;i<7;i++){
+for(const br in S)for(let i=0;i<7;i++){
   const d=plus(i);
-  for(const [t,m,n,te] of T[br][d.getDay()]||[]){
+  for(const [t,m,n,te,st,was] of S[br][iso(d)]||[]){
     const [H,M]=t.split(':').map(Number);
     const s=new Date(d);s.setHours(H,M,0,0);
     const h=hash(br+d.toDateString()+t);
-    const cap=CAPS[br],b=1+h%cap;
-    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,cap,b,w:b>=cap?1+h%3:0});
+    const cap=CAPS[br],b=st==='off'?0:1+h%cap;
+    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,te,st,was,cap,b,w:b>=cap?1+h%3:0});
   }
 }
-for(const br in T){const y=cls.find(c=>c.br===br&&/aerial/i.test(c.n)&&!isPast(c));if(y){y.b=y.cap;y.w=Math.max(y.w,2)}}
+for(const br in S){const y=cls.find(c=>c.br===br&&/aerial/i.test(c.n)&&!isPast(c)&&c.st!=='off');if(y){y.b=y.cap;y.w=Math.max(y.w,2)}}
 const store={get(){try{return localStorage.getItem('lotus-cabang')}catch(e){return null}},set(v){try{localStorage.setItem('lotus-cabang',v)}catch(e){}}};
 
 let people={
@@ -547,7 +566,8 @@ const fmtPh=n=>{const s='0'+n.slice(2);return s.length<=11?s.replace(/^(\d{4})(\
 const left=c=>c.cap-c.b;
 const pk=(p,b)=>p&&p.pk&&p.pk[b];
 const elsewhere=(p,b)=>Object.keys(BR).find(x=>x!==b&&pk(p,x)&&pk(p,x).cr>0);
-const hasUp=i=>cls.some(c=>c.br===br&&c.i===i&&!isPast(c));
+const hasUp=i=>cls.some(c=>c.br===br&&c.i===i&&!isPast(c)&&c.st!=='off');
+const who=c=>c.st==='sub'?`${c.te}, pengganti ${c.was}`:c.te;
 const firstDay=()=>{for(let i=0;i<7;i++)if(hasUp(i))return i;return 0};
 const nextDay=f=>{for(let i=f+1;i<7;i++)if(hasUp(i))return i;return -1};
 function seedDemo(n){
@@ -559,16 +579,16 @@ function seedDemo(n){
 function rowBtn(c){
   const m=bk[c.id];
   if(m)return `<button class="btn mine" type="button" data-b="${c.id}">${m.st==='in'?(m.pend?'Menunggu':'Terdaftar'):'Waitlist ke-'+m.pos}</button>`;
-  if(isPast(c))return '';
+  if(isPast(c)||c.st==='off')return '';
   return c.b>=c.cap?`<button class="btn ghost" type="button" data-b="${c.id}">Waitlist</button>`:`<button class="btn" type="button" data-b="${c.id}">Booking</button>`;
 }
-const atRisk=c=>c.b<MIN&&(c.s-Date.now())/36e5>=LOCK;
-function seatTxt(c){const l=left(c);return l<=0?`Full, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Available'}
+const atRisk=c=>c.st!=='off'&&c.b<MIN&&(c.s-Date.now())/36e5>=LOCK;
+function seatTxt(c){const l=left(c);return c.st==='off'?'Dibatalkan':l<=0?`Full, ${c.w} di waitlist`:atRisk(c)?`Baru ${c.b} peserta, kelas jalan mulai ${MIN}`:l<=3?`Tinggal ${l} tempat`:'Available'}
 function seat(c){
   const past=isPast(c),l=left(c);
-  return `<p class="seat${past?' old':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${past?'Sudah selesai':seatTxt(c)}</p>`;
+  return `<p class="seat${past?' old':c.st==='off'?' off':l<=0?' full':atRisk(c)?' min':l<=3?' low':''}">${past?'Sudah selesai':seatTxt(c)}</p>`;
 }
-const card=c=>`<article class="cl${isPast(c)?' past':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}</h3><p class="meta">${esc(c.te)}</p>${seat(c)}</div>${rowBtn(c)}</article>`;
+const card=c=>`<article class="cl${isPast(c)?' past':''}${c.st==='off'?' off':''}"><div class="tm">${hm(c.s)}<small>${mins(c)} menit</small></div><div><h3>${esc(c.n)}</h3>${who(c)?`<p class="meta">${esc(who(c))}</p>`:''}${seat(c)}</div>${rowBtn(c)}</article>`;
 function render(){
   $('#days').innerHTML=[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Hari ini':i===1?'Besok':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
   document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
@@ -576,24 +596,25 @@ function render(){
   const list=cls.filter(c=>c.br===br&&c.i===day);
   let h=list.map(card).join('');
   if(!list.some(c=>!isPast(c))){
-    const nd=nextDay(day),when=i=>i===0?'hari ini':i===1?'besok':'hari '+DAY[plus(i).getDay()];
-    h+=`<div class="empty"><p>${list.length?'Kelas hari ini sudah selesai semua.':`Tidak ada kelas di ${BR[br]} ${when(day)}.`}</p>${nd>=0?`<button class="btn ghost" type="button" data-d="${nd}">Lihat ${when(nd).replace('hari ','')}</button>`:''}</div>`;
+    const nd=nextDay(day),when=i=>i===0?'hari ini':i===1?'besok':'hari '+DAY[plus(i).getDay()],P=PUB[br],unpub=!P||iso(plus(day))>P.z||iso(plus(day))<P.a;
+    h+=`<div class="empty"><p>${list.length?(list.every(c=>c.st==='off')?'Semua kelas di hari ini dibatalkan.':'Kelas hari ini sudah selesai semua.'):unpub?`Jadwal ${dlong(plus(day))} belum terbit. Jadwal baru biasanya keluar hari Minggu.`:`Tidak ada kelas di ${BR[br]} ${when(day)}.`}</p>${nd>=0?`<button class="btn ghost" type="button" data-d="${nd}">Lihat ${when(nd).replace('hari ','')}</button>`:''}</div>`;
   }
   $('#list').innerHTML=h;
   const nl=$('#nextList');
-  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c));return c?`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Hari ini':c.i===1?'Besok':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(c.te)}</span></div>${rowBtn(c)}</div>`:''}).join('');
+  if(nl)nl.innerHTML=Object.keys(BR).map(b=>{const c=cls.find(c=>c.br===b&&!isPast(c)&&c.st!=='off');return !c?`<div class="nx"><div><span class="nb">${BR[b]}</span><span class="nt">Jadwal terbaru belum terbit</span></div></div>`:`<div class="nx"><div><span class="nb">${BR[b]}</span><b>${esc(c.n)}</b><span class="nt">${c.i===0?'Hari ini':c.i===1?'Besok':DAY[c.s.getDay()]}, ${hm(c.s)} · ${esc(who(c))}</span></div>${rowBtn(c)}</div>`}).join('');
 }
 const FAM=[['Yoga',/./],['Aerial',/aerial/i],['Pilates',/pilates/i],['Wheel yoga',/wheel/i],['TRX',/trx/i]];
 const fam=n=>(FAM.slice(1).find(([,r])=>r.test(n))||FAM[0])[0];
-for(const b in T){
-  const all=Object.values(T[b]).flat(),cnt={};
-  for(const x of all)cnt[fam(x[2])]=(cnt[fam(x[2])]||0)+1;
+for(const b in S){
+  const P=PUB[b],cnt={};let tot=0;
+  if(P){const z=new Date(P.z+'T00:00'),from=iso(new Date(z.getFullYear(),z.getMonth(),z.getDate()-6));
+    for(const k in S[b])if(k>=from&&k<=P.z)for(const x of S[b][k])if(x[4]!=='off'){tot++;cnt[fam(x[2])]=(cnt[fam(x[2])]||0)+1}}
   const ct=document.querySelector(`[data-count="${b}"]`),tg=document.querySelector(`[data-tags="${b}"]`);
-  if(ct)ct.textContent=`${all.length} kelas per minggu:`;
+  if(ct)ct.textContent=tot?`${tot} kelas di jadwal terbaru:`:'Jadwal belum terbit.';
   if(tg)tg.innerHTML=FAM.map(([f])=>f).filter(f=>cnt[f]).sort((x,y)=>cnt[y]-cnt[x]).map(f=>`<li>${f} <b>${cnt[f]}</b></li>`).join('');
 }
 
-const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=c.cap?`Full, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
+const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b>${who(c)?`<span>${esc(who(c))}</span>`:''}<span class="${left(c)<=3?'acc':''}">${c.st==='off'?'Dibatalkan':c.b>=c.cap?`Full, ${c.w} orang di waitlist`:seatTxt(c)}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
@@ -642,13 +663,14 @@ const V={
     else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif setelah transfer dikonfirmasi: ${pk(p,c.br).cr} kredit tersisa untuk ${BR[c.br]}, berlaku sampai ${dshort(new Date(pk(p,c.br).until))}. Booking berikutnya di ${BR[c.br]} cukup ketik nomor.`;
     else info=`Transfer ${rp(PLAN[m.how].p)} sedang dicek pemilik Lotus. Nomormu sudah tercatat, jadi booking berikutnya lebih cepat.`;
     return `<p class="big">${m.st==='in'?(m.pend?'Menunggu konfirmasi.':'Kamu terdaftar.'):`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
-    <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${esc(c.te)} · ${mins(c)} menit</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
+    <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} menit</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
     ${m.st==='in'&&atRisk(c)?`<p class="note">Kelas ini jalan kalau minimal ${MIN} peserta. Kalau sampai ${LOCK} jam sebelum mulai masih kurang, pengajar bisa membatalkannya dan kamu dikabari lewat WhatsApp.</p>`:''}
     <p class="note">${m.pend?'Tempatmu ditahan sampai transfer dikonfirmasi, biasanya lewat WhatsApp. ':''}Tiket dan link batal kami kirim ke WhatsApp. Kalau berhalangan, batalkan paling lambat ${CUT} jam sebelum kelas. Pengingat datang 3 jam sebelumnya, lengkap dengan alamat cabang ${BR[c.br]}.</p>
     <button class="btn wide" type="button" data-a="close">Selesai</button>`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Keluar dari waitlist tidak ada biayanya.';
+    else if(c.st==='sub')msg='Pengajar kelas ini diganti, jadi kamu boleh batal kapan saja dan 1 kredit kembali ke nomormu.';
     else if(h>=CUT)msg=`Kelas masih lebih dari ${CUT} jam lagi, jadi 1 kredit kembali ke nomormu kalau kamu batal.`;
     else msg=`Kelas mulai kurang dari ${CUT} jam lagi, jadi sesi ini tetap dihitung terpakai kalau kamu batal.`;
     if(m.st==='in'&&c.w>0)msg+=' Tempatmu langsung diberikan ke urutan pertama di waitlist.';
@@ -752,8 +774,8 @@ sb.addEventListener('change',e=>{
 sb.addEventListener('click',e=>{
   const cp=e.target.closest('[data-copy]');
   if(cp){try{navigator.clipboard.writeText(cp.dataset.copy)}catch(_){}cp.textContent='Tersalin';setTimeout(()=>cp.textContent='Salin',1600);return}
-  const pk=e.target.closest('[data-pick]');
-  if(pk){cur.c=cls.find(c=>c.id===pk.dataset.pick);go('mine');return}
+  const pick=e.target.closest('[data-pick]');
+  if(pick){cur.c=cls.find(c=>c.id===pick.dataset.pick);go('mine');return}
   const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
   const c=cur.c,p=people[cur.ph];
   if(a==='back')go('phone');
@@ -774,7 +796,7 @@ sb.addEventListener('click',e=>{
     if(m.st==='wait'){c.w--;cur.title='Kamu keluar dari waitlist.';cur.msg='Tidak ada biaya apa pun.'}
     else{
       c.b--;cur.title='Booking dibatalkan.';
-      if(h>=CUT){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr++;if(!k.until||k.until<plus(30).getTime())k.until=plus(30).getTime();cur.msg=`1 kredit kembali ke nomormu, sekarang ada ${k.cr} kredit di ${BR[c.br]}.`}
+      if(h>=CUT||c.st==='sub'){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr++;if(!k.until||k.until<plus(30).getTime())k.until=plus(30).getTime();cur.msg=`1 kredit kembali ke nomormu, sekarang ada ${k.cr} kredit di ${BR[c.br]}.`}
       else cur.msg=`Sesi tetap dihitung terpakai karena kelas mulai kurang dari ${CUT} jam lagi.`;
       if(c.w>0){c.w--;c.b++;cur.msg+=' Urutan pertama di waitlist sudah dapat tempatmu dan menerima WhatsApp.'}
     }
@@ -784,12 +806,12 @@ sb.addEventListener('click',e=>{
 
 function setBr(v){if(!BR[v])return;br=v;store.set(v);render()}
 addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').scrollIntoView()}});
-addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Pengajar:c.te,Durasi:mins(c)+' menit',Status:isPast(c)?'Sudah selesai':seatTxt(c)}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Pengajar:c.te,Durasi:mins(c)+' menit',Status:isPast(c)?'Sudah selesai':seatTxt(c),Catatan:c.st==='sub'?'Pengganti '+c.was:''}))));
 
 const hot=self.claude?.hot;
-hot?.snapshot?.(()=>({k:'v5'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
+hot?.snapshot?.(()=>({k:'v6'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
 const start=d=>{
-  if(d&&d.k==='v5'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
+  if(d&&d.k==='v6'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
   else day=firstDay();
   render();
   if(hashBr())$('#jadwal').scrollIntoView();
