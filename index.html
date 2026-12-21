@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lotus Studio</title>
-<meta name="claude:search" content="Website studio yoga Lotus Studio dengan jadwal kelas mingguan dan alur booking memakai nomor WhatsApp. Pengunjung memilih kelas, member konfirmasi sekali ketuk, tamu drop-in membayar lewat QRIS, dan kelas penuh masuk waitlist. Desain minimalis dengan ilustrasi bunga teratai di atas kolam merah muda dan pita hijau tua. Mirip halaman booking studio yoga, pilates, atau gym butik.">
+<meta name="claude:search" content="Website studio yoga Lotus Studio dengan dua cabang, Ketintang dan Klampis, berisi jadwal kelas mingguan per cabang dan alur booking memakai nomor WhatsApp. Pengunjung memilih kelas, member konfirmasi sekali ketuk, tamu drop-in membayar lewat QRIS, dan kelas penuh masuk waitlist. Desain minimalis dengan ilustrasi bunga teratai di atas kolam merah muda dan pita hijau tua. Mirip halaman booking studio yoga, pilates, atau gym butik.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -62,6 +62,12 @@ nav{display:flex;align-items:center;gap:24px;min-height:68px;max-width:1240px;ma
 
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
 .head p{max-width:34em}
+.seg{display:inline-flex;padding:4px;gap:4px;border-radius:999px;background:var(--soft)}
+.seg button{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--mut);font:600 16px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.full{flex-basis:100%;max-width:46em}
+.br{color:var(--acc);font-weight:600}
+.top{margin-top:14px}
 #days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin-bottom:12px}
 #days button{flex:none;scroll-snap-align:start;min-width:76px;min-height:68px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--mut);font:14px "DM Sans",sans-serif;cursor:pointer;display:grid;place-items:center;line-height:1.15;padding:8px 12px}
 #days b{font:400 24px Jost,sans-serif;color:var(--ink)}
@@ -160,8 +166,8 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:0}
 <div class="wrap">
   <div class="txt">
     <h1>Lotus Studio</h1>
-    <p class="lead">Studio yoga kecil, 14 mat per kelas. Pilih kelas, ketik nomor WhatsApp, selesai. Tidak perlu bikin akun.</p>
-    <div class="cta"><a class="btn" href="#jadwal">Lihat jadwal</a><a class="btn ghost" href="#harga">Harga dan paket</a></div>
+    <p class="lead">Studio yoga di Ketintang dan Klampis. Pilih cabang dan kelas, ketik nomor WhatsApp, selesai. Tidak perlu bikin akun.</p>
+    <div class="cta"><a class="btn" href="#ketintang" data-go="ketintang">Jadwal Ketintang</a><a class="btn" href="#klampis" data-go="klampis">Jadwal Klampis</a></div>
     <div id="next"></div>
   </div>
   <div class="art">
@@ -207,7 +213,8 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:0}
 <div class="wrap">
   <div class="head">
     <h2>Jadwal minggu ini</h2>
-    <p class="note">Jadwal, pengajar, harga, dan jumlah peserta di halaman ini contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
+    <div class="seg" id="brs" role="group" aria-label="Pilih cabang"><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
+    <p class="note full">Jadwal, pengajar, harga, dan jumlah peserta di halaman ini contoh. Mode demo: tidak ada pembayaran atau pesan WhatsApp yang benar-benar terkirim.</p>
   </div>
   <div id="days" role="group" aria-label="Pilih hari"></div>
   <div id="list"></div>
@@ -219,11 +226,11 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:0}
   <h2>Booking cukup pakai nomor WhatsApp</h2>
   <p class="sub">Kelas dipilih dulu, identitas belakangan. Member dan tamu lewat pintu yang sama; jalurnya baru berpisah setelah nomor dikenali.</p>
   <ol class="flow">
-    <li><h3>Pilih kelas</h3><p>Sisa mat terlihat langsung, tanpa login.</p></li>
+    <li><h3>Pilih cabang dan kelas</h3><p>Cabang pilihanmu diingat untuk kunjungan berikutnya. Sisa mat terlihat langsung, tanpa login.</p></li>
     <li><h3>Ketik nomor WhatsApp</h3><p>Nomor ini jadi identitasmu. Tidak ada akun, tidak ada password.</p></li>
     <li class="fork"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><span>atau</span><div><b>Tamu</b>Pilih drop-in atau paket, bayar QRIS. Mat ditahan 15 menit.</div></li>
-    <li><h3>Tiket masuk WhatsApp</h3><p>Isinya jadwal dan link batal. Pengingat datang 3 jam sebelum kelas.</p></li>
-    <li><h3>Datang</h3><p>Sebut nama di meja depan. Matmu sudah disiapkan.</p></li>
+    <li><h3>Tiket masuk WhatsApp</h3><p>Isinya cabang, jadwal, dan link batal. Pengingat datang 3 jam sebelum kelas.</p></li>
+    <li><h3>Datang</h3><p>Ke cabang yang tertulis di tiket. Sebut nama di meja depan, matmu sudah disiapkan.</p></li>
   </ol>
 </div>
 </section>
@@ -245,7 +252,9 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:0}
 <section class="band soft" id="aturan">
 <div class="wrap">
   <h2>Aturan kecil supaya kelas tetap nyaman</h2>
+  <p class="note top">Aturan di bawah ini usulan, belum final.</p>
   <div class="rules">
+    <div><h3>Satu kredit, dua cabang</h3><p>Paket yang dibeli di Ketintang bisa dipakai di Klampis, dan sebaliknya. Aturan batal dan waitlist sama di kedua cabang.</p></div>
     <div><h3>Batal paling lambat 6 jam sebelumnya</h3><p>Kredit kembali utuh. Tamu drop-in juga: pembayarannya jadi 1 kredit yang berlaku 30 hari. Lewat dari 6 jam, kredit hangus.</p></div>
     <div><h3>Kelas penuh? Masuk waitlist</h3><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Tamu baru bayar setelah dapat tempat, link bayarnya berlaku 30 menit.</p></div>
     <div><h3>Datang langsung tetap boleh</h3><p>Selama mat masih ada. Sebut nomor WhatsApp di meja depan dan bayar QRIS; nomormu langsung tercatat untuk booking berikutnya.</p></div>
@@ -257,10 +266,11 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:0}
 
 <footer class="band" id="lokasi">
 <div class="wrap">
-  <div><h3>Lotus Studio</h3><p>Studio yoga kecil, 14 mat per kelas.</p></div>
-  <div><h3>Alamat</h3><p>Jl. Kenanga No. 8<br>Buka setiap hari, 06.30 sampai 20.30</p></div>
+  <div><h3>Lotus Studio</h3><p>Studio yoga di Ketintang dan Klampis.</p></div>
+  <div><h3>Cabang Ketintang</h3><p>Alamat lengkap belum diisi.</p></div>
+  <div><h3>Cabang Klampis</h3><p>Alamat lengkap belum diisi.</p></div>
   <div><h3>Kontak</h3><p>WhatsApp 0812 555 0199</p></div>
-  <p class="note">Alamat dan kontak contoh.</p>
+  <p class="note">Nomor WhatsApp contoh.</p>
 </div>
 </footer>
 
@@ -280,14 +290,26 @@ const rp=n=>'Rp '+n.toLocaleString('id-ID');
 const hm=d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
 const dlong=d=>`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
 const dshort=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
+const BR={ketintang:'Ketintang',klampis:'Klampis'};
 const T={
-  1:[['07:00',60,'Hatha Pagi','Semua level','Sekar'],['18:30',75,'Vinyasa Flow','Menengah','Dimas']],
-  2:[['07:00',60,'Yoga Pemula','Pemula','Rara'],['19:00',75,'Yin & Restorative','Semua level','Sekar']],
-  3:[['07:00',60,'Hatha Pagi','Semua level','Sekar'],['12:15',45,'Yoga Jam Makan Siang','Semua level','Rara'],['18:30',60,'Power Vinyasa','Menengah','Bayu']],
-  4:[['07:00',60,'Vinyasa Flow','Menengah','Dimas'],['19:00',60,'Yoga Pemula','Pemula','Rara']],
-  5:[['07:00',60,'Hatha Pagi','Semua level','Bayu'],['18:30',75,'Yin & Restorative','Semua level','Sekar']],
-  6:[['08:00',75,'Vinyasa Flow','Menengah','Dimas'],['10:00',60,'Yoga Pemula','Pemula','Rara'],['16:00',75,'Yin & Restorative','Semua level','Sekar']],
-  0:[['08:00',75,'Slow Flow','Semua level','Bayu'],['10:00',60,'Yoga Pemula','Pemula','Rara']]
+  ketintang:{
+    1:[['07:00',60,'Hatha Pagi','Semua level','Sekar'],['18:30',75,'Vinyasa Flow','Menengah','Dimas']],
+    2:[['07:00',60,'Yoga Pemula','Pemula','Rara'],['19:00',75,'Yin & Restorative','Semua level','Sekar']],
+    3:[['07:00',60,'Hatha Pagi','Semua level','Sekar'],['18:30',60,'Power Vinyasa','Menengah','Bayu']],
+    4:[['07:00',60,'Vinyasa Flow','Menengah','Dimas'],['19:00',60,'Yoga Pemula','Pemula','Rara']],
+    5:[['07:00',60,'Hatha Pagi','Semua level','Bayu'],['18:30',75,'Yin & Restorative','Semua level','Sekar']],
+    6:[['08:00',75,'Vinyasa Flow','Menengah','Dimas'],['10:00',60,'Yoga Pemula','Pemula','Rara']],
+    0:[['08:00',75,'Slow Flow','Semua level','Bayu']]
+  },
+  klampis:{
+    1:[['06:30',60,'Slow Flow','Semua level','Rara'],['19:00',60,'Yoga Pemula','Pemula','Bayu']],
+    2:[['12:15',45,'Yoga Jam Makan Siang','Semua level','Rara'],['18:30',75,'Vinyasa Flow','Menengah','Dimas']],
+    3:[['06:30',60,'Hatha Pagi','Semua level','Sekar'],['19:00',75,'Yin & Restorative','Semua level','Sekar']],
+    4:[['18:30',60,'Power Vinyasa','Menengah','Bayu']],
+    5:[['06:30',60,'Slow Flow','Semua level','Rara'],['19:00',75,'Vinyasa Flow','Menengah','Dimas']],
+    6:[['09:00',60,'Hatha Pagi','Semua level','Sekar'],['16:00',75,'Yin & Restorative','Semua level','Sekar']],
+    0:[['09:00',60,'Yoga Pemula','Pemula','Rara']]
+  }
 };
 const PLAN={
   trial:{n:'Kelas perdana',p:100000,c:0,d:'Harga khusus kunjungan pertama.'},
@@ -303,24 +325,26 @@ const mins=c=>Math.round((c.e-c.s)/6e4);
 const isPast=c=>c.s<=Date.now();
 
 const cls=[];
-for(let i=0;i<7;i++){
+for(const br in T)for(let i=0;i<7;i++){
   const d=plus(i);
-  for(const [t,m,n,l,te] of T[d.getDay()]){
+  for(const [t,m,n,l,te] of T[br][d.getDay()]||[]){
     const [H,M]=t.split(':').map(Number);
     const s=new Date(d);s.setHours(H,M,0,0);
-    const h=hash(d.toDateString()+t);
+    const h=hash(br+d.toDateString()+t);
     const b=Math.min(CAP,5+h%11);
-    cls.push({id:`c${i}-${t.replace(':','')}`,i,s,e:new Date(+s+m*6e4),n,l,te,b,w:b>=CAP?1+h%3:0});
+    cls.push({id:`${br}-${i}-${t.replace(':','')}`,br,i,s,e:new Date(+s+m*6e4),n,l,te,b,w:b>=CAP?1+h%3:0});
   }
 }
-const yin=cls.find(c=>c.n.startsWith('Yin')&&!isPast(c));
-if(yin){yin.b=CAP;yin.w=Math.max(yin.w,2)}
+for(const br in T){const y=cls.find(c=>c.br===br&&c.n.startsWith('Yin')&&!isPast(c));if(y){y.b=CAP;y.w=Math.max(y.w,2)}}
+const store={get(){try{return localStorage.getItem('lotus-cabang')}catch(e){return null}},set(v){try{localStorage.setItem('lotus-cabang',v)}catch(e){}}};
 
 let people={
   '628125550101':{name:'Nadia',cr:7,until:plus(54).getTime()},
   '628125550202':{name:'Bima',cr:0,v:1}
 };
 let bk={},day=0,cur=null,timer=0;
+const hashBr=()=>BR[location.hash.slice(1)]?location.hash.slice(1):null;
+let br=hashBr()||(BR[store.get()]?store.get():'ketintang');
 
 const norm=r=>{let d=r.replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
 const fmtPh=n=>{const s='0'+n.slice(2);return s.length<=11?s.replace(/^(\d{4})(\d{3})(\d+)$/,'$1 $2 $3'):s.replace(/^(\d{4})(\d{4})(\d+)$/,'$1 $2 $3')};
@@ -338,13 +362,14 @@ function seat(c){
 }
 function render(){
   $('#days').innerHTML=[...Array(7)].map((_,i)=>{const d=plus(i);return `<button type="button" data-d="${i}" aria-pressed="${i===day}">${i===0?'Hari ini':DAY[d.getDay()].slice(0,3)}<b>${d.getDate()}</b></button>`}).join('');
-  const list=cls.filter(c=>c.i===day);
-  $('#list').innerHTML=list.map(c=>`<div class="row${isPast(c)?' past':''}"><div class="time">${hm(c.s)}<small>${mins(c)} menit</small></div><div class="cls"><h3>${esc(c.n)}</h3><p>${esc(c.l)} · bersama ${esc(c.te)}</p></div>${seat(c)}${rowBtn(c)}</div>`).join('')||'<p class="empty">Tidak ada kelas di hari ini.</p>';
-  const nx=cls.find(c=>!isPast(c));
-  $('#next').innerHTML=nx?`<span class="note">Kelas berikutnya</span><strong>${esc(nx.n)}, ${DAY[nx.s.getDay()]} ${hm(nx.s)}</strong><span class="${left(nx)<=3?'acc':''}">${nx.b>=CAP?'Penuh':'Sisa '+left(nx)+' mat'}</span>${rowBtn(nx)}`:'';
+  document.querySelectorAll('#brs [data-br]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.br===br));
+  const list=cls.filter(c=>c.br===br&&c.i===day);
+  $('#list').innerHTML=list.map(c=>`<div class="row${isPast(c)?' past':''}"><div class="time">${hm(c.s)}<small>${mins(c)} menit</small></div><div class="cls"><h3>${esc(c.n)}</h3><p>${esc(c.l)} · bersama ${esc(c.te)}</p></div>${seat(c)}${rowBtn(c)}</div>`).join('')||`<p class="empty">Tidak ada kelas di cabang ${BR[br]} hari ini.</p>`;
+  const nx=cls.find(c=>c.br===br&&!isPast(c));
+  $('#next').innerHTML=nx?`<span class="note">Kelas berikutnya di ${BR[br]}</span><strong>${esc(nx.n)}, ${DAY[nx.s.getDay()]} ${hm(nx.s)}</strong><span class="${left(nx)<=3?'acc':''}">${nx.b>=CAP?'Penuh':'Sisa '+left(nx)+' mat'}</span>${rowBtn(nx)}`:'';
 }
 
-const sum=c=>`<div class="sum"><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.l)} · bersama ${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=CAP?`Penuh, ${c.w} orang di waitlist`:`Sisa ${left(c)} dari ${CAP} mat`}</span></div>`;
+const sum=c=>`<div class="sum"><span class="br">Cabang ${BR[c.br]}</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} menit</span><b>${esc(c.n)}</b><span>${esc(c.l)} · bersama ${esc(c.te)}</span><span class="${left(c)<=3?'acc':''}">${c.b>=CAP?`Penuh, ${c.w} orang di waitlist`:`Sisa ${left(c)} dari ${CAP} mat`}</span></div>`;
 
 const V={
   phone:()=>`${sum(cur.c)}
@@ -358,7 +383,7 @@ const V={
     <p class="demo">Coba nomor demo: <b>0812 555 0101</b> member dengan kredit, <b>0812 555 0202</b> pernah drop-in, atau nomor lain sebagai tamu baru.</p>`,
   member:()=>{const p=people[cur.ph],c=cur.c,full=c.b>=CAP;
     return `${sum(c)}
-    <div class="g"><p class="big">Halo, ${esc(p.name)}.</p><p>Sisa <b>${p.cr} kredit</b>, berlaku sampai ${dshort(new Date(p.until))}.</p></div>
+    <div class="g"><p class="big">Halo, ${esc(p.name)}.</p><p>Sisa <b>${p.cr} kredit</b>, bisa dipakai di dua cabang sampai ${dshort(new Date(p.until))}.</p></div>
     ${full?`<p>Kelas ini penuh. Kamu masuk waitlist di urutan ke-${c.w+1}, dan kredit baru terpotong kalau kamu dapat tempat.</p><button class="btn wide" type="button" data-a="wait">Masuk waitlist</button>`
           :`<button class="btn wide" type="button" data-a="use">Konfirmasi, pakai 1 kredit</button>`}
     <button class="link" type="button" data-a="back">Bukan kamu? Ganti nomor</button>`},
@@ -391,9 +416,9 @@ const V={
     else if(PLAN[m.how].c)info=`${PLAN[m.how].n} aktif: sisa ${p.cr} kredit, berlaku sampai ${dshort(new Date(p.until))}. Booking berikutnya cukup ketik nomor.`;
     else info=`Pembayaran ${rp(PLAN[m.how].p)} diterima. Nomormu sudah tercatat, jadi booking berikutnya lebih cepat.`;
     return `<p class="big">${m.st==='in'?'Kamu terdaftar.':`Kamu di waitlist, urutan ke-${m.pos}.`}</p>
-    <div class="tk"><b>${esc(c.n)}</b><span>${dlong(c.s)}, ${hm(c.s)}</span><span>${mins(c)} menit bersama ${esc(c.te)}</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
+    <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span><span>${dlong(c.s)}, ${hm(c.s)}</span><span>${mins(c)} menit bersama ${esc(c.te)}</span><span class="note">Atas nama ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
-    <p class="note">Tiket dan link batal kami kirim ke WhatsApp. Pengingat datang 3 jam sebelum kelas.</p>
+    <p class="note">Tiket dan link batal kami kirim ke WhatsApp. Pengingat datang 3 jam sebelum kelas, lengkap dengan alamat cabang ${BR[c.br]}.</p>
     <button class="btn wide" type="button" data-a="close">Selesai</button>`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Keluar dari waitlist tidak ada biayanya.';
@@ -439,6 +464,10 @@ $('#x').addEventListener('click',close);
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-b]');
   if(b){open(cls.find(c=>c.id===b.dataset.b));return}
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();setBr(g.dataset.go);$('#jadwal').scrollIntoView();return}
+  const r=e.target.closest('[data-br]');
+  if(r){setBr(r.dataset.br);return}
   const d=e.target.closest('[data-d]');
   if(d){day=+d.dataset.d;render();$(`[data-d="${day}"]`)?.focus()}
 });
@@ -492,13 +521,16 @@ sb.addEventListener('click',e=>{
   }
 });
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Level:c.l,Pengajar:c.te,Durasi:mins(c)+' menit','Sisa mat':c.b>=CAP?'Penuh':String(left(c))}))));
+function setBr(v){if(!BR[v])return;br=v;store.set(v);render()}
+addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').scrollIntoView()}});
+addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Cabang:BR[c.br],Hari:dlong(c.s),Jam:hm(c.s),Kelas:c.n,Level:c.l,Pengajar:c.te,Durasi:mins(c)+' menit','Sisa mat':c.b>=CAP?'Penuh':String(left(c))}))));
 
 const hot=self.claude?.hot;
-hot?.snapshot?.(()=>({k:base.toDateString(),day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
+hot?.snapshot?.(()=>({k:'v2'+base.toDateString(),br,day,bk,people,cls:cls.map(c=>[c.b,c.w])}));
 const start=d=>{
-  if(d&&d.k===base.toDateString()){day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
+  if(d&&d.k==='v2'+base.toDateString()){if(BR[d.br]&&!hashBr())br=d.br;day=d.day|0;bk=d.bk||{};people=d.people||people;(d.cls||[]).forEach(([b,w],i)=>{if(cls[i]){cls[i].b=b;cls[i].w=w}})}
   render();
+  if(hashBr())$('#jadwal').scrollIntoView();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
