@@ -6,7 +6,7 @@
 <title>Lotus Studio</title>
 <meta name="description" content="Lotus Studio, studio yoga di Ketintang dan Klampis, Surabaya. Kelas harian untuk semua level, booking cukup pakai nomor WhatsApp.">
 <meta name="theme-color" content="#1c2a23">
-<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua cabang, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero hijau tua dengan panel kelas terdekat di dua cabang, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua cabang berisi alamat dan jumlah kelas per jenis (yoga, aerial, pilates, wheel yoga, TRX), pita gelap tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, aturan studio dan usulan dalam dua kolom akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, tamu transfer ke rekening pemilik, kelas penuh masuk waitlist. Warna krem, hijau daun, dan emas, huruf serif seperti logo.">
+<meta name="claude:search" content="Website studio yoga Lotus Studio Surabaya dengan dua cabang, Ketintang dan Klampis, memakai jadwal asli dari pengumuman WhatsApp studio. Hero hijau tua dengan panel kelas terdekat di dua cabang, jadwal 7 hari dengan kartu kelas tepat di bawah hero, kartu dua cabang berisi alamat dan jumlah kelas per jenis (yoga, aerial, pilates, wheel yoga, TRX), pita gelap tiga langkah booking, kartu harga dengan paket 10 kelas yang ditonjolkan, aturan studio dan usulan dalam dua kolom akordeon, menu layar penuh, dan fitur Booking saya. Booking memakai nomor WhatsApp: member konfirmasi sekali ketuk, drop-in transfer ke rekening pemilik, kelas penuh masuk waitlist. Warna krem, hijau daun, dan emas, huruf serif seperti logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -334,10 +334,10 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <div class="wrap">
   <p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Cara booking</p>
   <h2>Tiga langkah, tanpa akun</h2>
-  <p class="sub">Kelas dipilih dulu, identitas belakangan. Member dan tamu lewat pintu yang sama.</p>
+  <p class="sub">Kelas dipilih dulu, identitas belakangan.</p>
   <ol class="steps">
     <li><span class="n">01</span><h3>Pilih kelas</h3><p>Pilih cabang, hari, dan jam. Sisa tempat kelihatan langsung, tanpa login.</p></li>
-    <li><span class="n">02</span><h3>Ketik nomor WhatsApp</h3><div class="split"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><div><b>Tamu</b>Pilih drop-in atau paket 10 kelas, lalu transfer ke rekening Lotus. Tempat ditahan 60 menit, sampai pemilik mengonfirmasi.</div></div></li>
+    <li><span class="n">02</span><h3>Ketik nomor WhatsApp</h3><div class="split"><div><b>Member</b>Konfirmasi sekali ketuk, kredit terpotong otomatis.</div><div><b>Drop-in</b>Transfer ke rekening Lotus, boleh sekalian beli paket 10 kelas. Tempat ditahan 60 menit, sampai pemilik mengonfirmasi.</div></div></li>
     <li><span class="n">03</span><h3>Datang</h3><p>Tiket langsung masuk ke WhatsApp. Pengingat datang 3 jam sebelum kelas, sekaligus memastikan kelasnya jalan. Datang saja ke cabangnya.</p></li>
   </ol>
 </div>
@@ -371,9 +371,9 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
     </div>
     <div>
       <p class="rl">Usulan, belum diputuskan</p>
-      <details><summary>Kelas penuh? Masuk waitlist</summary><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Tamu baru bayar setelah dapat tempat, info transfernya dikirim saat itu dan berlaku 30 menit.</p></details>
+      <details><summary>Kelas penuh? Masuk waitlist</summary><p>Begitu ada yang batal, urutan pertama otomatis naik dan dapat WhatsApp. Drop-in baru bayar setelah dapat tempat, info transfernya dikirim saat itu dan berlaku 30 menit.</p></details>
       <details><summary>Kalau kelas dibatalkan</summary><p>Semua peserta dapat WhatsApp, kredit atau pembayaran kembali penuh tanpa perlu diminta.</p></details>
-      <details><summary>Tamu drop-in yang batal</summary><p>Pembayarannya jadi 1 kredit yang berlaku 30 hari, dengan batas batal yang sama: 2 jam sebelum kelas.</p></details>
+      <details><summary>Drop-in yang batal</summary><p>Pembayarannya jadi 1 kredit yang berlaku 30 hari, dengan batas batal yang sama: 2 jam sebelum kelas.</p></details>
       <details><summary>Transfer dikonfirmasi manual</summary><p>Studio tidak punya resepsionis, jadi pemilik mengecek transfer lalu mengonfirmasi lewat WhatsApp. Tempatmu ditahan 60 menit sambil menunggu.</p></details>
     </div>
   </div>
@@ -602,7 +602,7 @@ const V={
       <p class="err" id="perr" hidden></p>
       <button class="btn wide">Lanjut</button>
     </form>
-    <p class="demo">Coba nomor demo: <b>0812 555 0101</b> member dengan kredit, <b>0812 555 0202</b> pernah drop-in, atau nomor lain sebagai tamu baru.</p>`,
+    <p class="demo">Coba nomor demo: <b>0812 555 0101</b> member dengan kredit, <b>0812 555 0202</b> pernah drop-in, atau nomor lain sebagai drop-in baru.</p>`,
   member:()=>{const p=people[cur.ph],c=cur.c,full=c.b>=c.cap;
     return `${sum(c)}
     <div class="g"><p class="big">Halo, ${esc(p.name)}.</p><p>Sisa <b>${p.cr} kredit</b>, bisa dipakai di dua cabang sampai ${dshort(new Date(p.until))}.</p></div>
