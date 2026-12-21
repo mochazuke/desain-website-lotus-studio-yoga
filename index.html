@@ -176,8 +176,13 @@ background:linear-gradient(180deg,#0e1511b0 0%,#0e151100 32%,#0e151100 50%,#0e15
 .plan.hl h3,.plan.hl .price small,.plan.hl ul{color:color-mix(in srgb,var(--accInk) 78%,transparent)}
 .plan.hl li::before{background:var(--gold)}
 .badge{position:absolute;top:-13px;left:24px;background:var(--gold);color:#1e2420;font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.pg{font:500 clamp(26px,2.4vw,32px)/1.1 var(--serif);margin-top:44px}
+.pg+.plans{margin-top:20px}
+.plans.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.deal .tl{margin-left:6px;white-space:nowrap}
 .deal{margin-top:30px;color:var(--mut);max-width:46em}
 .deal b{color:var(--ink);font-weight:500}
+@media(max-width:900px){.plans.three{grid-template-columns:minmax(0,1fr);row-gap:34px}}
 @media(max-width:700px){.plans{grid-template-columns:minmax(0,1fr);row-gap:34px}}
 
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:44px}
@@ -350,13 +355,20 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--acc);outline:2px
 <div class="wrap">
   <div class="head">
     <div><p class="kick"><svg class="orn" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg>Harga</p><h2>Harga dan paket</h2></div>
-    <p class="note">Harga paket 10 kelas masih harga lama, belum dikonfirmasi.</p>
   </div>
+  <h3 class="pg">Kelas reguler</h3>
   <div class="plans">
     <div class="plan"><h3>Drop-in</h3><p class="price"><small>Rp</small>100.000</p><ul><li>1 kelas, jenis apa saja</li><li>Transfer saat booking</li></ul></div>
     <div class="plan hl"><span class="badge">Hemat Rp 25.000 per kelas</span><h3>Paket 10 kelas</h3><p class="price"><small>Rp</small>750.000</p><ul><li>Rp 75.000 per kelas</li><li>Berlaku 3 bulan</li></ul></div>
   </div>
   <p class="deal">Paket hanya berlaku di cabang tempat kamu membelinya. Harganya sama di Ketintang dan Klampis.</p>
+  <h3 class="pg">Private</h3>
+  <div class="plans three">
+    <div class="plan"><h3>Drop-in private</h3><p class="price"><small>Rp</small>600.000</p><ul><li>1 sesi</li><li>Maksimal 3 orang</li></ul></div>
+    <div class="plan"><h3>Paket 5 sesi</h3><p class="price"><small>Rp</small>3.000.000</p><ul><li>Rp 600.000 per sesi</li><li>Berlaku 2 bulan</li><li>Maksimal 3 orang</li></ul></div>
+    <div class="plan hl"><span class="badge">Hemat Rp 50.000 per sesi</span><h3>Paket 10 sesi</h3><p class="price"><small>Rp</small>5.500.000</p><ul><li>Rp 550.000 per sesi</li><li>Berlaku 3 bulan</li><li>Maksimal 3 orang</li></ul></div>
+  </div>
+  <p class="deal">Jadwal private diatur langsung lewat WhatsApp, tidak ada di daftar kelas. <a class="tl" href="https://wa.me/6282143866060?text=Halo%20Lotus%2C%20saya%20mau%20tanya%20sesi%20private" rel="noopener">Tanya sesi private</a></p>
 </div>
 </section>
 
@@ -420,12 +432,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const CAPS={ketintang:10,klampis:15},CUT=2,MIN=3,LOCK=4; // kuota per cabang dari pemilik; CUT, MIN, LOCK dari aturan studio
+const CAPS={ketintang:10,klampis:13},CUT=2,MIN=3,LOCK=4; // kuota = batas bawah dari pemilik (Ketintang 10-12, Klampis 13-16); CUT, MIN, LOCK dari aturan studio
 const rp=n=>'Rp '+n.toLocaleString('id-ID');
 const hm=d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
 const dlong=d=>`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
 const dshort=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
-const REK={bank:'BCA',no:'862 046 6671',an:'Eko Surya Putra Honggara'};
+const REK={ketintang:{bank:'BCA',no:'862 046 6671',an:'Eko Surya Putra Honggara'},klampis:{bank:'BCA',no:'672 083 8531',an:'Dwi Rosaria Widiyarini'}};
 const HOLD=3600; // detik tempat ditahan menunggu transfer, usulan
 const BR={ketintang:'Ketintang',klampis:'Klampis'};
 const ADDR={ketintang:'Jl. Ketintang Baru Selatan I Blok F No. 35',klampis:'Bromo Swalayan lantai 2, Jl. Klampis Jaya'};
@@ -655,10 +667,10 @@ const V={
       <button class="btn wide" id="paybtn">Lanjut, ${rp(PLAN[cur.plan].p)}</button>`}
     </form>
     <button class="link" type="button" data-a="back">Ganti nomor</button>`},
-  pay:()=>{const pl=PLAN[cur.plan];
-    return `<p class="big">Transfer ke rekening Lotus</p>
+  pay:()=>{const pl=PLAN[cur.plan],rk=REK[cur.c.br];
+    return `<p class="big">Transfer ke rekening Lotus ${BR[cur.c.br]}</p>
     <div class="rek">
-      <div><div><span>${REK.bank} atas nama ${esc(REK.an)}</span><b>${REK.no}</b></div><button type="button" data-copy="${REK.no.replace(/\D/g,'')}">Salin</button></div>
+      <div><div><span>${rk.bank} atas nama ${esc(rk.an)}</span><b>${rk.no}</b></div><button type="button" data-copy="${rk.no.replace(/\D/g,'')}">Salin</button></div>
       <div><div><span>Jumlah, untuk ${pl.n.toLowerCase()}</span><b>${rp(pl.p)}</b></div><button type="button" data-copy="${pl.p}">Salin</button></div>
     </div>
     <p class="note">Setelah transfer, pemilik Lotus mengecek dan mengonfirmasi lewat WhatsApp ke nomor ${fmtPh(cur.ph)}.</p>
