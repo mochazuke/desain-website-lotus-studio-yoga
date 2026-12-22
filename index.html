@@ -1997,7 +1997,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     pg.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mi));
     /* a teacher starts with the classes that still need a check, whatever month is open below */
     const todo=own?[]:unchecked().reverse();
-    el('stTop').innerHTML=todo.length?`<h3>${many(todo.length,'class','classes')} to check</h3>${todo.map(c=>`<article class="cl sm" data-loc="${c.br}"><div class="tm"><span class="hm">${hm(c.s)}</span><small>${c.s.getDate()} ${MON[c.s.getMonth()]}</small></div><div><h3>${esc(c.name)}</h3><p class="meta">${ic('i-g')}${c.booked} booked · ${BR[c.br]}</p></div><button class="btn" type="button" data-abs="${c.k}" aria-label="Check who came to ${esc(c.name)}, ${sday(c.s)}">Check</button></article>`).join('')}`:'';
+    el('stTop').innerHTML=todo.length?`<h3>${many(todo.length,'class','classes')} to check</h3>${todo.map(c=>`<article class="cl sm" data-loc="${c.br}"><div class="tm"><span class="hm">${hm(c.s)}</span><small>${c.s.getDate()} ${MON[c.s.getMonth()]}</small></div><div><h3>${esc(c.name)}</h3><p class="meta">${ic('i-g')}${c.booked} paid · ${BR[c.br]}</p></div><button class="btn" type="button" data-abs="${c.k}" aria-label="Check who came to ${esc(c.name)}, ${sday(c.s)}">Check</button></article>`).join('')}`:'';
     const need=own?[[unchecked(mi).length,'class without attendance','classes without attendance','todo','Pay waits until the teacher has checked it.']].filter(x=>x[0]):[],
       ready=L.filter(s=>s.st==='ready').length,groups=Object.keys(BR).map(b=>[b,L.filter(s=>s.br===b)]).filter(x=>x[1].length);
     el('stBody').innerHTML=!L.length?`<div class="empty"><p>No classes in ${mname(mi)} yet.</p></div>`:
@@ -2036,7 +2036,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
       if(z)return `${csum(c)}<p class="big">${c.run?`${c.came.length} of ${c.booked} came.`:'This class did not run.'}</p>
         ${c.run?`<div class="abs">${c.names.map(n=>chip(n,c.came.includes(n),1)).join('')}</div>`:''}
         <p class="note">The ${mname(c.m)} payslip is ${z.paid?'paid':'approved'}, so this list is locked. ${role==='owner'?'Reopen the payslip to change it.':'If something is wrong, the owner can reopen it.'}</p>${bk_}`;
-      if(!d.run)return `${csum(c)}<p class="big">This class did not run.</p><p>${c.booked<MIN?`${c.booked} booked, and a class needs ${MIN}. `:''}It pays ${rate(c.te,c.br).off?rp(rate(c.te,c.br).off):'nothing'}.</p><button class="btn wide ghost" type="button" data-s="ran">It did run</button>${bk_}`;
+      if(!d.run)return `${csum(c)}<p class="big">This class did not run.</p><p>${c.booked<MIN?`${c.booked} paid, and a class needs ${MIN}. `:''}It pays ${rate(c.te,c.br).off?rp(rate(c.te,c.br).off):'nothing'}.</p><button class="btn wide ghost" type="button" data-s="ran">It did run</button>${bk_}`;
       return `${csum(c)}
       <div class="cnt"><p class="big" aria-live="polite"><span class="num" id="cnt">${d.came.size}</span> of ${c.booked} came</p><button class="btn ghost" type="button" data-s="all">Everyone came</button></div>
       <div class="abs" role="group" aria-label="Who came">${c.names.map(n=>chip(n,d.came.has(n))).join('')}</div>
@@ -2081,7 +2081,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
         ${field('r-off','Fee for a class that did not run (Rp)',r.off)}</div></details>
       <p class="demo" id="rex"></p><button class="btn wide">Save rates</button></form>
       <p class="note">Approved payslips keep the rate they were approved with. One teacher can have another rate, set it in the payslip.</p>`},
-    todo:()=>{head('Attendance');const l=unchecked(mi);return l.length?`<p class="big">${many(l.length,'class','classes')} not checked yet.</p>${l.map(c=>`<div class="tdo"><span class="br">${BR[c.br]} location</span><b>${esc(c.name)}</b><span class="note">${esc(c.te)}, ${sday(c.s)}, ${hm(c.s)}, ${c.booked} booked</span><div class="two"><a class="btn" href="${remind(c)}" target="_blank" rel="noopener">Remind</a><button class="btn ghost" type="button" data-s="abs" data-k="${c.k}">Check it</button></div></div>`).join('')}`:'<p class="big">Every class is checked.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
+    todo:()=>{head('Attendance');const l=unchecked(mi);return l.length?`<p class="big">${many(l.length,'class','classes')} not checked yet.</p>${l.map(c=>`<div class="tdo"><span class="br">${BR[c.br]} location</span><b>${esc(c.name)}</b><span class="note">${esc(c.te)}, ${sday(c.s)}, ${hm(c.s)}, ${c.booked} paid</span><div class="two"><a class="btn" href="${remind(c)}" target="_blank" rel="noopener">Remind</a><button class="btn ghost" type="button" data-s="abs" data-k="${c.k}">Check it</button></div></div>`).join('')}`:'<p class="big">Every class is checked.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
 
     pic:()=>{const s=cur.s;head('Payslip');tix={...slipPic(s),text:`Payslip ${mfull(s.m)}, Lotus Studio ${BR[s.br]} (DEMO, sample data)`};
       return `<div class="msg pic slipic"><img class="tix" src="${tix.url}" alt="${esc(`Payslip ${mfull(s.m)} for ${s.te}, Lotus Studio ${BR[s.br]}. ${many(s.ran,'class','classes')}, ${many(s.ppl,'participant')}, total ${money(s.total)}. Sample.`)}"></div>
