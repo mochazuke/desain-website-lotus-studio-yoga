@@ -465,6 +465,7 @@ details.shut summary::after{transform:none}
 .pick.past{cursor:default;border-style:solid;box-shadow:none;color:var(--mut)}
 .pick.past:hover{border-color:var(--line);box-shadow:none}
 .pick.past:active{transform:none}
+.pick .meta{margin-top:2px}
 </style>
 </head>
 <body>
@@ -820,7 +821,7 @@ const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return
 let myPh=typeof mem.get('lotus-nomor')==='string'?mem.get('lotus-nomor'):'';
 const remember=n=>{myPh=n||'';mem.set('lotus-nomor',n||null)};
 const touched=new Set();
-const snap=()=>{for(const c of cls){const m=bk[c.id];if(m)m.info={br:c.br,s:+c.s,n:c.n}}};
+const snap=()=>{for(const c of cls){const m=bk[c.id];if(m)m.info={br:c.br,s:+c.s,n:c.n,te:who(c)}}};
 const save=()=>snap()||mem.set('lotus-data',{bk,people,seats:Object.fromEntries(cls.filter(c=>touched.has(c.id)).map(c=>[c.id,[c.b,c.w]]))});
 {const d=mem.get('lotus-data');if(d&&d.bk&&d.people){people=d.people;
   for(const id in d.bk)if(d.bk[id].info)bk[id]=d.bk[id];
@@ -838,7 +839,7 @@ const nextDay=f=>{for(let i=f+1;i<7;i++)if(hasUp(i))return i;return -1};
 function seedDemo(n,histOnly){
   const p=people[n];if(n!=='628125550101'||!p)return;
   /* contoh riwayat, hanya untuk nomor demo */
-  if(!bk['demo-past-1'])[[2,18,30,'Vinyasa Yoga'],[5,9,0,'Hatha Yoga']].forEach(([ago,H,M,name],i)=>{const d=plus(-ago);d.setHours(H,M,0,0);bk['demo-past-'+(i+1)]={ph:n,name:p.name,st:'in',how:'cr',info:{br:'ketintang',s:+d,n:name}}});
+  if(!bk['demo-past-1']?.info.te)[[2,18,30,'Vinyasa Yoga'],[5,9,0,'Hatha Yoga']].forEach(([ago,H,M,name],i)=>{const d=plus(-ago);d.setHours(H,M,0,0);bk['demo-past-'+(i+1)]={ph:n,name:p.name,st:'in',how:'cr',info:{br:'ketintang',s:+d,n:name,te:'Widuri'}}});
   if(histOnly||p.seeded)return;p.seeded=1;
   const c=cls.find(c=>c.br==='ketintang'&&c.i>=1&&c.b<c.cap&&!bk[c.id]);
   if(c){c.b++;bk[c.id]={ph:n,name:p.name,st:'in',how:'cr'};touched.add(c.id)}
@@ -1000,11 +1001,11 @@ const V={
     const mine=Object.keys(bk).filter(id=>bk[id].ph===cur.ph);
     const l=mine.map(id=>cls.find(c=>c.id===id)).filter(c=>c&&!isPast(c)).sort((a,b)=>a.s-b.s);
     const old=mine.map(id=>bk[id]).filter(m=>m.info&&m.info.s<=Date.now()).sort((a,b)=>b.info.s-a.info.s).slice(0,6);
-    const row=(br,name,d,tag,cl)=>`<span class="br">${BR[br]} location</span><b>${esc(name)}</b><span>${dlong(d)}, ${hm(d)}</span><span class="tag ${cl}">${tag}</span>`;
+    const row=(br,name,d,te,tag,cl)=>`<span class="br">${BR[br]} location</span><b>${esc(name)}</b><span>${dlong(d)}, ${hm(d)}</span>${te?`<span class="meta">${ic('i-p')}${esc(te)}</span>`:''}<span class="tag ${cl}">${tag}</span>`;
     const up=l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
-    <div class="g">${l.map(c=>{const m=bk[c.id],t=m.st!=='in'?['Waitlist #'+m.pos,'wait']:m.pend?['Pending','pend']:['Booked','ok'];return `<button class="pick" type="button" data-pick="${c.id}">${row(c.br,c.n,c.s,t[0],t[1])}</button>`}).join('')}</div>`
+    <div class="g">${l.map(c=>{const m=bk[c.id],t=m.st!=='in'?['Waitlist #'+m.pos,'wait']:m.pend?['Pending','pend']:['Booked','ok'];return `<button class="pick" type="button" data-pick="${c.id}">${row(c.br,c.n,c.s,who(c),t[0],t[1])}</button>`}).join('')}</div>`
     :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button>`;
-    const hist=old.length?`<p class="hh">History</p><div class="g">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished';return `<div class="pick past">${row(m.info.br,m.info.n,new Date(m.info.s),t,'done')}</div>`}).join('')}</div>`:'';
+    const hist=old.length?`<p class="hh">History</p><div class="g">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished';return `<div class="pick past">${row(m.info.br,m.info.n,new Date(m.info.s),m.info.te,t,'done')}</div>`}).join('')}</div>`:'';
     return up+hist+'<button class="link" type="button" data-a="find">Not you? Change number</button>'},
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Close</button>`
 };
