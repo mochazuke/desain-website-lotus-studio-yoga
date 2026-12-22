@@ -455,6 +455,16 @@ details.shut summary::after{transform:none}
 .stub b{font:500 24px/1.1 var(--serif)}
 .walink{justify-self:start;color:var(--inky);overflow-wrap:anywhere;text-align:left;min-height:40px}
 .when{justify-self:center;font-size:12px;color:var(--mut)}
+
+/* my bookings: status labels and history */
+.tag{justify-self:start;font:500 12px/1 var(--sans);letter-spacing:.02em;padding:6px 10px;border-radius:999px;margin-top:4px}
+.tag.ok{background:var(--zest);color:var(--navy)}
+.tag.pend,.tag.wait{border:1.5px dashed var(--inky);color:var(--inky);padding-block:5px}
+.tag.done{background:var(--soft);color:var(--mut)}
+.hh{font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.pick.past{cursor:default;border-style:solid;box-shadow:none;color:var(--mut)}
+.pick.past:hover{border-color:var(--line);box-shadow:none}
+.pick.past:active{transform:none}
 </style>
 </head>
 <body>
@@ -810,8 +820,10 @@ const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return
 let myPh=typeof mem.get('lotus-nomor')==='string'?mem.get('lotus-nomor'):'';
 const remember=n=>{myPh=n||'';mem.set('lotus-nomor',n||null)};
 const touched=new Set();
-const save=()=>mem.set('lotus-data',{bk,people,seats:Object.fromEntries(cls.filter(c=>touched.has(c.id)).map(c=>[c.id,[c.b,c.w]]))});
+const snap=()=>{for(const c of cls){const m=bk[c.id];if(m)m.info={br:c.br,s:+c.s,n:c.n}}};
+const save=()=>snap()||mem.set('lotus-data',{bk,people,seats:Object.fromEntries(cls.filter(c=>touched.has(c.id)).map(c=>[c.id,[c.b,c.w]]))});
 {const d=mem.get('lotus-data');if(d&&d.bk&&d.people){people=d.people;
+  for(const id in d.bk)if(d.bk[id].info)bk[id]=d.bk[id];
   for(const c of cls){const x=d.seats&&d.seats[c.id];if(x){c.b=x[0];c.w=x[1];touched.add(c.id)}if(d.bk[c.id])bk[c.id]=d.bk[c.id]}}}
 const norm=r=>{let d=r.replace(/\D/g,'');if(d.startsWith('0'))d='62'+d.slice(1);else if(d.startsWith('8'))d='62'+d;return d};
 const fmtPh=n=>{const s='0'+n.slice(2);return s.length<=11?s.replace(/^(\d{4})(\d{3})(\d+)$/,'$1 $2 $3'):s.replace(/^(\d{4})(\d{4})(\d+)$/,'$1 $2 $3')};
@@ -823,8 +835,11 @@ const ic=id=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="
 const who=c=>c.st==='sub'?`${c.te}, covering for ${c.was}`:c.te;
 const firstDay=()=>{for(let i=0;i<7;i++)if(hasUp(i))return i;return 0};
 const nextDay=f=>{for(let i=f+1;i<7;i++)if(hasUp(i))return i;return -1};
-function seedDemo(n){
-  const p=people[n];if(n!=='628125550101'||!p||p.seeded)return;p.seeded=1;
+function seedDemo(n,histOnly){
+  const p=people[n];if(n!=='628125550101'||!p)return;
+  /* contoh riwayat, hanya untuk nomor demo */
+  if(!bk['demo-past-1'])[[2,18,30,'Vinyasa Yoga'],[5,9,0,'Hatha Yoga']].forEach(([ago,H,M,name],i)=>{const d=plus(-ago);d.setHours(H,M,0,0);bk['demo-past-'+(i+1)]={ph:n,name:p.name,st:'in',how:'cr',info:{br:'ketintang',s:+d,n:name}}});
+  if(histOnly||p.seeded)return;p.seeded=1;
   const c=cls.find(c=>c.br==='ketintang'&&c.i>=1&&c.b<c.cap&&!bk[c.id]);
   if(c){c.b++;bk[c.id]={ph:n,name:p.name,st:'in',how:'cr'};touched.add(c.id)}
 }
@@ -981,11 +996,16 @@ const V={
       <button class="btn wide">Find booking</button>
     </form>
     <p class="demo">Try the demo number <b>0812 555 0101</b>. Bookings you make on this page show up here too.</p>`,
-  list:()=>{const l=Object.keys(bk).filter(id=>bk[id].ph===cur.ph).map(id=>cls.find(c=>c.id===id)).filter(c=>c&&!isPast(c)).sort((a,b)=>a.s-b.s);
-    return l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
-    <div class="g">${l.map(c=>{const m=bk[c.id];return `<button class="pick" type="button" data-pick="${c.id}"><span class="br">${BR[c.br]} location</span><b>${esc(c.n)}</b><span>${dlong(c.s)}, ${hm(c.s)}</span><span class="note">${m.st==='in'?'Booked':'Waitlist #'+m.pos}</span></button>`}).join('')}</div>
-    <button class="link" type="button" data-a="find">Not you? Change number</button>`
-    :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button><button class="link" type="button" data-a="find">Not you? Change number</button>`},
+  list:()=>{snap();
+    const mine=Object.keys(bk).filter(id=>bk[id].ph===cur.ph);
+    const l=mine.map(id=>cls.find(c=>c.id===id)).filter(c=>c&&!isPast(c)).sort((a,b)=>a.s-b.s);
+    const old=mine.map(id=>bk[id]).filter(m=>m.info&&m.info.s<=Date.now()).sort((a,b)=>b.info.s-a.info.s).slice(0,6);
+    const row=(br,name,d,tag,cl)=>`<span class="br">${BR[br]} location</span><b>${esc(name)}</b><span>${dlong(d)}, ${hm(d)}</span><span class="tag ${cl}">${tag}</span>`;
+    const up=l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
+    <div class="g">${l.map(c=>{const m=bk[c.id],t=m.st!=='in'?['Waitlist #'+m.pos,'wait']:m.pend?['Pending','pend']:['Booked','ok'];return `<button class="pick" type="button" data-pick="${c.id}">${row(c.br,c.n,c.s,t[0],t[1])}</button>`}).join('')}</div>`
+    :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button>`;
+    const hist=old.length?`<p class="hh">History</p><div class="g">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished';return `<div class="pick past">${row(m.info.br,m.info.n,new Date(m.info.s),t,'done')}</div>`}).join('')}</div>`:'';
+    return up+hist+'<button class="link" type="button" data-a="find">Not you? Change number</button>'},
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Close</button>`
 };
 
@@ -1029,7 +1049,7 @@ function open(c){
 function openFind(){
   cur={c:null,ph:'',name:'',plan:null};
   $('#shT').textContent='My bookings';
-  cur.ph=myPh;
+  cur.ph=myPh;seedDemo(myPh,true);
   go(myPh?'list':'find',true);
   show(dlg);
 }
