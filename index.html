@@ -334,15 +334,15 @@ html:has(dialog[open]) header{right:var(--sbw,0px)}
 /* ink: colour that grows inside a control from the finger (--x --y) to its far corner (--rr) */
 @property --blot{syntax:"<length>";inherits:false;initial-value:0px}
 @property --fresh{syntax:"*";inherits:false}
-:is(#z,.btn,#kinds button,.tags button,.pick,.opt,.mlinks a,.rek button,.x,.mine-i,.mbtn){background-image:radial-gradient(circle at var(--x,50%) var(--y,50%),var(--pop) var(--blot),#0000 calc(var(--blot)*1.01));background-origin:border-box;transition:--blot .6s var(--ease),color .22s,background-color .25s,border-color .25s,box-shadow .3s,opacity .2s,transform .75s var(--spring)}
+:is(#z,.btn,#kinds button,.tags button,.pick,.opt,.mlinks a,.rek button,.x,.mine-i,.mbtn,.abs button,.pr){background-image:radial-gradient(circle at var(--x,50%) var(--y,50%),var(--pop) var(--blot),#0000 calc(var(--blot)*1.01));background-origin:border-box;transition:--blot .6s var(--ease),color .22s,background-color .25s,border-color .25s,box-shadow .3s,opacity .2s,transform .75s var(--spring)}
 :is(#z,.ink).ink{--blot:var(--rr,320px);color:var(--popInk)}
 .pick.ink :is(b,.br,.meta,.meta .ic,span:not(.tag)){color:var(--popInk)}
 .btn.warn{--pop:var(--tango);--popInk:#fff}
 :is(.bcard,.nx) .btn{--pop:#fff;--popInk:var(--navy)}
 .flogo{cursor:pointer;overflow:visible}.pet path{transform:scale(0);transform-origin:694px 70px}
-:is(.btn,.seg button,#days button,#kinds button,.tags button,.pick,.opt,.rek button,.x,.mine-i,.mbtn,.mclose,.mlinks a,.link,.lnk,.tl,.map,.ig,.logo,summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:is(.btn,.seg button,#days button,#kinds button,.tags button,.opt,.rek button,.k){-webkit-user-select:none;user-select:none}
-:is(.btn,#kinds button,.tags button,.rek button).dn{transform:scale(.93)}
+:is(.btn,.seg button,#days button,#kinds button,.tags button,.pick,.opt,.rek button,.x,.mine-i,.mbtn,.mclose,.mlinks a,.link,.lnk,.tl,.map,.ig,.logo,summary,.abs button,.pr,.cr){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:is(.btn,.seg button,#days button,#kinds button,.tags button,.opt,.rek button,.k,.abs button){-webkit-user-select:none;user-select:none}
+:is(.btn,#kinds button,.tags button,.rek button,.abs button).dn{transform:scale(.93)}
 .btn.wide.dn{transform:scale(.965)}
 :is(.x,.mine-i,.mbtn).dn{transform:scale(.82)}
 :is(.pick,.opt).dn{transform:scale(.97)}
@@ -536,28 +536,60 @@ details.shut summary::after{transform:none}
 .map span{text-decoration:underline;text-decoration-color:var(--bd3);text-underline-offset:4px}
 @media(hover:hover){.map:hover span{text-decoration-color:currentColor}}
 .hlist .tag.off{background:var(--tango);color:#fff}
-/* studio report: the owner's monthly recap, a demo at #studio */
-#studio{padding:120px max(5vw,20px) 80px;min-height:100vh}#studio[hidden]{display:none}
-html.studio main>section:not(#studio),html.studio footer{display:none}
-#studio .wrap{max-width:880px;display:grid;gap:16px}
-.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.sf label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
-.sf select,.sf input{font:400 16px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;width:100%}
+/* teacher pay: a demo at #studio, for the owner and for the teachers */
+#studio{padding:104px max(5vw,20px) 80px;min-height:100vh}#studio[hidden]{display:none}
+#studio .wrap{max-width:900px;display:grid;gap:18px}
+#studio h2{font-size:clamp(38px,4.6vw,54px)}#studio h2+.note{margin-top:10px}#studio .empty{padding:16px;gap:12px}
+html.studio main>section:not(#studio),html.studio footer,html.studio #hd :is(.links,.mine-i,.btn,.mbtn){display:none}
+.leave{display:none}html.studio .leave{display:inline-flex;flex:none}
+#stTop,#stBody,.pays>div{display:grid;gap:12px}:is(#stTop,#stMsg):empty{display:none}
+.role{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.role select{flex:1 1 140px;max-width:240px;min-height:44px;font:400 16px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--inky);border-radius:999px;padding:0 16px}.role select[hidden]{display:none}
+.seg.nv{justify-self:start}.seg.nv .pill{background:var(--inky)}.seg.nv [aria-pressed=true]{background:transparent;color:var(--onink)}
+@media(max-width:600px){#stMo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-self:stretch}#stMo button{padding:0 4px}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--mut)}
-.stats b{display:block;font:500 clamp(18px,5.4vw,30px)/1.3 var(--serif,"Cormorant Garamond",serif);color:var(--ink)}
-.rep{list-style:none;margin:0;padding:0;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
+.stats div{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.stats b{display:block;white-space:nowrap;font:500 clamp(17px,4.8vw,32px)/1.25 var(--serif);font-variant-numeric:lining-nums;color:var(--ink)}
+@media(max-width:350px){.stats{gap:6px}.stats div{padding:9px 7px;font-size:12px}.stats b{font-size:16px}}
+.rep{list-style:none;margin:0;padding:0;border:1.5px solid var(--bd);border-radius:16px;background:var(--card);overflow:hidden}
 .rep>li+li{border-top:1px solid var(--line)}
-.rep summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 16px;cursor:pointer;list-style:none}
-.rep summary::-webkit-details-marker,.rep summary::after,.rep summary::before{display:none}
-.rep summary span{font-size:13px;color:var(--mut);grid-column:1}.rep summary em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:500}
-.rep ol{list-style:none;margin:0;padding:0 16px 12px;font-size:14px}
-.rep ol li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
-.rep ol li.no{color:var(--mut)}
-#stAbs{display:grid;gap:10px}#stAbs[hidden]{display:none}
-.abs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px;padding:0 16px 12px}
-.abs label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.abs input{width:20px;height:20px;margin:0;accent-color:var(--hue)}
-.absbar{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 16px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;min-height:58px;padding:10px 16px;border:0;background-color:transparent;color:var(--ink);font:400 16px/1.35 var(--sans);text-align:left;cursor:pointer}
+.pr b{font-weight:500}.pr>span{grid-column:1;font-size:13.5px;color:var(--mut);transition:color .22s}
+.pr em{grid-column:2;grid-row:1;justify-self:end;font-style:normal;font-weight:500}.pr em.go{grid-row:1/3;font-size:22px;color:var(--mut)}
+.pr .tag{grid-column:2;grid-row:2;justify-self:end}
+.pr.ink :is(b,em)>*,.pr.ink>:is(b,span,em){color:var(--popInk)}
+i.tag{font-style:normal;margin:0;font-size:11.5px;padding:5px 9px;white-space:nowrap}
+.tag.go{border:1.5px solid var(--inky);color:var(--inky);padding-block:3.5px}.tag.yes{background:var(--inky);color:var(--onink)}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px 20px;align-items:start;margin-top:4px}
+.payh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}.payh::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--loc)}
+.payh span{margin-left:auto;font:400 14px/1.4 var(--sans);color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.row .link{margin-right:14px}
+/* a class that waits for its check: the schedule card, but small */
+.cl.sm{grid-template-columns:66px minmax(0,1fr) auto;gap:0 14px;padding:9px 12px 9px 9px;border-radius:16px}.cl.sm .tm{padding:9px 9px 8px;border-radius:11px;font-size:20px}.cl.sm .tm small{font-size:12px;margin-top:5px}
+.cl.sm h3{font-size:17px}.cl.sm .meta{font-size:13.5px;margin-top:2px;gap:6px}.cl.sm .btn{grid-column:auto;min-width:0;min-height:42px;padding:0 18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two .btn{padding:0 10px}
+/* in the sheet: the payslip and the attendance check */
+.slh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.calc>div{padding:11px 16px}.calc span{font-size:15px;line-height:1.35}.calc b{font-size:17px;white-space:nowrap}.calc>div>b{flex:none}
+.calc .tot{border-top:1.5px dashed var(--mut)}.calc .tot b{font:500 30px/1.15 var(--serif);font-variant-numeric:lining-nums}.calc>div>button{margin-left:auto}
+.abs{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+.abs button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 0 9px;border:1.5px solid var(--bd2);border-radius:14px;background-color:transparent;color:var(--ink);font:400 16px/1.15 var(--sans);text-align:left;cursor:pointer}
+.abs i{flex:none;position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font:500 13px/1 var(--sans);transition:background-color .25s,color .15s}
+.abs svg{position:absolute;inset:6px;width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.2;transition:stroke-dashoffset .35s ease-out}
+.abs [aria-pressed=true]{--blot:300px;border-color:var(--loc);color:var(--locInk)}
+.abs [aria-pressed=true] i{background:var(--navy);color:transparent}.abs [aria-pressed=true] svg{stroke-dashoffset:0}
+.abs small{display:block;font-size:12px;opacity:.85}.abs .w::after{content:"\00d7";margin-left:auto;font-size:20px;line-height:1}.abs button[disabled]{cursor:default}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:12px}.cnt .btn{min-height:42px;padding:0 18px;flex:none}
+.addw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.addw label,.addw .err{grid-column:1/-1}.addw .btn{min-height:52px}
+.tdo{display:grid;gap:3px;padding:14px 16px 16px;border:1.5px solid var(--bd);border-radius:16px}.tdo b{font:500 24px/1.1 var(--serif)}.tdo .two{margin-top:10px}
+.hlist.all{margin:0 0 18px}.hlist.all li{display:block;padding:0}
+.cr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cr>span{display:grid;gap:1px}.cr span span{font-size:12.5px;line-height:1.35;color:var(--mut)}.cr em{flex:none;font-style:normal;font-size:14px}.cr em.no{color:var(--mut)}
+.sb details{border:0;border-top:1px solid var(--line)}.sb summary{padding:14px 0;font-size:16px}
+.sb details>*{transform-origin:50% 0}
+.sb .tl{justify-self:start}.big,.tk b,.sum b{font-variant-numeric:lining-nums}
+.calc .rm{min-height:32px;width:32px;padding:0;font-size:18px;line-height:1}
+.msg.slipic{background:var(--soft);max-width:100%}
 </style>
 </head>
 <body>
@@ -566,6 +598,7 @@ html.studio main>section:not(#studio),html.studio footer{display:none}
 <nav aria-label="Main">
   <a class="logo" href="#top" aria-label="Lotus Studio"><svg class="mark" viewBox="0 0 1388 820" aria-hidden="true"><use href="#mk"/></svg><svg class="word" viewBox="0 0 2316 700" aria-hidden="true"><use href="#wm"/></svg></a>
   <div class="links"><a href="#jadwal">Schedule</a><a href="#cabang">Locations</a><a href="#harga">Pricing</a><a href="#aturan">Terms</a></div>
+  <a class="tl leave" href="#top">Back to the website</a>
   <button class="mine-i" type="button" data-find aria-label="My bookings" title="My bookings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-p"/></svg><span>My bookings</span></button>
   <a class="btn" href="#jadwal">Booking</a>
   <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h18M3 15.5h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -708,20 +741,13 @@ html.studio main>section:not(#studio),html.studio footer{display:none}
 </section>
 <section id="studio" hidden aria-labelledby="stH">
   <div class="wrap">
-    <div><h2 id="stH">Studio report</h2><p class="note">Demo with sample attendance. In the real version this page opens only after an owner or teacher signs in.</p></div>
-    <div class="sf">
-      <label>View as<select id="stWho"></select></label>
-      <label>Month<select id="stMonth"></select></label>
-      <label>Location<select id="stBr"><option value="">Both</option><option value="ketintang">Ketintang</option><option value="klampis">Klampis</option></select></label>
-      <label>Fee per class (Rp)<input id="stFee" type="number" inputmode="numeric" min="0" step="5000" placeholder="0"></label>
-      <label>Extra per participant (Rp)<input id="stPer" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></label>
-    </div>
-    <div class="stats" id="stStats" aria-live="polite"></div>
-    <div id="stAbs" hidden><h3>Attendance</h3><p class="note">Your latest classes. Tick who came, then save. Names are samples.</p><ul class="rep" id="stMarks"></ul></div>
-    <ul class="rep" id="stList"></ul>
-    <p class="note" id="stRule"></p>
-    <button class="btn" type="button" id="stCsv">Download CSV</button>
-    <a class="link" href="#top">Back to the website</a>
+    <div><h2 id="stH">Teacher pay</h2><p class="note">Demo with sample attendance. The real version opens only after the owner or a teacher signs in.</p></div>
+    <div class="demo role"><span>Demo only, view as</span>
+      <div class="seg nv" id="stRo" role="group" aria-label="View as"><span class="pill" aria-hidden="true"></span><button type="button" data-ro="owner">Owner</button><button type="button" data-ro="teacher">Teacher</button></div>
+      <select id="stWho" aria-label="Which teacher" hidden></select></div>
+    <div id="stTop"></div>
+    <div class="seg nv" id="stMo" role="group" aria-label="Month"><span class="pill" aria-hidden="true"></span></div>
+    <div id="stBody"></div>
   </div>
 </section>
 </main>
@@ -771,7 +797,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const CAPS={ketintang:12,klampis:16},CUT=2,MIN=3,LOCK=4; // kuota maksimum dari pemilik (Ketintang 10-12, Klampis 13-16); CUT, MIN, LOCK dari aturan studio
-const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const rp=n=>'Rp\u00a0'+n.toLocaleString('id-ID');
 const hm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 const dlong=d=>`${DAY[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`;
 const dshort=d=>`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
@@ -1041,51 +1067,54 @@ const code=(c,m)=>'LS-'+hash(c.id+m.ph).toString(36).toUpperCase().slice(0,5);
 const SITE='https://mochazuke.github.io/desain-website-lotus-studio-yoga/'; /* public address (GitHub Pages); empty falls back to a sample link */
 let tix=null,dl=null;
 window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
-function drawTicket({c,k,hi,label,cancel}){
+/* a picture in the Lotus style. draw puts things on it from top to bottom (p.y) and returns the height it used */
+function paper(name,draw){
   const W=1080,N='#12297F',M='#5B678F',L='#A9B1CE',SR='"Cormorant Garamond",Georgia,serif',SS='Jost,system-ui,sans-serif';
-  const cv=document.createElement('canvas'),g=cv.getContext('2d'),font=(px,f=SS,w=400)=>{g.font=`${w} ${px}px ${f}`};
+  const cv=document.createElement('canvas'),g=cv.getContext('2d');
   const wrap=(t,max)=>String(t).split(' ').reduce((a,w)=>{const x=a.length?a[a.length-1]+' '+w:w;if(a.length&&g.measureText(x).width<=max)a[a.length-1]=x;else a.push(w);return a},[]);
-  cv.width=W;cv.height=2200;
-  let y=0;
-  /* one pass of text, returning nothing: y moves down by one line each time */
-  const lines=(t,x,max,lh,col)=>{g.fillStyle=col;for(const l of wrap(t,max)){y+=lh;g.fillText(l,x,y)}};
   const logo=(id,vw,vh,x,top,h)=>{g.save();g.translate(x,top);g.scale(h/vh,h/vh);g.translate(0,vh);g.scale(1,-1);g.fillStyle=N;for(const p of document.querySelectorAll(`#${id} path`))g.fill(new Path2D(p.getAttribute('d')));g.restore();return vw*h/vh};
-  const paint=()=>{
-    g.fillStyle='#fff';g.fillRect(0,0,W,2200);
-    const w=logo('mk',1388,820,70,70,62);logo('wm',2316,700,70+w+20,72,58);
-    y=170;font(50);lines(hi,70,940,66,N);
-    const top=y+44;
-    y=top+78;font(30,SS,500);g.fillStyle=N;g.letterSpacing='6px';g.fillText(`${label} · ${k}`,110,y);g.letterSpacing='0px';
-    y+=18;font(100,SR,500);lines(c.n,110,860,100,N);
-    y+=12;font(46);lines(`${dlong(c.s)}, ${hm(c.s)}`,110,860,66,N);
-    lines(`${who(c)?who(c)+' · ':''}${mins(c)} min`,110,860,62,N);
-    const tear=y+58;
-    y=tear+40;
-    const place=`LOTUS STUDIO ${BR[c.br].toUpperCase()}`;font(28,SS,500);g.letterSpacing='3px';
-    const pw=g.measureText(place).width+52;
-    g.fillStyle=c.br==='klampis'?'#D93A17':'#DEDF2C';g.beginPath();g.roundRect(110,y,pw,58,29);g.fill();
-    g.fillStyle=c.br==='klampis'?'#fff':N;g.fillText(place,136,y+40);g.letterSpacing='0px';
-    y+=66;if(ADDR[c.br]){font(34);lines(ADDR[c.br],110,860,48,M)}
-    const bottom=y+46;
-    g.strokeStyle=L;g.lineWidth=3;g.setLineDash([16,12]);
-    g.beginPath();g.roundRect(60,top,960,bottom-top,34);g.stroke();
-    g.beginPath();g.moveTo(96,tear);g.lineTo(984,tear);g.stroke();
-    g.setLineDash([]);
-    for(const [x,from] of [[60,-.5],[1020,.5]]){ /* the two bites where a ticket tears */
-      g.fillStyle='#fff';g.beginPath();g.arc(x,tear,30,0,7);g.fill();
-      g.beginPath();g.arc(x,tear,30,Math.PI*from,Math.PI*(from+1));g.stroke();
-    }
-    y=bottom+24;font(40);lines(cancel,70,940,56,N);
-    return y+64;
-  };
-  const h=paint();
+  const p={g,N,M,SR,SS,y:0,
+    font(px,f=SS,w=400){g.font=`${w} ${px}px ${f}`},
+    /* wrapped text: y moves down by one line each time */
+    lines(t,x,max,lh,col){g.fillStyle=col;for(const l of wrap(t,max)){p.y+=lh;g.fillText(l,x,p.y)}},
+    caps(t,x){p.font(30,SS,500);g.fillStyle=N;g.letterSpacing='6px';g.fillText(t,x,p.y);g.letterSpacing='0px'},
+    head(){const w=logo('mk',1388,820,70,70,62);logo('wm',2316,700,70+w+20,72,58);p.y=170},
+    place(br){const t=`LOTUS STUDIO ${BR[br].toUpperCase()}`,red=br==='klampis';p.font(28,SS,500);g.letterSpacing='3px';
+      const w=g.measureText(t).width+52;g.fillStyle=red?'#D93A17':'#DEDF2C';g.beginPath();g.roundRect(110,p.y,w,58,29);g.fill();
+      g.fillStyle=red?'#fff':N;g.fillText(t,136,p.y+40);g.letterSpacing='0px';p.y+=66},
+    /* the dashed stub, with the two bites where a ticket tears */
+    stub(top,tear,bottom){
+      g.strokeStyle=L;g.lineWidth=3;g.setLineDash([16,12]);
+      g.beginPath();g.roundRect(60,top,960,bottom-top,34);g.stroke();
+      g.beginPath();g.moveTo(96,tear);g.lineTo(984,tear);g.stroke();
+      g.setLineDash([]);
+      for(const [x,from] of [[60,-.5],[1020,.5]]){
+        g.fillStyle='#fff';g.beginPath();g.arc(x,tear,30,0,7);g.fill();
+        g.beginPath();g.arc(x,tear,30,Math.PI*from,Math.PI*(from+1));g.stroke();
+      }
+      p.y=bottom}};
+  cv.width=W;cv.height=2200;g.fillStyle='#fff';g.fillRect(0,0,W,2200);
+  const h=draw(p);
   const out=document.createElement('canvas');out.width=W;out.height=h;out.getContext('2d').drawImage(cv,0,0);
   const url=out.toDataURL('image/jpeg',.92),bin=atob(url.split(',')[1]);
-  const file=new File([Uint8Array.from(bin,x=>x.charCodeAt(0))],`lotus-ticket-${k}.jpg`,{type:'image/jpeg'});
+  const file=new File([Uint8Array.from(bin,x=>x.charCodeAt(0))],name,{type:'image/jpeg'});
   /* the clipboard only takes PNG */
   const png=()=>new Blob([Uint8Array.from(atob(out.toDataURL('image/png').split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'});
   return {url,file,png};
 }
+const drawTicket=({c,k,hi,label,cancel})=>paper(`lotus-ticket-${k}.jpg`,p=>{
+  p.head();p.font(50);p.lines(hi,70,940,66,p.N);
+  const top=p.y+44;
+  p.y=top+78;p.caps(`${label} · ${k}`,110);
+  p.y+=18;p.font(100,p.SR,500);p.lines(c.n,110,860,100,p.N);
+  p.y+=12;p.font(46);p.lines(`${dlong(c.s)}, ${hm(c.s)}`,110,860,66,p.N);
+  p.lines(`${who(c)?who(c)+' · ':''}${mins(c)} min`,110,860,62,p.N);
+  const tear=p.y+58;
+  p.y=tear+40;p.place(c.br);if(ADDR[c.br]){p.font(34);p.lines(ADDR[c.br],110,860,48,p.M)}
+  p.stub(top,tear,p.y+46);
+  p.y+=24;p.font(40);p.lines(cancel,70,940,56,p.N);
+  return p.y+64;
+});
 const canShare=f=>{try{return !!navigator.canShare?.({files:[f]})}catch(e){return false}};
 const waSay=t=>{const e=$('#wamsg');if(e)e.textContent=t};
 async function saveTicket(){
@@ -1093,6 +1122,12 @@ async function saveTicket(){
   if(dl){try{await dl.save({filename:tix.file.name,data:tix.file});waSay(done)}catch(e){waSay(e?.code==='declined'?'Not saved.':hold)}return}
   if(window.claude){waSay(hold);return}
   const a=document.createElement('a');a.href=tix.url;a.download=tix.file.name;a.click();waSay(done);
+}
+/* offers a file. true: handed over, false: the viewer said no, null: files cannot be saved here */
+async function give(file){
+  if(dl)try{await dl.save({filename:file.name,data:file});return true}catch(e){return e?.code==='declined'?false:null}
+  if(window.claude)return null;
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return true;
 }
 /* a wa.me link carries text only. A phone therefore hands the picture and the link to the share sheet;
    a computer copies the picture, to be pasted into the chat the button opens. */
@@ -1329,7 +1364,7 @@ function swap(axis,fn,{dir=1,flood}={}){
 }
 /* the pill and the day tile stretch towards the new choice, then snap onto it */
 function slide(inst){
-  for(const [g,k] of [['#brs','.pill'],['#days','.ind']]){
+  for(const [g,k] of [['#brs','.pill'],['#days','.ind'],['#stRo','.pill'],['#stMo','.pill']]){
     const G=$(g),x=G&&G.querySelector(k),b=G&&G.querySelector('[aria-pressed=true]');if(!x||!b||!b.offsetWidth)continue;
     const n={l:b.offsetLeft,t:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight},p=x._p;x._p=n;
     x.style.width=n.w+'px';x.style.height=n.h+'px';x.style.transform=`translate(${n.l}px,${n.t}px)`;
@@ -1552,11 +1587,11 @@ function home(o){
   if($('.lotus'))return;
   if(menu.open)leave(menu,()=>{});
   let a=[];
-  lotus(o,{cover(){ex?.();scrollTo({top:0,behavior:'instant'});a=hold(heroIn)},reveal(){a.forEach(x=>x.play())}});
+  lotus(o,{cover(){ex?.();if(location.hash==='#studio')location.hash='top';scrollTo({top:0,behavior:'instant'});a=hold(heroIn)},reveal(){a.forEach(x=>x.play())}});
 }
 
 /* --- touch: ink blooms from the finger, cards lean towards it and spring back --- */
-const INK='.btn,#kinds button,.tags button,.pick,.opt,.mlinks a,.rek button,.x,.mine-i,.mbtn',LEAN='.cl,.nx,.bcard,.plan,.tk,.sum',POKE='.map,.ig,.tl,.link,.lnk,#days button,.logo,.x,.mclose,.mine-i';
+const INK='.btn,#kinds button,.tags button,.pick,.opt,.mlinks a,.rek button,.x,.mine-i,.mbtn,.pr',LEAN='.cl,.nx,.bcard,.plan,.tk,.sum',POKE='.map,.ig,.tl,.link,.lnk,#days button,.logo,.x,.mclose,.mine-i';
 function inkOn(b,x,y){
   const r=b.getBoundingClientRect(),a=x-r.left,c=y-r.top;clearTimeout(b._k);b._i=performance.now();
   b.style.setProperty('--x',a+'px');b.style.setProperty('--y',c+'px');b.style.setProperty('--rr',Math.ceil(Math.hypot(Math.max(a,r.width-a),Math.max(c,r.height-c)))+4+'px');b.classList.add('ink');
@@ -1575,7 +1610,7 @@ function poke(p){p.classList.remove('poke');void p.offsetWidth;p.classList.add('
 let press=null,hovInk=null,hovLean=null;
 addEventListener('pointerdown',e=>{
   if(RM.matches||!e.isPrimary||e.button||!e.target.closest)return;
-  const t=e.target,b=t.closest(INK),c=t.closest(LEAN),p=t.closest(POKE),d=t.closest(INK+',.seg button,#days button'),x=e.clientX,y=e.clientY,m=e.pointerType==='mouse';
+  const t=e.target,b=t.closest(INK),c=t.closest(LEAN),p=t.closest(POKE),d=t.closest(INK+',.seg button,#days button,.abs button'),x=e.clientX,y=e.clientY,m=e.pointerType==='mouse';
   toy(t);
   const h=press={b,c,d,m,on:0,go(){h.on=1;if(b)inkOn(b,x,y);if(c&&!m){c._r=null;lean(c,x,y,.14)}if(p)poke(p);d?.classList.add('dn')}};
   if(m)h.go();else h.t=setTimeout(h.go,40); /* a short wait, so starting to scroll does not press things */
@@ -1650,6 +1685,7 @@ function rehearse(){if(!RM.matches)for(const [q,fn] of CAST)document.querySelect
 
 /* --- the booking flow --- */
 const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3,bye:3,wa:4};
+let onShut=null,onStep=null; /* for the teacher pay page: the sheet closes, a new step is on screen */
 /* the sheet takes the colour of the location */
 function paint(b){dlg.dataset.loc=b}
 /* btn: the button that caused a result, it turns into the flower on the next step */
@@ -1663,16 +1699,16 @@ function go(step,first,btn){
   if(cur.c)paint(cur.c.br,cur.c.n);
   const html=V[step]();
   /* the class card, or the ticket, stays where it is when both steps have it */
-  const same=first||top?'':prev==='done'&&step==='done'?'tk':sb.querySelector(':scope>.sum')&&html.includes('class="sum"')?'sum':'';
+  const same=first||top?'':prev==='done'&&step==='done'?'tk':sb.querySelector(':scope>.sum:not(.ps)')&&html.includes('class="sum"')?'sum':'';
   if(!first&&!RM.matches)exitStep(top,dir,same);
-  sb.innerHTML=html;panel.scrollTop=0;
+  sb.innerHTML=html;panel.scrollTop=0;onStep?.();
   if(step==='pay'){let t=HOLD;timer=setInterval(()=>{t--;const el=$('#cd');if(!el){clearInterval(timer);return}const was=el.textContent;put(el,`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`);spin(el,was,{pad:0,diff:true,duration:320});if(t<=0)go('expired')},1000)}
   if(!RM.matches){
     const d=first?300:from?230:step==='bye'?340:140;
     enter(dir,same,d);
-    if(step==='done'){const k=sb.querySelector('.okc');if(from)fly(from,midOf(k));badge(prev==='done'?60:from?d+300:d,prev==='done'?.62:0)}
+    if(step==='done'||step==='absok'){const k=sb.querySelector('.okc');if(from)fly(from,midOf(k));badge(prev==='done'?60:from?d+300:d,prev==='done'?.62:0)}
   }
-  const f=sb.querySelector('input[type=tel],input[type=text]');
+  const f=sb.querySelector('input[type=tel],input[type=text]:not([data-quiet])');
   if(f&&matchMedia('(min-width:601px)').matches)f.focus({preventScroll:true});
 }
 function sheetIn(o){
@@ -1703,22 +1739,23 @@ function openFind(o){
 function close(then){
   if(!dlg.open)return;
   clearInterval(timer);
-  const {c,o,was,fo}=cur||{},hit=c&&changed===c.id;cur=changed=null;render();
+  const {c,o,was,fo}=cur||{},hit=c&&changed===c.id;cur=changed=null;render();onShut?.();
   if(RM.matches){dlg.close();then?.();return}
   const far=b=>{const m=midOf(b);return o?Math.hypot(m.x-o.x,m.y-o.y):0},b=c&&[...document.querySelectorAll(`[data-b="${c.id}"]`)].filter(onScreen).sort((x,y)=>far(x)-far(y))[0];
+  const home_=o?.el?.isConnected?o.el:o?.q?$(o.q):null; /* the page may have been redrawn under the sheet */
   leave(dlg,()=>{
     then?.();
-    const to=then?{x:innerWidth/2,y:0}:b?midOf(b):o?.el?.isConnected&&onScreen(o.el)?midOf(o.el):{x:innerWidth/2,y:innerHeight*.75};
+    const to=then?{x:innerWidth/2,y:0}:b?midOf(b):home_&&onScreen(home_)?midOf(home_):{x:innerWidth/2,y:innerHeight*.75};
     getComputedStyle(wave).backgroundColor;wave.classList.remove('dim'); /* the flower closes in colour */
     play(panel,{transform:away()},{duration:300,easing:'cubic-bezier(.5,0,.85,.5)',fill:'both'});
     return bloom(wave,to,{out:true,duration:600,delay:130});
   });
-  if(!b||then)return;
+  if(!b||then){if(!then&&fo)home_?.focus({preventScroll:true});return}
   if(fo)b.focus({preventScroll:true});
   play(b,[{transform:'scale(.2)'},{transform:'scale(1)'}],{duration:1000,delay:560,easing:BO});
   if(hit)spin(b.closest('.cl')?.querySelector('.seat .num'),was,{diff:true,pad:2,delay:620});
 }
-dlg.addEventListener('close',()=>{if(dlg.open||!cur)return;clearInterval(timer);cur=changed=null;render()});
+dlg.addEventListener('close',()=>{if(dlg.open||!cur)return;clearInterval(timer);cur=changed=null;render();onShut?.()});
 dlg.addEventListener('cancel',e=>{if(e.cancelable){e.preventDefault();close()}});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.wave'))close()});
 $('#x').addEventListener('click',()=>close());
@@ -1732,7 +1769,7 @@ const hd=$('#hd');
 const onScroll=()=>{hd.classList.toggle('solid',scrollY>8);if(hovLean)hovLean._r=null};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* accordions: the question gets a marker stroke and the answer folds down out of it */
-document.querySelectorAll('details').forEach(d=>{
+const fold=d=>{
   const s=d.querySelector('summary'),p=s.nextElementSibling;
   s.innerHTML=`<span><span class="mk">${s.innerHTML}</span></span>`;
   s.addEventListener('click',e=>{
@@ -1749,9 +1786,10 @@ document.querySelectorAll('details').forEach(d=>{
     a.onfinish=()=>{if(d._a!==a)return;d._a=null;d.style.overflow='';if(!opening){d.open=false;d.classList.remove('shut');stop(p)}};
     a.oncancel=()=>{if(d._a===a)d.style.overflow=''};
   });
-});
+};
+document.querySelectorAll('details').forEach(fold);
 document.addEventListener('touchstart',()=>{},{passive:true});
-if(self.ResizeObserver){const ro=new ResizeObserver(()=>slide(true));ro.observe($('#brs'));ro.observe($('#days'))}
+if(self.ResizeObserver){const ro=new ResizeObserver(()=>slide(true));for(const q of ['#brs','#days','#stRo','#stMo'])ro.observe($(q))}
 document.fonts?.ready?.then(()=>slide(true));
 
 document.addEventListener('click',e=>{
@@ -1880,58 +1918,294 @@ const start=d=>{
   else rehearse();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
-/* ===== studio report =====
-   Attendance is generated from the latest weekly schedule until there is a backend that records check-ins. */
+/* ===== teacher pay =====
+   The chain: the schedule says which classes there were, the teacher ticks who came, the rates turn that into
+   pay, the owner approves (which freezes the numbers) and marks it as paid. One payslip per teacher, location and
+   month, because each location has its own bank account. Bookings and attendance of past classes are samples, and
+   everything done here stays in this browser, until there is a backend with sign-in. */
 {
-  const el=i=>document.getElementById(i),who_=el('stWho'),mo=el('stMonth'),loc=el('stBr'),fee=el('stFee'),per=el('stPer');
-  const months=[0,1,2].map(i=>new Date(base.getFullYear(),base.getMonth()-i,1));
-  mo.innerHTML=months.map((d,i)=>`<option value="${i}">${MON[d.getMonth()]} ${d.getFullYear()}${i?'':' (so far)'}</option>`).join('');
-  mo.value='1';
-  const weekly={};
-  for(const b in S){const P=PUB[b];weekly[b]=[];if(!P)continue;const z=new Date(P.z+'T00:00');
-    for(let i=0;i<7;i++){const d=new Date(z);d.setDate(d.getDate()-i);weekly[b][d.getDay()]=(S[b][iso(d)]||[]).filter(r=>r[4]!=='off')}}
-  const month=m=>{const out=[];for(const d=new Date(months[m]);d.getMonth()===months[m].getMonth()&&d<=base;d.setDate(d.getDate()+1))
-    for(const b in weekly)for(const r of weekly[b][d.getDay()]||[]){const n=2+hash(b+iso(d)+r[0])%(CAPS[b]-1);if(+new Date(iso(d)+'T'+r[0])>Date.now())continue;const k=b+iso(d)+r[0],got=marks[k];out.push({k,br:b,d:new Date(d),t:r[0],name:r[2],te:r[5]||r[3],booked:n,n:got?got.length:n,got,run:n>=MIN})}
-    return out.sort((a,b)=>a.d-b.d||(a.t<b.t?-1:1))};
-  const teachers=[...new Set(Object.values(weekly).flatMap(w=>w.flat().filter(Boolean).map(r=>r[5]||r[3])))].sort();
-  who_.innerHTML='<option value="">Owner</option>'+teachers.map(t=>`<option value="${esc(t)}">Teacher: ${esc(t)}</option>`).join('');
-  const saved=mem.get('lotus-honor')||{};fee.value=saved.fee||'';per.value=saved.per||'';
-  let rows=[];
-  const marks=mem.get('lotus-absen')||{},roster=c=>Array.from({length:c.booked},(_,i)=>NAMES[(hash(c.k)+i)%NAMES.length]);
-  /* the teacher's six latest classes, newest first */
-  const sheet=me=>{el('stAbs').hidden=!me;if(!me)return;
-    const open=el('stMarks').querySelector('details[open]')?.dataset.k;
-    const l=[...month(1),...month(0)].filter(c=>c.te===me&&c.run&&(!loc.value||c.br===loc.value)).slice(-6).reverse();
-    el('stMarks').innerHTML=l.map(c=>`<li><details data-k="${c.k}"${c.k===open?' open':''}><summary><b>${esc(c.name)}</b><span>${DAY[c.d.getDay()].slice(0,3)}, ${c.d.getDate()} ${MON[c.d.getMonth()]}, ${c.t} · ${BR[c.br]}</span><em>${c.got?`${c.n}/${c.booked} came`:'Not checked'}</em></summary><div class="abs">${roster(c).map(n=>`<label><input type="checkbox" value="${n}"${c.got?.includes(n)?' checked':''}>${n}</label>`).join('')}</div><div class="absbar"><button class="btn" type="button" data-save="${c.k}">Save attendance</button><button class="btn ghost" type="button" data-all>Everyone came</button></div></details></li>`).join('')||'<li><p class="note" style="padding:14px 16px">No classes to check yet.</p></li>';
-  };
-  el('stMarks').addEventListener('click',e=>{
-    const d=e.target.closest('details');if(!d)return;
-    if(e.target.closest('[data-all]')){d.querySelectorAll('input').forEach(i=>i.checked=true);return}
-    const b=e.target.closest('[data-save]');if(!b)return;
-    marks[b.dataset.save]=[...d.querySelectorAll('input:checked')].map(i=>i.value);mem.set('lotus-absen',marks);d.open=false;draw();
+  const el=i=>document.getElementById(i),pg=el('studio'),who_=el('stWho');
+  const months=[0,1,2].map(i=>new Date(base.getFullYear(),base.getMonth()-i,1)),mkey=m=>iso(months[m]).slice(0,7),
+    mname=m=>months[m].toLocaleString('en',{month:'long'}),mfull=m=>`${mname(m)} ${months[m].getFullYear()}`;
+  const nf=(n,d=0)=>n.toLocaleString('id-ID',{maximumFractionDigits:d}),many=(n,one,more=one+'s')=>`${nf(n)} ${n===1?one:more}`,
+    sday=d=>`${DAY[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()]}`,add=a=>a.reduce((x,y)=>x+y,0),money=n=>(n<0?'- ':'')+rp(Math.abs(n));
+
+  /* rates are empty until the owner fills them in. from: the extra counts from this participant on. own: a teacher with another rate */
+  const SAMPLE={fee:100000,per:5000,from:1,count:'came',off:0},NONE={...SAMPLE,fee:0,per:0};
+  const G={rate:null,own:{},extra:{},slip:{},...mem.get('lotus-gaji')},A=mem.get('lotus-absen')||{};
+  const keep=()=>{mem.set('lotus-gaji',G);mem.set('lotus-absen',A)};
+  {const h=mem.get('lotus-honor'); /* what the first version of this demo stored */
+    if(h){if(!G.rate&&(+h.fee||+h.per))G.rate={...NONE,fee:+h.fee||0,per:+h.per||0};mem.set('lotus-honor',null)}
+    for(const k in A)if(Array.isArray(A[k]))A[k]={run:true,came:A[k],walk:[]};keep()}
+
+  /* ----- classes: the published schedule where there is one, else the latest week repeated ----- */
+  const weekly={},team={};
+  for(const b in S){const P=PUB[b],z=P&&new Date(P.z+'T00:00');weekly[b]=[];
+    for(let i=0;z&&i<7;i++){const d=new Date(z);d.setDate(d.getDate()-i);weekly[b][d.getDay()]=(S[b][iso(d)]||[]).filter(r=>r[4]!=='off').map(r=>[r[0],r[1],r[2],r[5]||r[3],'ok',''])}
+    team[b]=[...new Set(weekly[b].flat().map(r=>r[3]))]}
+  function classes(){
+    const out=[],last={};
+    for(const d=new Date(months[2]);d<=base;d.setDate(d.getDate()+1))for(const b in weekly){const real=S[b][iso(d)];
+      for(const r of real||weekly[b][d.getDay()]||[]){
+        const k=b+iso(d)+r[0],s=new Date(iso(d)+'T'+r[0]),m=months.findIndex(x=>x<=s),h=hash(k),got=A[k];if(+s>Date.now())continue;
+        let te=r[3],was=r[4]==='sub'?r[5]:'';
+        if(!real&&hash(k+'c')%31===0){const o=team[b].filter(t=>t!==te);if(o.length){was=te;te=o[h%o.length]}} /* a few sample covers */
+        const booked=r[4]==='off'?0:2+h%(CAPS[b]-1),names=Array.from({length:booked},(_,i)=>NAMES[(h+i)%NAMES.length]),
+          c={k,id:'a-'+k,br:b,m,s,name:r[2],te,was,booked,names,slip:`${mkey(m)}|${b}|${te}`,run:booked>=MIN,done:true,came:[],walk:[]};
+        if(m===1&&c.run)last[b]=c;
+        if(got)Object.assign(c,got);
+        else if(c.run){c.done=m>0||Date.now()-s>108e6;c.came=names.filter(n=>hash(k+n)%11);if(hash(k+'wa')%43===0)c.walk=[{n:NAMES[(h+booked)%NAMES.length],paid:m===2||hash(k+'p')%2}]}
+        out.push(c)}}
+    for(const b in last)if(!A[last[b].k])last[b].done=false; /* sample: the very last class of the month still waits for its teacher */
+    for(const c of out)if(!c.done)c.came=c.walk=[];
+    return out.sort((a,b)=>a.s-b.s);
+  }
+
+  /* ----- pay ----- */
+  const rate=(te,b)=>({...(G.rate||NONE),...G.own[b+'|'+te]});
+  /* until a class is checked its bookings count, so the total is an estimate */
+  const heads=(c,r)=>(c.done&&r.count==='came'?c.came.length:c.booked)+c.walk.length;
+  function work(l,r){
+    const ran=l.filter(c=>c.run),h=ran.map(c=>heads(c,r)),off=l.length-ran.length,more=add(h.map(n=>Math.max(0,n-r.from+1)));
+    return {ran:ran.length,off,ppl:add(h),more,todo:ran.filter(c=>!c.done).length,pay:ran.length*r.fee+more*r.per+off*r.off};
+  }
+  function slips(m,all=classes()){
+    const by={};for(const c of all)if(c.m===m)(by[c.slip]??=[]).push(c);
+    return Object.entries(by).map(([key,l])=>{const {br,te}=l[0],z=G.slip[key],r=z?z.r:rate(te,br),n=z?z.n:work(l,r),extra=G.extra[key]||[];
+      return {key,m,br,te,l,r,n,...n,z,extra,total:n.pay+add(extra.map(x=>x.a)),st:z?.paid?'paid':z?'ok':!m?'run':n.todo?'todo':'ready'}}).sort((a,b)=>b.ran-a.ran||(a.te<b.te?-1:1));
+  }
+  const slipOf=key=>slips(months.findIndex((_,m)=>key.startsWith(mkey(m)))).find(s=>s.key===key),classOf=k=>classes().find(c=>c.k===k);
+  const approve=s=>{G.slip[s.key]={r:s.r,n:s.n,at:Date.now()}};
+  /* sample: the oldest month was paid on the 2nd of the month after it */
+  const seed=()=>{if(!G.rate||Object.keys(G.slip).some(k=>k.startsWith(mkey(2))))return;const at=+new Date(months[1].getFullYear(),months[1].getMonth(),2,10);for(const s of slips(2))G.slip[s.key]={r:s.r,n:s.n,at,paid:at};keep()};
+  const unchecked=m=>classes().filter(c=>c.run&&!c.done&&(m==null||c.m===m)&&(role==='owner'||c.te===me));
+  const walkins=m=>classes().filter(c=>c.m===m).flatMap(c=>c.walk.map((w,i)=>({c,w,i}))).filter(x=>!x.w.paid);
+
+  /* ----- the page ----- */
+  let role='owner',me=team.ketintang?.includes('Widuri')?'Widuri':Object.values(team).flat()[0]||'',mi=1;
+  const TAG={run:['So far','done'],todo:['To check','pend'],ready:['Ready','go'],ok:['Approved','yes'],paid:['Paid','ok']};
+  const tag=s=>`<i class="tag ${TAG[s.st][1]}">${s.st==='todo'?s.todo+' to check':s.st==='ready'&&role!=='owner'?'With the owner':TAG[s.st][0]}</i>`;
+  const row=s=>`<li><button class="pr" type="button" data-slip="${esc(s.key)}"><b>${esc(role==='owner'?s.te:`${mname(s.m)}, ${BR[s.br]}`)}</b><span data-v="n${esc(s.key)}">${many(s.ran,'class','classes')} · ${many(s.ppl,'participant')}</span><em data-v="p${esc(s.key)}">${G.rate||s.z?rp(s.total):''}</em>${tag(s)}</button></li>`;
+  const stamp=(x,d=0)=>play(x,[{transform:'scale(2.2) rotate(-14deg)',opacity:0},{opacity:1,offset:.12},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:850,delay:d});
+  function draw(deal){
+    if(pg.hidden)return;
+    seed();
+    const own=role==='owner',L=slips(mi).filter(s=>own||s.te===me),on=!!G.rate,sum=k=>add(L.map(s=>s[k])),due=L.filter(s=>s.st!=='paid'),was={};
+    pg.querySelectorAll('[data-v]').forEach(e=>was[e.dataset.v]=e._to??e.textContent);
+    el('stH').textContent=own?'Teacher pay':'My classes and pay';
+    who_.hidden=own;who_.value=me;
+    pg.querySelectorAll('[data-ro]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ro===role));
+    pg.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mi));
+    /* a teacher starts with the classes that still need a check, whatever month is open below */
+    const todo=own?[]:unchecked().reverse();
+    el('stTop').innerHTML=todo.length?`<h3>${many(todo.length,'class','classes')} to check</h3>${todo.map(c=>`<article class="cl sm" data-loc="${c.br}"><div class="tm"><span class="hm">${hm(c.s)}</span><small>${c.s.getDate()} ${MON[c.s.getMonth()]}</small></div><div><h3>${esc(c.name)}</h3><p class="meta">${ic('i-g')}${c.booked} booked · ${BR[c.br]}</p></div><button class="btn" type="button" data-abs="${c.k}" aria-label="Check who came to ${esc(c.name)}, ${sday(c.s)}">Check</button></article>`).join('')}`:'';
+    const need=own?[[unchecked(mi).length,'class without attendance','classes without attendance','todo','Pay waits until the teacher has checked it.'],[walkins(mi).length,'walk-in to bill','walk-ins to bill','walk','Came without a booking, so no payment is known.']].filter(x=>x[0]):[],
+      ready=L.filter(s=>s.st==='ready').length,groups=Object.keys(BR).map(b=>[b,L.filter(s=>s.br===b)]).filter(x=>x[1].length);
+    el('stBody').innerHTML=!L.length?`<div class="empty"><p>No classes in ${mname(mi)} yet.</p></div>`:
+    `<div class="stats" aria-live="polite"><div><b data-v="ran">${nf(sum('ran'))}</b>classes held</div><div><b data-v="ppl">${nf(sum('ppl'))}</b>participants</div><div><b data-v="pay">${on?nf(add((own&&due.length?due:L).map(s=>s.total))):'-'}</b>${!on?'pay':!mi?'Rp so far':own?due.length?'Rp to pay':'Rp paid':'Rp, your pay'}</div></div>
+    ${on?'':`<div class="empty"><p>${own?'Set what a class pays, and every payslip is worked out from it.':'Your pay appears here once the owner has set the rates.'}</p><div class="row">${own?'<button class="btn" type="button" data-st="rates">Set the rates</button>':''}<button class="btn ghost" type="button" data-st="sample">Use sample rates</button></div></div>`}
+    ${need.length?`<h3>${mi?'Before you pay':'Still open'}</h3><ul class="rep">${need.map(([n,a,b,k,t])=>`<li><button class="pr" type="button" data-st="${k}"><b>${many(n,a,b)}</b><span>${t}</span><em class="go" aria-hidden="true">›</em></button></li>`).join('')}</ul>`:''}
+    ${own?`<div class="row">${on&&ready?`<button class="btn" type="button" data-st="approve">Approve ${ready} ready</button>`:''}<button class="btn ghost" type="button" data-st="xlsx">Download Excel</button></div>
+    <p class="note" id="stMsg" aria-live="polite">${mi?'':`${mname(0)} is still running. Payslips can be approved once it is over.`}</p>
+    <div class="pays">${groups.map(([b,l])=>`<div data-loc="${b}"><h3 class="payh">${BR[b]}<span>${on?rp(add(l.map(s=>s.total)))+(mi?` · ${l.filter(s=>s.st==='paid').length} of ${l.length} paid`:''):many(add(l.map(s=>s.ran)),'class','classes')}</span></h3><ul class="rep">${l.map(row).join('')}</ul></div>`).join('')}</div>
+    <div class="row">${on?'<button class="link" type="button" data-st="rates">Pay rates</button>':''}<button class="link" type="button" data-st="reset">Reset demo data</button></div>`
+    :`<ul class="rep" data-loc="${L[0].br}">${L.map(row).join('')}</ul>`}<p class="note">Participants are counted per class: one person in four classes counts as four.${own?'':' You see only your own classes and pay.'}</p>`;
+    slide();
+    pg.querySelectorAll('[data-v]').forEach(e=>{if(e.dataset.v in was)spin(e,was[e.dataset.v],{diff:true,pad:2})});
+    if(deal)[...el('stTop').children,...el('stBody').querySelectorAll('.stats>div,.empty,h3,.rep>li,.row')].filter(onScreen).forEach((x,i)=>play(x,[{transform:P3+'translateY(46px) rotateX(-40deg)',opacity:0},{opacity:1,offset:.25},{transform:P3+'translateY(0px) rotateX(0deg)',opacity:1}],{duration:820,delay:i*28}));
+  }
+  onShut=()=>draw();
+
+  /* ----- the sheet: attendance, payslip and the owner's lists reuse the booking sheet ----- */
+  Object.assign(RANK,{todo:0,walk:0,rates:0,slip:1,line:2,own:2,abs:2,absok:3,pic:3});
+  const head=(t,b)=>{$('#shT').textContent=t;if(b)paint(b)},back=(t='Back')=>`<button class="link" type="button" data-s="back">${t}</button>`;
+  const take=(k,from)=>{const c=cur.c=classOf(k);cur.d={run:c.run,came:new Set(c.done?c.came:[]),walk:[...c.walk]};cur.from=from};
+  /* q finds the button again after the page was redrawn, so the sheet can close into it */
+  function sheet(step,e,b,q,x={}){
+    const o={...spot(e,b),q};cur={c:null,o,was:0,fo:document.activeElement===b,ph:'',...x};if(x.k)take(x.k);
+    paint(cur.c?.br||x.key?.split('|')[1]||'ketintang');sheetIn(o);go(step,true);
+  }
+  const wa=(t,n='')=>`https://wa.me/${n}?text=${encodeURIComponent('*DEMO* '+t)}`;
+  const remind=c=>wa(`Hi ${c.te}, the attendance for ${c.name} (${sday(c.s)}, ${hm(c.s)}, ${BR[c.br]}) is not in yet. Could you check who came? ${SITE}#studio`);
+  const seats=c=>!c.run?'Not run':!c.done?'Not checked':`${c.came.length} of ${c.booked}${c.walk.length?` +${c.walk.length}`:''}`;
+  const chip=(n,on,lock)=>`<button type="button"${lock?' disabled':''} data-s="tick" data-n="${esc(n)}" aria-pressed="${on}"><i aria-hidden="true">${esc(n[0])}<svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.6l3.2 3.2L13 5"/></svg></i>${esc(n)}</button>`;
+  const wchip=(w,lock)=>`<button type="button"${lock?' disabled':` class="w" aria-label="Remove walk-in ${esc(w.n)}"`} data-s="unwalk" data-n="${esc(w.n)}" aria-pressed="true"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.6l3.2 3.2L13 5"/></svg></i><span>${esc(w.n)}<small>walk-in</small></span></button>`;
+  const field=(id,t,v)=>`<label class="f" for="${id}">${t}</label><input id="${id}" type="text" inputmode="numeric" autocomplete="off" maxlength="11" data-rp value="${v?nf(v):''}" placeholder="0">`,val=id=>+el(id).value.replace(/\D/g,'')||0;
+  const csum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)}</span><b>${esc(c.name)}</b><span class="meta">${ic('i-p')}${esc(c.te)}${c.was?`, covering for ${esc(c.was)}`:''}</span><span class="meta">${ic('i-g')}${c.booked} booked</span></div>`;
+
+  Object.assign(V,{
+    abs:()=>{const c=cur.c,d=cur.d,z=G.slip[c.slip],bk_=cur.from?back():'';head('Attendance');
+      if(z)return `${csum(c)}<p class="big">${c.run?`${c.came.length} of ${c.booked} came.`:'This class did not run.'}</p>
+        ${c.run?`<div class="abs">${c.names.map(n=>chip(n,c.came.includes(n),1)).join('')}${c.walk.map(w=>wchip(w,1)).join('')}</div>`:''}
+        <p class="note">The ${mname(c.m)} payslip is ${z.paid?'paid':'approved'}, so this list is locked. ${role==='owner'?'Reopen the payslip to change it.':'If something is wrong, the owner can reopen it.'}</p>${bk_}`;
+      if(!d.run)return `${csum(c)}<p class="big">This class did not run.</p><p>${c.booked<MIN?`${c.booked} booked, and a class needs ${MIN}. `:''}It pays ${rate(c.te,c.br).off?rp(rate(c.te,c.br).off):'nothing'}.</p><button class="btn wide ghost" type="button" data-s="ran">It did run</button>${bk_}`;
+      return `${csum(c)}
+      <div class="cnt"><p class="big" aria-live="polite"><span class="num" id="cnt">${d.came.size}</span> of ${c.booked} came</p><button class="btn ghost" type="button" data-s="all">Everyone came</button></div>
+      <div class="abs" role="group" aria-label="Who came">${c.names.map(n=>chip(n,d.came.has(n))).join('')}${d.walk.map(wchip).join('')}</div>
+      <form id="fw" class="addw" novalidate><label class="f" for="w-n">Came without booking?</label><input id="w-n" type="text" data-quiet autocomplete="off" maxlength="24" placeholder="First name"><button class="btn ghost">Add</button><p class="err" id="werr" hidden></p></form>
+      <button class="btn wide" type="button" data-s="save">Save attendance</button>
+      <button class="link" type="button" data-s="off">This class did not run</button>${bk_}`},
+    absok:()=>{const c=cur.c,s=slipOf(c.slip),p=cur.prev,no=c.booked-c.came.length,nx=unchecked(role==='owner'?c.m:null)[0],you=role!=='owner',roll_=(n,o)=>`<span class="num" data-from="${nf(o)}">${nf(n)}</span>`;head('Attendance');
+      return `${okIcon(c,{st:'in'})}<p class="big">${!c.run?'Saved as not run.':`Saved, ${c.came.length} of ${c.booked} came.`}</p>
+      ${c.run&&(no||c.walk.length)?`<p>${[no?`${many(no,'no-show')}, not counted${s.r.count==='booked'?' out, because pay follows bookings':''}`:'',c.walk.length?`${many(c.walk.length,'walk-in')}, the owner checks the payment`:''].filter(Boolean).join('. ')}.</p>`:''}
+      <div class="tk"><span class="br">${you?'Your':esc(c.te)+'\u2019s'} ${mname(c.m)}${c.m?'':' so far'}</span>${G.rate?`<b>Rp ${roll_(s.total,p.total)}</b>`:''}<span>${roll_(s.ran,p.ran)} classes, ${roll_(s.ppl,p.ppl)} participants</span><span class="note">Lotus Studio ${BR[c.br]}${s.todo?`, ${s.todo} still to check`:', all checked'}</span></div>
+      ${nx?`<button class="btn wide" type="button" data-s="next" data-k="${nx.k}">Next: ${esc(nx.name)}, ${sday(nx.s)}</button>`:''}
+      <button class="btn wide${nx?' ghost':''}" type="button" ${cur.from?'data-s="back"':'data-a="close"'}>${cur.from==='slip'?'Back to the payslip':'Done'}</button>`},
+    slip:()=>{const s=cur.s=slipOf(cur.key),own=role==='owner',{r,z}=s,on=G.rate||z,open_=s.l.filter(c=>c.run&&!c.done),n=esc(s.te),when=t=>{const d=new Date(t);return `${d.getDate()} ${d.toLocaleString('en',{month:'long'})}`},twin=slips(s.m).find(x=>x.te===s.te&&x.br!==s.br);
+      head('Payslip',s.br);cur.c=null;
+      const line=(t,a,x='')=>`<div><span>${t}</span>${x}<b>${money(a)}</b></div>`,next=own&&s.st==='paid'&&slips(s.m).find(x=>x.br===s.br&&x.st==='ok');
+      return `<div class="sum ps" data-loc="${s.br}"><span class="br">${BR[s.br]} location</span><span class="note">${mfull(s.m)}</span><b>${n}</b><span class="meta">${ic('i-g')}${many(s.ran,'class','classes')}, ${many(s.ppl,'participant')}${s.ran?`, ${nf(s.ppl/s.ran,1)} per class`:''}</span></div>
+      <div class="slh">${tag(s)}<span class="note">${s.st==='run'?`${mname(0)} is still running, so this is an estimate.`:s.st==='todo'?'Bookings count until the class is checked.':s.st==='ready'?own?'Every class is checked.':'Every class is checked, the owner approves it next.':s.st==='ok'?`On ${when(z.at)}. The numbers are locked.`:`On ${when(z.paid)}.`}</span></div>
+      ${on?`<div class="rek calc">${line(`${many(s.ran,'class','classes')} × ${rp(r.fee)}`,s.ran*r.fee)}${r.per?line(`${many(s.more,'participant')}${r.from>1?` from no. ${r.from} up`:''} × ${rp(r.per)}`,s.more*r.per):''}${s.off?line(`${s.off} did not run${r.off?` × ${rp(r.off)}`:''}`,s.off*r.off):''}${s.extra.map((x,i)=>line(esc(x.t),x.a,own&&!z?`<button type="button" class="rm" data-s="drop" data-i="${i}" aria-label="Remove ${esc(x.t)}">×</button>`:'')).join('')}
+        <div class="tot"><div><span>Total</span><b>${money(s.total)}</b></div>${own&&s.total>0?`<button type="button" data-copy="${s.total}">Copy</button>`:''}</div></div>`:`<p>${own?'Set the pay rates to see the amount.':'The amount appears once the owner has set the rates.'}</p>`}
+      ${open_.length?`<button class="btn wide" type="button" data-s="abs" data-k="${open_[0].k}">Check ${esc(open_[0].name)}, ${sday(open_[0].s)}</button>${own?`<a class="btn wide ghost" href="${remind(open_[0])}" target="_blank" rel="noopener">Remind ${n} on WhatsApp</a>`:''}`:''}
+      ${own&&s.st==='ready'&&on?`<button class="btn wide" type="button" data-s="approve">Approve payslip</button>`:''}
+      ${own&&!z&&on?`<div class="two"><button class="btn ghost" type="button" data-s="line">Add a line</button><button class="btn ghost" type="button" data-s="own">Change rate</button></div>`:''}
+      ${own&&s.st==='ok'?`<button class="btn wide" type="button" data-s="paid">Mark as paid</button><p class="note">Transfer from the ${BR[s.br]} account first, then mark it here.</p>`:''}
+      ${next?`<button class="btn wide" type="button" data-s="topay" data-key="${esc(next.key)}">Next: ${esc(next.te)}, ${rp(next.total)}</button>`:''}
+      ${z?`<button class="btn wide ghost" type="button" data-s="pic">Payslip picture</button>`:''}
+      <details><summary>All ${s.l.length} classes</summary><ul class="hlist all">${s.l.map(c=>`<li><button class="cr" type="button" data-s="abs" data-k="${c.k}"><span><b>${esc(c.name)}</b><span>${sday(c.s)}, ${hm(c.s)}${c.was?`, covering for ${esc(c.was)}`:''}</span></span><em${c.run&&c.done?'':' class="no"'}>${seats(c)}</em></button></li>`).join('')}</ul></details>
+      ${twin?`<button class="link" type="button" data-s="topay" data-key="${esc(twin.key)}">${own?n+' also has':'You also have'} a payslip at ${BR[twin.br]}</button>`:''}
+      ${own&&z?`<button class="link" type="button" data-s="reopen">${z.paid?'Not paid after all':'Reopen to change it'}</button>`:''}
+      ${own?'':`<a class="tl" href="${wa(`Something looks wrong in my ${mfull(s.m)} payslip for ${BR[s.br]}: `,'6282143868060')}" target="_blank" rel="noopener">Something wrong? Message the studio</a>`}`},
+    line:()=>{head('Payslip');return `<p class="big">Add a line for ${esc(cur.s.te)}.</p><p class="note">For work that is not in the class list, or to settle something from last month.</p>
+      <form id="fl" class="g" novalidate><div class="two">${[['1','Add'],['-1','Deduct']].map(([v,t],i)=>`<label class="opt"><input type="radio" name="sign" value="${v}"${i?'':' checked'}><span>${t}</span></label>`).join('')}</div>
+      <label class="f" for="l-t">What is it for?</label><input id="l-t" type="text" autocomplete="off" maxlength="48" placeholder="Private class, 12 ${MON[months[cur.s.m].getMonth()]}">
+      ${field('l-a','Amount (Rp)',0)}<p class="err" id="lerr" hidden>Write what it is for, and an amount.</p><button class="btn wide">Add to the payslip</button></form>${back()}`},
+    own:()=>{head('Payslip');const {te,br:b}=cur.s,r=rate(te,b);return `<p class="big">Rate for ${esc(te)} at ${BR[b]}.</p><p class="note">Fill in 0 for an owner who teaches without a fee.</p>
+      <form id="fo" class="g" novalidate>${field('r-fee','Fee per class (Rp)',r.fee)}${field('r-per','Extra per participant (Rp)',r.per)}<p class="demo" id="rex"></p><button class="btn wide">Save</button></form>
+      ${G.own[b+'|'+te]?'<button class="link" type="button" data-s="std">Use the normal rate again</button>':''}${back()}`},
+    rates:()=>{head('Pay rates');const r=G.rate||NONE;return `<p class="big">What does a class pay?</p>
+      <form id="fr" class="g" novalidate>${field('r-fee','Fee per class (Rp)',r.fee)}${field('r-per','Extra per participant (Rp)',r.per)}
+      <details><summary>More rules</summary><div class="g">${field('r-from','The extra counts from participant no.',r.from)}
+        <fieldset class="g"><legend class="f">Who counts as a participant</legend>${[['came','Who came','Only names the teacher ticked, plus walk-ins.'],['booked','Who booked','No-shows count too, because their credit is used anyway.']].map(([v,t,d])=>`<label class="opt"><input type="radio" name="count" value="${v}"${r.count===v?' checked':''}><span>${t}</span><small>${d}</small></label>`).join('')}</fieldset>
+        ${field('r-off','Fee for a class that did not run (Rp)',r.off)}</div></details>
+      <p class="demo" id="rex"></p><button class="btn wide">Save rates</button></form>
+      <p class="note">Approved payslips keep the rate they were approved with. One teacher can have another rate, set it in the payslip.</p>`},
+    todo:()=>{head('Attendance');const l=unchecked(mi);return l.length?`<p class="big">${many(l.length,'class','classes')} not checked yet.</p>${l.map(c=>`<div class="tdo"><span class="br">${BR[c.br]} location</span><b>${esc(c.name)}</b><span class="note">${esc(c.te)}, ${sday(c.s)}, ${hm(c.s)}, ${c.booked} booked</span><div class="two"><a class="btn" href="${remind(c)}" target="_blank" rel="noopener">Remind</a><button class="btn ghost" type="button" data-s="abs" data-k="${c.k}">Check it</button></div></div>`).join('')}`:'<p class="big">Every class is checked.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
+    walk:()=>{head('Walk-ins');const l=walkins(mi);return l.length?`<p class="big">${many(l.length,'walk-in')} to bill.</p><p class="note">They came without a booking. Mark who has paid the ${rp(PLAN.drop.p)} drop-in.</p><ul class="hlist">${l.map(({c,w,i})=>`<li><div><b>${esc(w.n)}</b><span>${esc(c.name)}, ${sday(c.s)}, ${hm(c.s)}<br>${esc(c.te)}, ${BR[c.br]}</span></div><button class="btn ghost" type="button" data-s="bill" data-k="${c.k}" data-i="${i}">Paid</button></li>`).join('')}</ul>`:'<p class="big">All walk-ins are paid.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
+    pic:()=>{const s=cur.s;head('Payslip');tix={...slipPic(s),text:`Payslip ${mfull(s.m)}, Lotus Studio ${BR[s.br]} (DEMO, sample data)`};
+      return `<div class="msg pic slipic"><img class="tix" src="${tix.url}" alt="${esc(`Payslip ${mfull(s.m)} for ${s.te}, Lotus Studio ${BR[s.br]}. ${many(s.ran,'class','classes')}, ${many(s.ppl,'participant')}, total ${money(s.total)}. Sample.`)}"></div>
+      ${viaShare(tix.file)?'<button class="btn wide" type="button" data-a="send">Share the payslip</button><button class="link" type="button" data-a="save">Save the picture</button>':'<button class="btn wide" type="button" data-a="save">Save the picture</button><button class="btn wide ghost" type="button" data-a="copy">Copy the picture</button>'}
+      <p class="note" id="wamsg" aria-live="polite"></p>${back()}`}
   });
-  const draw=()=>{
-    const f=Math.max(0,+fee.value||0),x=Math.max(0,+per.value||0),me=who_.value;
-    const all=month(+mo.value).filter(c=>(!loc.value||c.br===loc.value)&&(!me||c.te===me));
-    const by={};for(const c of all)(by[c.te]=by[c.te]||[]).push(c);
-    rows=Object.entries(by).map(([te,l])=>{const ran=l.filter(c=>c.run),n=ran.reduce((a,c)=>a+c.n,0);return{te,l,ran:ran.length,n,off:l.length-ran.length,pay:ran.length*f+n*x}}).sort((a,b)=>b.ran-a.ran);
-    const sum=k=>rows.reduce((a,r)=>a+r[k],0);
-    el('stStats').innerHTML=`<div><b>${sum('ran')}</b>classes held</div><div><b>${sum('n')}</b>participants</div><div><b>${f||x?rp(sum('pay')):'-'}</b>${me?'your pay':'total pay'}</div>`;
-    const open=new Set([...el('stList').querySelectorAll('details[open]')].map(d=>d.dataset.te));
-    el('stList').innerHTML=rows.map(r=>`<li><details data-te="${esc(r.te)}"${me||open.has(r.te)?' open':''}><summary><b>${esc(r.te)}</b><span>${r.ran} classes · ${r.n} participants · avg ${r.ran?(r.n/r.ran).toFixed(1):0}${r.off?` · ${r.off} not run`:''}</span><em>${f||x?rp(r.pay):''}</em></summary><ol>${r.l.map(c=>`<li class="${c.run?'':'no'}"><span>${c.d.getDate()} ${MON[c.d.getMonth()]}, ${c.t} · ${esc(c.name)} · ${BR[c.br]}</span><span>${!c.run?'not run':c.got?`${c.n} of ${c.booked} came`:`${c.n} booked`}</span></li>`).join('')}</ol></details></li>`).join('')||'<li><p class="note" style="padding:14px 16px">No classes yet in this month.</p></li>';
-    const todo=all.filter(c=>c.run&&!c.got).length;
-    el('stRule').textContent=`A class with fewer than ${MIN} bookings does not run and is not counted for pay. Participants means who came once attendance is checked, otherwise who booked. ${todo} classes not checked yet.`;
-    sheet(me);
-  };
-  for(const i of [who_,mo,loc])i.addEventListener('change',draw);
-  for(const i of [fee,per])i.addEventListener('input',()=>{mem.set('lotus-honor',{fee:fee.value,per:per.value});draw()});
-  el('stCsv').addEventListener('click',async()=>{
-    const csv=['Instructor,Classes held,Participants,Not run,Pay (Rp)',...rows.map(r=>`"${r.te}",${r.ran},${r.n},${r.off},${r.pay}`)].join('\n');
-    const d=months[+mo.value],name=`lotus-report-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}.csv`,file=new File([csv],name,{type:'text/csv'});
-    if(dl){try{await dl.save({filename:name,data:file})}catch(e){}return}
-    const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+
+  /* the payslip as a picture, in the style of the class ticket */
+  function slipPic(s){
+    const {r,z}=s,rows=[[`${many(s.ran,'class','classes')} × ${rp(r.fee)}`,s.ran*r.fee],...(r.per?[[`${many(s.more,'participant')} × ${rp(r.per)}`,s.more*r.per]]:[]),...(s.off&&r.off?[[`${s.off} did not run × ${rp(r.off)}`,s.off*r.off]]:[]),...s.extra.map(x=>[x.t,x.a])];
+    return paper(`lotus-payslip-${s.te.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${s.key.slice(0,7)}.jpg`,p=>{
+      const {g,N,M}=p,pair=(t,a,px,f,w,lh)=>{p.font(px,p.SS);const y0=p.y;p.lines(t,110,580,lh,N);p.font(px,f,w);g.textAlign='right';g.fillText(a,970,y0+lh);g.textAlign='left'};
+      p.head();const top=214;
+      p.y=top+78;p.caps(`PAYSLIP · ${mfull(s.m).toUpperCase()}`,110);
+      p.y+=18;p.font(100,p.SR,500);p.lines(s.te,110,860,100,N);
+      p.y+=34;p.place(s.br);p.y+=36;
+      for(const [t,a] of rows)pair(t,money(a),42,p.SS,400,66);
+      const tear=p.y+52;p.y=tear+22;
+      p.font(42);g.fillText('Total',110,p.y+96);p.font(76,p.SS,500);g.textAlign='right';g.fillText(money(s.total),970,p.y+96);g.textAlign='left';p.y+=112;
+      const d=new Date(z.paid||z.at);p.font(36);p.lines(`${z.paid?'Paid':'Approved'} on ${d.getDate()} ${d.toLocaleString('en',{month:'long'})} ${d.getFullYear()}`,110,860,54,M);
+      p.stub(top,tear,p.y+46);
+      p.y+=70;p.font(34);p.lines('Sample from the website demo. Not a real payslip.',70,940,50,M);
+      return p.y+60;
+    });
+  }
+
+  /* ----- a real .xlsx, because Excel with Indonesian settings puts a comma CSV in a single column ----- */
+  const bytes=(n,k)=>Array.from({length:k},(_,i)=>n>>>8*i&255);
+  const CRC=Uint32Array.from({length:256},(_,n)=>{for(let k=8;k--;)n=n&1?n>>>1^0xEDB88320:n>>>1;return n}),crc=b=>{let c=~0;for(const x of b)c=CRC[(c^x)&255]^c>>>8;return ~c>>>0};
+  function zip(files){
+    const t=new TextEncoder,out=[],dir=[];let at=0;
+    for(const [name,text] of files){const n=t.encode(name),d=t.encode(text),h=[...bytes(20,2),...bytes(2048,2),0,0,0,0,33,0,...bytes(crc(d),4),...bytes(d.length,4),...bytes(d.length,4),...bytes(n.length,2),0,0];
+      out.push(Uint8Array.from([80,75,3,4,...h]),n,d);dir.push(Uint8Array.from([80,75,1,2,20,0,...h,0,0,0,0,0,0,0,0,0,0,...bytes(at,4)]),n);at+=30+n.length+d.length}
+    return [...out,...dir,Uint8Array.from([80,75,5,6,0,0,0,0,...bytes(files.length,2),...bytes(files.length,2),...bytes(add(dir.map(x=>x.length)),4),...bytes(at,4),0,0])];
+  }
+  /* sheets: [name, widths, rows]. A cell is [value, style] or a plain value, {f,v} is a formula with its result. Styles: 1 heading, 2 number, 3 rupiah, 4 date, 5 bold, 6 bold rupiah */
+  function book(name,sheets){
+    const X='http://schemas.openxmlformats.org/',M=X+'spreadsheetml/2006/main',R=X+'officeDocument/2006/relationships',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',col=i=>String.fromCharCode(65+i),clean=t=>esc(String(t).replace(/[\x00-\x1f]/g,' '));
+    const cell=(x,i,n)=>{const [v,s=0]=Array.isArray(x)?x:[x],a=`<c r="${col(i)}${n}" s="${s}"`;return v===''||v==null?a+'/>':typeof v==='number'?`${a}><v>${v}</v></c>`:v.f?`${a}><f>${v.f}</f><v>${v.v}</v></c>`:`${a} t="inlineStr"><is><t>${clean(v)}</t></is></c>`};
+    const files=[['[Content_Types].xml',`${H}<Types xmlns="${X}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels',`${H}<Relationships xmlns="${X}package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml',`${H}<workbook xmlns="${M}" xmlns:r="${R}"><bookViews><workbookView/></bookViews><sheets>${sheets.map(([n],i)=>`<sheet name="${clean(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+      ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${X}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml',`${H}<styleSheet xmlns="${M}"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;Rp &quot;#,##0;\\-&quot;Rp &quot;#,##0"/><numFmt numFmtId="165" formatCode="d\\ mmm\\ yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDEDF2C"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">${[[0,0,0],[0,1,2],[3,0,0],[164,0,0],[165,0,0],[3,1,0],[164,1,0]].map(([n,f,b])=>`<xf numFmtId="${n}" fontId="${f}" fillId="${b}" borderId="0" xfId="0"${n?' applyNumberFormat="1"':''}${f?' applyFont="1"':''}${b?' applyFill="1"':''}/>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+      ...sheets.map(([,w,rows],i)=>[`xl/worksheets/sheet${i+1}.xml`,`${H}<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${i?'':' tabSelected="1"'}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,n)=>`<row r="${n+1}">${r.map((x,i)=>cell(x,i,n+1)).join('')}</row>`).join('')}</sheetData></worksheet>`])];
+    return new File(zip(files),name,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  const serial=t=>{const d=new Date(t);return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1899,11,30))/864e5)};
+  function report(m){
+    const L=Object.keys(BR).flatMap(b=>slips(m).filter(s=>s.br===b)),z=L.length+1,tot=(c,s)=>[{f:`SUM(${c}2:${c}${z})`,v:0},s];
+    const pay=[['Teacher','Location','Classes held','Participants','Paid participants','Fee per class','Extra per participant','Did not run','Fee if not run','Other lines','Total','Status','Paid on','Notes'].map(t=>[t,1]),
+      ...L.map((s,i)=>{const n=i+2,x=add(s.extra.map(e=>e.a));return[s.te,BR[s.br],[s.ran,2],[s.ppl,2],[s.more,2],[s.r.fee,3],[s.r.per,3],[s.off,2],[s.r.off,3],[x,3],[{f:`C${n}*F${n}+E${n}*G${n}+H${n}*I${n}+J${n}`,v:s.total},3],s.st==='todo'?`${s.todo} to check`:TAG[s.st][0],s.z?.paid?[serial(s.z.paid),4]:'',s.extra.map(e=>`${e.t} ${money(e.a)}`).join('; ')]})];
+    const sums={C:'ran',D:'ppl',E:'more',H:'off'},end=['Total','',...'CDEFGHIJK'.split('').map(c=>'FGI'.includes(c)?'':tot(c,'JK'.includes(c)?6:5)),'','',''];
+    end.forEach((x,i)=>{const c=String.fromCharCode(65+i);if(x[0]?.f)x[0].v=c==='J'?add(L.flatMap(s=>s.extra.map(e=>e.a))):c==='K'?add(L.map(s=>s.total)):add(L.map(s=>s[sums[c]]));else end[i]=[x,5]});
+    const cl=[['Date','Time','Location','Class','Teacher','Covering for','Booked','Came','Walk-ins','Status'].map(t=>[t,1]),...classes().filter(c=>c.m===m).map(c=>[[serial(c.s),4],hm(c.s),BR[c.br],c.name,c.te,c.was,[c.booked,2],c.done&&c.run?[c.came.length,2]:'',c.walk.length?[c.walk.length,2]:'',!c.run?'Not run':c.done?'Checked':'Not checked'])];
+    return book(`lotus-pay-${mkey(m)}.xlsx`,[['Payroll',[14,12,12,12,16,14,20,11,14,14,16,13,13,34],[...pay,end]],['Classes',[13,8,12,28,12,14,9,8,10,13],cl]]);
+  }
+
+  /* ----- taps on the page ----- */
+  who_.innerHTML=[...new Set(Object.values(team).flat())].sort().map(t=>`<option>${esc(t)}</option>`).join('');
+  el('stMo').insertAdjacentHTML('beforeend',[2,1,0].map(m=>`<button type="button" data-m="${m}">${mname(m).slice(0,3)}${m?'':' so far'}</button>`).join(''));
+  who_.addEventListener('change',()=>{me=who_.value;draw(true)});
+  pg.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-ro],[data-m],[data-slip],[data-abs],[data-st]');if(!b)return;const {ro,m,slip,abs,st}=b.dataset;
+    if(ro){if(ro===role)return;role=ro;if(ro==='teacher')mi=classes().some(c=>!c.m&&c.te===me)?0:1;else mi=1;draw(true)}
+    else if(m){if(+m!==mi){mi=+m;draw(true)}}
+    else if(slip)sheet('slip',e,b,`[data-slip="${slip}"]`,{key:slip});
+    else if(abs)sheet('abs',e,b,`[data-abs="${abs}"]`,{k:abs});
+    else if(st==='sample'){G.rate={...SAMPLE};keep();draw()}
+    else if(st==='approve'){const l=slips(mi).filter(s=>s.st==='ready');l.forEach(approve);keep();draw();l.forEach((s,i)=>{const t=pg.querySelector(`[data-slip="${s.key}"] .tag`);if(onScreen(t))stamp(t,i*45)})}
+    else if(st==='reset'){Object.assign(G,{rate:null,own:{},extra:{},slip:{}});for(const k in A)delete A[k];keep();draw(true)}
+    else if(st==='xlsx'){const f=report(mi),ok=await give(f);el('stMsg').textContent=ok?`${f.name} is saved. Two sheets: the payroll, and every class behind it.`:ok===false?'Not saved.':'This viewer cannot save files. Open the page in your browser.'}
+    else sheet(st,e,b,`[data-st=${st}]`);
   });
-  const route=()=>{const on=location.hash==='#studio';if(on===!el('studio').hidden)return;el('studio').hidden=!on;document.documentElement.classList.toggle('studio',on);if(on){draw();scrollTo({top:0,behavior:'instant'})}};
+
+  /* ----- taps in the sheet ----- */
+  const count=()=>{const n=$('#cnt'),was=n._to??n.textContent;put(n,String(cur.d.came.size));spin(n,was,{pad:1,diff:true,duration:380})};
+  const redo=()=>{const y=panel.scrollTop;sb.innerHTML=V.slip();panel.scrollTop=y;sb.querySelectorAll('details').forEach(fold);stamp(sb.querySelector('.slh .tag'))};
+  const wrong=(id,t,i)=>{const e=el(id);if(t)e.textContent=t;e.hidden=false;if(i){el(i).focus();replay(el(i),'shake')}};
+  /* what the payslip said before this change, so the numbers can roll from there */
+  const log=(c,v)=>{const {total,ran,ppl}=slipOf(c.slip);cur.prev={total,ran,ppl};A[c.k]=v;keep();cur.c=classOf(c.k)};
+  sb.addEventListener('click',e=>{
+    const x=e.target.closest('[data-s]');if(!x||!cur)return;const {s:a,k,n,i,key}=x.dataset,s=cur.s,c=cur.c,d=cur.d;
+    if(a==='tick'){const on=!d.came.has(n);if(e.detail){const r=x.getBoundingClientRect();x.style.setProperty('--x',e.clientX-r.left+'px');x.style.setProperty('--y',e.clientY-r.top+'px')}d.came[on?'add':'delete'](n);x.setAttribute('aria-pressed',on);count()}
+    else if(a==='all'){sb.querySelectorAll('.abs [data-s=tick][aria-pressed=false]').forEach((b,i)=>{d.came.add(b.dataset.n);const go_=()=>{b.style.setProperty('--x','23px');b.style.setProperty('--y','50%');b.setAttribute('aria-pressed',true)};RM.matches?go_():setTimeout(go_,i*48)});count()}
+    else if(a==='unwalk'){d.walk=d.walk.filter(w=>w.n!==n);x.remove()}
+    else if(a==='save'){if(!d.came.size&&!d.walk.length){wrong('werr','Nobody is ticked. Tap the names, or choose "This class did not run".');replay(sb.querySelector('.abs'),'shake');return}
+      log(c,{run:true,done:true,came:c.names.filter(n=>d.came.has(n)),walk:d.walk});go('absok',false,x)}
+    else if(a==='off'){log(c,{run:false,done:true,came:[],walk:[]});go('absok',false,x)}
+    else if(a==='ran'){d.run=true;go('abs')}
+    else if(a==='abs'){take(k,cur.step);go('abs')}
+    else if(a==='next'){take(k,cur.from);go('abs')}
+    else if(a==='back'){const to=/^abs/.test(cur.step)?cur.from:'slip';cur.c=null;go(to)}
+    else if(a==='line'||a==='own'||a==='pic')go(a);
+    else if(a==='topay'){cur.key=key;go('slip')}
+    else if(a==='std'){delete G.own[s.br+'|'+s.te];keep();go('slip')}
+    else if(a==='drop'){G.extra[s.key].splice(i,1);keep();redo()}
+    else if(a==='approve'){approve(s);keep();redo()}
+    else if(a==='paid'){G.slip[s.key].paid=Date.now();keep();redo();burst(midOf(sb.querySelector('.slh .tag')),30)}
+    else if(a==='reopen'){if(s.z.paid)delete G.slip[s.key].paid;else delete G.slip[s.key];keep();redo()}
+    else if(a==='bill'){const c=classOf(k);A[k]={run:true,done:true,came:c.came,walk:c.walk.map((w,j)=>j===+i?{...w,paid:1}:w)};keep();const li=x.closest('li');x.outerHTML='<span class="tag ok">Paid</span>';stamp(li.querySelector('.tag'))}
+  });
+  sb.addEventListener('submit',e=>{const id=e.target.id,s=cur?.s;
+    if(id==='fw'){const i=$('#w-n'),n=i.value.trim().replace(/\s+/g,' '),d=cur.d,c=cur.c,has=l=>l.some(x=>x.toLowerCase()===n.toLowerCase());
+      if(!n)return wrong('werr','Write the first name.','w-n');
+      if(has(c.names))return wrong('werr',`${n} booked this class, tick the name above.`,'w-n');
+      if(has(d.walk.map(w=>w.n)))return wrong('werr',`${n} is already on the list.`,'w-n');
+      if(d.came.size+d.walk.length>=CAPS[c.br])return wrong('werr',`The room holds ${CAPS[c.br]} people.`,'w-n');
+      const w={n};d.walk.push(w);sb.querySelector('.abs').insertAdjacentHTML('beforeend',wchip(w));i.value='';$('#werr').hidden=true;
+      play(sb.querySelector('.abs').lastChild,[{transform:'scale(.2)',opacity:0},{opacity:1,offset:.15},{transform:'scale(1)',opacity:1}],{duration:900,easing:BO})}
+    if(id==='fl'){const t=$('#l-t').value.trim(),a=val('l-a');if(!t||!a)return wrong('lerr','',t?'l-a':'l-t');(G.extra[s.key]??=[]).push({t,a:a*+e.target.sign.value});keep();go('slip')}
+    if(id==='fo'){G.own[s.br+'|'+s.te]={fee:val('r-fee'),per:val('r-per')};keep();go('slip')}
+    if(id==='fr'){G.rate={fee:val('r-fee'),per:val('r-per'),from:val('r-from')||1,count:e.target.count.value,off:val('r-off')};keep();close()}
+  });
+  /* an example under the rate fields, worked out while typing */
+  const example=()=>{const x=$('#rex');if(!x)return;const r=G.rate||NONE,f=el('r-from')?val('r-from')||1:r.from;x.innerHTML=`A class with 8 participants pays <b>${rp(val('r-fee')+Math.max(0,9-f)*val('r-per'))}</b>`};
+  onStep=()=>{sb.querySelectorAll('details').forEach(d=>d.querySelector('.mk')||fold(d));example()};
+  sb.addEventListener('input',e=>{const i=e.target;
+    if(i.matches('[data-rp]')){const end=i.value.length-i.selectionEnd,v=i.value.replace(/\D/g,'');i.value=v?nf(+v):'';const p=Math.max(0,i.value.length-end);i.setSelectionRange(p,p);example()}
+    if(i.id==='w-n')$('#werr').hidden=true;if(i.id==='l-t'||i.id==='l-a')$('#lerr').hidden=true});
+
+  const route=()=>{const on=location.hash==='#studio';if(on===!pg.hidden)return;pg.hidden=!on;document.documentElement.classList.toggle('studio',on);
+    if(on){scrollTo({top:0,behavior:'instant'});draw(true);slide(true)}else el(location.hash.slice(1)||'top')?.scrollIntoView({behavior:'instant'})};
   addEventListener('hashchange',route);route();
 }
 }
