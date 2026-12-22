@@ -895,7 +895,8 @@ const code=(c,m)=>'LS-'+hash(c.id+m.ph).toString(36).toUpperCase().slice(0,5);
 const V={
   wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
     const head=wait?`you are #${m.pos} on the waitlist.`:m.pend?'we have your booking and are checking your transfer.':'your class is booked.';
-    return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent.</p>
+    const text=[`*DEMO, not a real booking*`,`*Lotus Studio ${BR[c.br]}*`,`Hi ${m.name}, ${head}`,'',`${wait?'Waitlist':m.pend?'Awaiting payment check':'Ticket'}: ${k}`,`*${c.n}*`,`${dlong(c.s)}, ${hm(c.s)}`,`${who(c)?who(c)+' · ':''}${mins(c)} min`,ADDR[c.br]||'','',wait?'You can leave the waitlist from My bookings on the website.':`Cannot make it? Cancel at least ${CUT} hours before class from My bookings on the website.`].join('\n');
+    return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
       <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Hi ${esc(m.name)}, ${head}</p>
         <div class="stub"><span class="br">${wait?'Waitlist':m.pend?'Awaiting payment check':'Ticket'} · ${k}</span><b>${esc(c.n)}</b><span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}</div>
@@ -904,6 +905,8 @@ const V={
       ${wait?'':`<p class="when">Sent 3 hours before class</p>
       <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Reminder: ${esc(c.n)} starts at ${hm(c.s)}. ${esc(ADDR[c.br]||'')}. See you on the mat.</p></div>`}
     </div>
+    <a class="btn wide" href="https://wa.me/${m.ph}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Send this to my WhatsApp</a>
+    <p class="note">Opens WhatsApp with the ticket typed out to ${fmtPh(m.ph)}. You press send. Book with your own number to receive it yourself.</p>
     <button class="link" type="button" data-a="unwa">Back</button>`},
   phone:()=>`${sum(cur.c)}
     <form id="fp" class="g" novalidate>
