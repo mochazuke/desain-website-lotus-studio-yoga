@@ -462,9 +462,13 @@ details.shut summary::after{transform:none}
 .tag.pend,.tag.wait{border:1.5px dashed var(--inky);color:var(--inky);padding-block:5px}
 .tag.done{background:var(--soft);color:var(--mut)}
 .hh{font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
-.pick.past{cursor:default;border-style:solid;box-shadow:none;color:var(--mut)}
-.pick.past:hover{border-color:var(--line);box-shadow:none}
-.pick.past:active{transform:none}
+.hl{list-style:none;margin:-8px 0 0;padding:0;border:1.5px solid var(--bd);border-radius:14px}
+.hl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.hl li:first-child{border-top:0}
+.hl li>div{display:grid;gap:1px}
+.hl b{font:500 15px/1.3 var(--sans);color:var(--ink)}
+.hl li>div>span{font-size:12.5px;line-height:1.35;color:var(--mut)}
+.hl .tag{flex:none;margin:0;font-size:11px;padding:5px 8px}
 .pick .meta{margin-top:2px}
 </style>
 </head>
@@ -1000,12 +1004,12 @@ const V={
   list:()=>{snap();
     const mine=Object.keys(bk).filter(id=>bk[id].ph===cur.ph);
     const l=mine.map(id=>cls.find(c=>c.id===id)).filter(c=>c&&!isPast(c)).sort((a,b)=>a.s-b.s);
-    const old=mine.map(id=>bk[id]).filter(m=>m.info&&m.info.s<=Date.now()).sort((a,b)=>b.info.s-a.info.s).slice(0,6);
+    const old=mine.map(id=>bk[id]).filter(m=>m.info&&m.info.s<=Date.now()).sort((a,b)=>b.info.s-a.info.s).slice(0,20);
     const row=(br,name,d,te,tag,cl)=>`<span class="br">${BR[br]} location</span><b>${esc(name)}</b><span>${dlong(d)}, ${hm(d)}</span>${te?`<span class="meta">${ic('i-p')}${esc(te)}</span>`:''}<span class="tag ${cl}">${tag}</span>`;
     const up=l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
     <div class="g">${l.map(c=>{const m=bk[c.id],t=m.st!=='in'?['Waitlist #'+m.pos,'wait']:m.pend?['Pending','pend']:['Booked','ok'];return `<button class="pick" type="button" data-pick="${c.id}">${row(c.br,c.n,c.s,who(c),t[0],t[1])}</button>`}).join('')}</div>`
     :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button>`;
-    const hist=old.length?`<p class="hh">History</p><div class="g">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished';return `<div class="pick past">${row(m.info.br,m.info.n,new Date(m.info.s),m.info.te,t,'done')}</div>`}).join('')}</div>`:'';
+    const hist=old.length?`<p class="hh">History</p><ul class="hl">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished',d=new Date(m.info.s);return `<li><div><b>${esc(m.info.n)}</b><span>${DAY[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()]}, ${hm(d)}${m.info.te?' · '+esc(m.info.te):''} · ${BR[m.info.br]}</span></div><span class="tag done">${t}</span></li>`}).join('')}</ul>`:'';
     return up+hist+'<button class="link" type="button" data-a="find">Not you? Change number</button>'},
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Close</button>`
 };
