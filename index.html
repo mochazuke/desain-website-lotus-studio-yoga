@@ -446,6 +446,15 @@ details.shut summary::after{transform:none}
 .tags button:active{transform:scale(.94)}
 @media(hover:hover){.tags button:hover{text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:760px){.tags button{min-height:32px;padding:0 10px}}
+
+/* demo WhatsApp ticket */
+.chat{display:grid;gap:10px;justify-items:start;background:var(--soft);border-radius:16px;padding:14px}
+.msg{display:grid;gap:8px;max-width:94%;background:light-dark(#e3f8d5,#1f4a38);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:15px;line-height:1.45}
+.msg>b{font-weight:500;font-size:13px;color:light-dark(#1f7a4d,#8fe0b6)}
+.stub{display:grid;gap:3px;background:var(--card);border:1.5px dashed var(--bd3);border-radius:12px;padding:12px}
+.stub b{font:500 24px/1.1 var(--serif)}
+.walink{justify-self:start;color:var(--inky);overflow-wrap:anywhere;text-align:left;min-height:40px}
+.when{justify-self:center;font-size:12px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -880,7 +889,22 @@ const sum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} l
 const okIcon=(c,m)=>`<div class="okc" data-loc="${c.br}" aria-hidden="true"><svg viewBox="0 0 24 24">${m.st==='in'&&!m.pend?'<path class="dr" style="--l:19" d="M5.5 12.5l4.2 4.2 8.8-8.9"/>':'<path class="dr" style="--l:54;--w:.3s" d="M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17"/><path class="dr" style="--l:9;--w:.6s" d="M12 7.5V12l3 1.8"/>'}</svg></div>`;
 /* hanya untuk demo: menirukan owner yang sudah mengecek transfer */
 const simBtn='<div class="demo">Demo only: this stands in for the owner checking the bank transfer.<button class="btn wide ghost mt" type="button" data-a="confirm">Simulate: owner confirms</button></div>';
+/* hanya untuk demo: menirukan pesan WhatsApp berisi tiket dan link batal */
+const waBtn='<button class="btn wide ghost" type="button" data-a="wa">See the WhatsApp ticket (demo)</button>';
+const code=(c,m)=>'LS-'+hash(c.id+m.ph).toString(36).toUpperCase().slice(0,5);
 const V={
+  wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
+    const head=wait?`you are #${m.pos} on the waitlist.`:m.pend?'we have your booking and are checking your transfer.':'your class is booked.';
+    return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent.</p>
+    <div class="chat">
+      <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Hi ${esc(m.name)}, ${head}</p>
+        <div class="stub"><span class="br">${wait?'Waitlist':m.pend?'Awaiting payment check':'Ticket'} · ${k}</span><b>${esc(c.n)}</b><span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}</div>
+        <p>${wait?'To leave the waitlist, tap:':`Cannot make it? Cancel at least ${CUT} hours before class:`}</p>
+        <button class="lnk walink" type="button" data-a="link">lotusstudio.example/c/${k}</button></div>
+      ${wait?'':`<p class="when">Sent 3 hours before class</p>
+      <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Reminder: ${esc(c.n)} starts at ${hm(c.s)}. ${esc(ADDR[c.br]||'')}. See you on the mat.</p></div>`}
+    </div>
+    <button class="link" type="button" data-a="unwa">Back</button>`},
   phone:()=>`${sum(cur.c)}
     <form id="fp" class="g" novalidate>
       <label class="f" for="f-phone">WhatsApp number</label>
@@ -932,7 +956,7 @@ const V={
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span><span class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
     <p class="note">${m.pend?'Your spot is held until the transfer is confirmed, usually over WhatsApp. ':''}We send your ticket and a cancel link to WhatsApp. If you cannot make it, cancel at least ${CUT} hours before class. A reminder arrives 3 hours before, with the address of ${BR[c.br]}.</p>
-    <button class="btn wide" type="button" data-a="close">Done</button>${m.pend?simBtn:''}`},
+    <button class="btn wide" type="button" data-a="close">Done</button>${waBtn}${m.pend?simBtn:''}`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Leaving the waitlist costs nothing.';
     else if(m.pend)msg='Your transfer is not confirmed yet, so cancelling releases the spot without giving a credit. If you have already paid, <a href="https://wa.me/6282143868060">message the studio on WhatsApp</a>.';
@@ -945,7 +969,7 @@ const V={
     <p class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</p>
     <p>${msg}</p>
     <button class="btn wide warn" type="button" data-a="cancel">${m.st==='in'?'Cancel booking':'Leave waitlist'}</button>
-    <button class="btn wide ghost" type="button" data-a="close">Keep my spot</button>${m.pend?simBtn:''}`},
+    <button class="btn wide ghost" type="button" data-a="close">Keep my spot</button>${waBtn}${m.pend?simBtn:''}`},
   find:()=>`<p class="big">View or cancel a booking.</p>
     <form id="ff" class="g" novalidate>
       <label class="f" for="f-find">WhatsApp number used for the booking</label>
@@ -963,7 +987,7 @@ const V={
 };
 
 const dlg=$('#sheet'),sb=$('#sb');
-const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3,bye:3};
+const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3,bye:3,wa:4};
 function go(step,first){
   clearInterval(timer);
   const prev=cur.step;cur.step=step;
@@ -1111,6 +1135,9 @@ sb.addEventListener('click',e=>{
     q.v=(q.v||0)+1;
     changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};if(pl.c)bk[c.id].pack=1;go('done');
   }
+  else if(a==='wa'){cur.from=cur.step;go('wa')}
+  else if(a==='unwa')go(cur.from||'mine');
+  else if(a==='link')go('mine');
   else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;
     if(m.pack){const pl=PLAN[m.how],q=people[m.ph],k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime();delete m.pack}
     go('done')}}
