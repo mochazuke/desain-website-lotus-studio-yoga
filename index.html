@@ -397,7 +397,7 @@ html:has(dialog[open]) header{right:var(--sbw,0px)}
 .exit{position:fixed;inset:0;z-index:60;overflow:hidden;overflow:clip;pointer-events:none;color:var(--ink)}
 .fly{position:fixed;left:0;top:0;z-index:5;border-radius:999px;background:var(--loc);pointer-events:none}
 .torn{position:fixed;z-index:4;margin:0;pointer-events:none}
-.tk,.stub,details p{transform-origin:50% 0}
+.tk,details p{transform-origin:50% 0}
 .msg{transform-origin:0 100%}
 
 /* booking result: a bud while the transfer is checked, a flower once it is booked */
@@ -500,8 +500,9 @@ details.shut summary::after{transform:none}
 .chat{display:grid;gap:10px;justify-items:start;background:var(--soft);border-radius:16px;padding:14px}
 .msg{display:grid;gap:8px;max-width:94%;background:light-dark(#e3f8d5,#1f4a38);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:15px;line-height:1.45}
 .msg>b{font-weight:500;font-size:13px;color:light-dark(#1f7a4d,#8fe0b6)}
-.stub{display:grid;gap:3px;background:var(--card);border:1.5px dashed var(--bd3);border-radius:12px;padding:12px}
-.stub b{font:500 24px/1.1 var(--serif)}
+.msg.pic{padding:5px;gap:4px;max-width:88%}
+.tix{display:block;width:100%;height:auto;border-radius:4px 10px 8px 8px}
+.msg.pic .walink{padding:0 7px}
 .walink{justify-self:start;color:var(--inky);overflow-wrap:anywhere;text-align:left;min-height:40px}
 .when{justify-self:center;font-size:12px;color:var(--mut)}
 
@@ -967,21 +968,83 @@ const simBtn='<div class="demo">Demo only: this stands in for the owner checking
 /* hanya untuk demo: menirukan pesan WhatsApp berisi tiket dan link batal */
 const waBtn='<button class="btn wide ghost" type="button" data-a="wa">See the WhatsApp ticket (demo)</button>';
 const code=(c,m)=>'LS-'+hash(c.id+m.ph).toString(36).toUpperCase().slice(0,5);
+/* the WhatsApp ticket is a picture, so it keeps the Lotus fonts and the dashed stub. The link goes under it as text, because nothing inside a picture can be tapped. */
+const SITE=''; /* public address of this website once it has one, e.g. 'https://example.com/' */
+let tix=null,dl=null;
+window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
+function drawTicket({c,k,hi,label,cancel}){
+  const W=1080,N='#12297F',M='#5B678F',L='#A9B1CE',SR='"Cormorant Garamond",Georgia,serif',SS='Jost,system-ui,sans-serif';
+  const cv=document.createElement('canvas'),g=cv.getContext('2d'),font=(px,f=SS,w=400)=>{g.font=`${w} ${px}px ${f}`};
+  const wrap=(t,max)=>String(t).split(' ').reduce((a,w)=>{const x=a.length?a[a.length-1]+' '+w:w;if(a.length&&g.measureText(x).width<=max)a[a.length-1]=x;else a.push(w);return a},[]);
+  cv.width=W;cv.height=2200;
+  let y=0;
+  /* one pass of text, returning nothing: y moves down by one line each time */
+  const lines=(t,x,max,lh,col)=>{g.fillStyle=col;for(const l of wrap(t,max)){y+=lh;g.fillText(l,x,y)}};
+  const logo=(id,vw,vh,x,top,h)=>{g.save();g.translate(x,top);g.scale(h/vh,h/vh);g.translate(0,vh);g.scale(1,-1);g.fillStyle=N;for(const p of document.querySelectorAll(`#${id} path`))g.fill(new Path2D(p.getAttribute('d')));g.restore();return vw*h/vh};
+  const paint=()=>{
+    g.fillStyle='#fff';g.fillRect(0,0,W,2200);
+    const w=logo('mk',1388,820,70,70,62);logo('wm',2316,700,70+w+20,72,58);
+    y=170;font(50);lines(hi,70,940,66,N);
+    const top=y+44;
+    y=top+78;font(30,SS,500);g.fillStyle=N;g.letterSpacing='6px';g.fillText(`${label} · ${k}`,110,y);g.letterSpacing='0px';
+    y+=18;font(100,SR,500);lines(c.n,110,860,100,N);
+    y+=12;font(46);lines(`${dlong(c.s)}, ${hm(c.s)}`,110,860,66,N);
+    lines(`${who(c)?who(c)+' · ':''}${mins(c)} min`,110,860,62,N);
+    const tear=y+58;
+    y=tear+40;
+    const place=`LOTUS STUDIO ${BR[c.br].toUpperCase()}`;font(28,SS,500);g.letterSpacing='3px';
+    const pw=g.measureText(place).width+52;
+    g.fillStyle=c.br==='klampis'?'#D93A17':'#DEDF2C';g.beginPath();g.roundRect(110,y,pw,58,29);g.fill();
+    g.fillStyle=c.br==='klampis'?'#fff':N;g.fillText(place,136,y+40);g.letterSpacing='0px';
+    y+=66;if(ADDR[c.br]){font(34);lines(ADDR[c.br],110,860,48,M)}
+    const bottom=y+46;
+    g.strokeStyle=L;g.lineWidth=3;g.setLineDash([16,12]);
+    g.beginPath();g.roundRect(60,top,960,bottom-top,34);g.stroke();
+    g.beginPath();g.moveTo(96,tear);g.lineTo(984,tear);g.stroke();
+    g.setLineDash([]);
+    for(const [x,from] of [[60,-.5],[1020,.5]]){ /* the two bites where a ticket tears */
+      g.fillStyle='#fff';g.beginPath();g.arc(x,tear,30,0,7);g.fill();
+      g.beginPath();g.arc(x,tear,30,Math.PI*from,Math.PI*(from+1));g.stroke();
+    }
+    y=bottom+24;font(40);lines(cancel,70,940,56,N);
+    return y+64;
+  };
+  const h=paint();
+  const out=document.createElement('canvas');out.width=W;out.height=h;out.getContext('2d').drawImage(cv,0,0);
+  const url=out.toDataURL('image/jpeg',.92),bin=atob(url.split(',')[1]);
+  const file=new File([Uint8Array.from(bin,x=>x.charCodeAt(0))],`lotus-ticket-${k}.jpg`,{type:'image/jpeg'});
+  return {url,file};
+}
+const canShare=f=>{try{return !!navigator.canShare?.({files:[f]})}catch(e){return false}};
+const waSay=t=>{const e=$('#wamsg');if(e)e.textContent=t};
+async function saveTicket(){
+  const hold='Press and hold the picture to save it.';
+  if(dl){try{await dl.save({filename:tix.file.name,data:tix.file});waSay('Saved. Attach it in the WhatsApp chat below.')}catch(e){waSay(e?.code==='declined'?'Not saved.':hold)}return}
+  if(window.claude){waSay(hold);return}
+  const a=document.createElement('a');a.href=tix.url;a.download=tix.file.name;a.click();waSay('Saved. Attach it in the WhatsApp chat below.');
+}
+function sendTicket(){
+  if(!canShare(tix.file))return saveTicket();
+  navigator.share({files:[tix.file],text:tix.text}).catch(e=>{if(e.name!=='AbortError')saveTicket()});
+}
 const V={
   wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
     const head=wait?`you are #${m.pos} on the waitlist.`:m.pend?'we have your booking and are checking your transfer.':'your class is booked.';
-    const text=[`*DEMO, not a real booking*`,`*Lotus Studio ${BR[c.br]}*`,`Hi ${m.name}, ${head}`,'',`${wait?'Waitlist':m.pend?'Awaiting payment check':'Ticket'}: ${k}`,`*${c.n}*`,`${dlong(c.s)}, ${hm(c.s)}`,`${who(c)?who(c)+' · ':''}${mins(c)} min`,ADDR[c.br]||'','',wait?'You can leave the waitlist from My bookings on the website.':`Cannot make it? Cancel at least ${CUT} hours before class from My bookings on the website.`].join('\n');
+    const hi=`Hi ${m.name}, ${head}`,label=wait?'WAITLIST':m.pend?'AWAITING PAYMENT CHECK':'TICKET';
+    const cancel=wait?'To leave the waitlist, tap the link below.':`Cannot make it? Cancel at least ${CUT} hours before class. Tap the link below.`;
+    const link=SITE?`${SITE}#c=${k}`:`lotusstudio.example/c/${k}`;
+    tix={...drawTicket({c,k,hi,label,cancel}),text:`*DEMO, not a real booking*\n${wait?'Leave the waitlist':'Cancel booking'}: ${SITE?link:'https://'+link}`};
+    const share=canShare(tix.file);
     return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
-      <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Hi ${esc(m.name)}, ${head}</p>
-        <div class="stub"><span class="br">${wait?'Waitlist':m.pend?'Awaiting payment check':'Ticket'} · ${k}</span><b>${esc(c.n)}</b><span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}</div>
-        <p>${wait?'To leave the waitlist, tap:':`Cannot make it? Cancel at least ${CUT} hours before class:`}</p>
-        <button class="lnk walink" type="button" data-a="link">lotusstudio.example/c/${k}</button></div>
+      <div class="msg pic"><img class="tix" src="${tix.url}" alt="${esc(`${hi} ${label} ${k}. ${c.n}, ${dlong(c.s)}, ${hm(c.s)}. ${ADDR[c.br]||''}. ${cancel}`)}">
+        <button class="lnk walink" type="button" data-a="link">${link}</button></div>
       ${wait?'':`<p class="when">Sent 3 hours before class</p>
       <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Reminder: ${esc(c.n)} starts at ${hm(c.s)}. ${esc(ADDR[c.br]||'')}. See you on the mat.</p></div>`}
     </div>
-    <a class="btn wide" href="https://wa.me/${m.ph}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Send this to my WhatsApp</a>
-    <p class="note">Opens WhatsApp with the ticket typed out to ${fmtPh(m.ph)}. You press send. Book with your own number to receive it yourself.</p>
+    <button class="btn wide" type="button" data-a="send">${share?'Send ticket to WhatsApp':'Save ticket picture'}</button>
+    <p class="note" id="wamsg" aria-live="polite">${share?'Choose WhatsApp, then your own chat, to see it for real.':'Then attach it in your WhatsApp chat.'}</p>
+    <a class="btn wide ghost" href="https://wa.me/${m.ph}?text=${encodeURIComponent(tix.text)}" target="_blank" rel="noopener">Open chat with the link (${fmtPh(m.ph)})</a>
     <button class="link" type="button" data-a="unwa">Back</button>`},
   phone:()=>`${sum(cur.c)}
     <form id="fp" class="g" novalidate>
@@ -1396,7 +1459,7 @@ function home(o){
 }
 
 /* --- touch: ink blooms from the finger, cards lean towards it and spring back --- */
-const INK='.btn,#kinds button,.tags button,.pick,.opt,.mlinks a,.rek button,.x,.mine-i,.mbtn',LEAN='.cl,.nx,.bcard,.plan,.tk,.sum,.stub',POKE='.map,.ig,.tl,.link,.lnk,#days button,.logo,.x,.mclose,.mine-i';
+const INK='.btn,#kinds button,.tags button,.pick,.opt,.mlinks a,.rek button,.x,.mine-i,.mbtn',LEAN='.cl,.nx,.bcard,.plan,.tk,.sum',POKE='.map,.ig,.tl,.link,.lnk,#days button,.logo,.x,.mclose,.mine-i';
 function inkOn(b,x,y){
   const r=b.getBoundingClientRect(),a=x-r.left,c=y-r.top;clearTimeout(b._k);b._i=performance.now();
   b.style.setProperty('--x',a+'px');b.style.setProperty('--y',c+'px');b.style.setProperty('--rr',Math.ceil(Math.hypot(Math.max(a,r.width-a),Math.max(c,r.height-c)))+4+'px');b.classList.add('ink');
@@ -1665,6 +1728,7 @@ sb.addEventListener('click',e=>{
   else if(a==='wa'){cur.from=cur.step;go('wa')}
   else if(a==='unwa')go(cur.from||'mine');
   else if(a==='link')go('mine');
+  else if(a==='send')sendTicket();
   else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;
     if(m.pack){const pl=PLAN[m.how],q=people[m.ph],k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime();delete m.pack}
     go('done')}}
@@ -1696,6 +1760,8 @@ function setDay(n){
   z.scrollTo({left:b.offsetLeft-(z.clientWidth-b.offsetWidth)/2,behavior:RM.matches?'instant':'smooth'});
 }
 addEventListener('hashchange',()=>{const h=hashBr();if(h){setBr(h);$('#jadwal').scrollIntoView()}});
+/* the link in the WhatsApp message: #c=CODE opens My bookings, where the class can be cancelled */
+if(location.hash.startsWith('#c='))openFind({});
 addEventListener('claude:export',e=>e.detail.setRows('#list',cls.map(c=>({Location:BR[c.br],Day:dlong(c.s),Time:hm(c.s),Class:c.n,Instructor:c.te,Duration:mins(c)+' min',Status:isPast(c)?'Finished':seatTxt(c),Note:c.st==='sub'?'Covering '+c.was:''}))));
 
 const hot=self.claude?.hot;
