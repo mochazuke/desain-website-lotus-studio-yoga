@@ -1986,6 +1986,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   const TAG={run:['So far','done'],todo:['To check','pend'],ready:['Ready','go'],ok:['Approved','yes'],paid:['Paid','ok']};
   const tag=s=>`<i class="tag ${TAG[s.st][1]}">${s.st==='todo'?s.todo+' to check':s.st==='ready'&&role!=='owner'?'With the owner':TAG[s.st][0]}</i>`;
   const row=s=>`<li><button class="pr" type="button" data-slip="${esc(s.key)}"><b>${esc(role==='owner'?s.te:`${mname(s.m)}, ${BR[s.br]}`)}</b><span data-v="n${esc(s.key)}">${many(s.ran,'class','classes')} · ${many(s.ppl,'participant')}</span><em data-v="p${esc(s.key)}">${G.rate||s.z?rp(s.total):''}</em>${tag(s)}</button></li>`;
+  const toBill=n=>n?many(n,'walk-in')+' to bill.':'All walk-ins are paid.';
   const stamp=(x,d=0)=>play(x,[{transform:'scale(2.2) rotate(-14deg)',opacity:0},{opacity:1,offset:.12},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:850,delay:d});
   function draw(deal){
     if(pg.hidden)return;
@@ -2083,7 +2084,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
       <p class="demo" id="rex"></p><button class="btn wide">Save rates</button></form>
       <p class="note">Approved payslips keep the rate they were approved with. One teacher can have another rate, set it in the payslip.</p>`},
     todo:()=>{head('Attendance');const l=unchecked(mi);return l.length?`<p class="big">${many(l.length,'class','classes')} not checked yet.</p>${l.map(c=>`<div class="tdo"><span class="br">${BR[c.br]} location</span><b>${esc(c.name)}</b><span class="note">${esc(c.te)}, ${sday(c.s)}, ${hm(c.s)}, ${c.booked} booked</span><div class="two"><a class="btn" href="${remind(c)}" target="_blank" rel="noopener">Remind</a><button class="btn ghost" type="button" data-s="abs" data-k="${c.k}">Check it</button></div></div>`).join('')}`:'<p class="big">Every class is checked.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
-    walk:()=>{head('Walk-ins');const l=walkins(mi);return l.length?`<p class="big">${many(l.length,'walk-in')} to bill.</p><p class="note">They came without a booking. Mark who has paid the ${rp(PLAN.drop.p)} drop-in.</p><ul class="hlist">${l.map(({c,w,i})=>`<li><div><b>${esc(w.n)}</b><span>${esc(c.name)}, ${sday(c.s)}, ${hm(c.s)}<br>${esc(c.te)}, ${BR[c.br]}</span></div><button class="btn ghost" type="button" data-s="bill" data-k="${c.k}" data-i="${i}">Paid</button></li>`).join('')}</ul>`:'<p class="big">All walk-ins are paid.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
+    walk:()=>{head('Walk-ins');const l=walkins(mi);return l.length?`<p class="big">${toBill(l.length)}</p><p class="note">They came without a booking. Mark who has paid the ${rp(PLAN.drop.p)} drop-in.</p><ul class="hlist">${l.map(({c,w,i})=>`<li><div><b>${esc(w.n)}</b><span>${esc(c.name)}, ${sday(c.s)}, ${hm(c.s)}<br>${esc(c.te)}, ${BR[c.br]}</span></div><button class="btn ghost" type="button" data-s="bill" data-k="${c.k}" data-i="${i}">Paid</button></li>`).join('')}</ul>`:'<p class="big">'+toBill(0)+'</p><button class="btn wide" type="button" data-a="close">Done</button>'},
     pic:()=>{const s=cur.s;head('Payslip');tix={...slipPic(s),text:`Payslip ${mfull(s.m)}, Lotus Studio ${BR[s.br]} (DEMO, sample data)`};
       return `<div class="msg pic slipic"><img class="tix" src="${tix.url}" alt="${esc(`Payslip ${mfull(s.m)} for ${s.te}, Lotus Studio ${BR[s.br]}. ${many(s.ran,'class','classes')}, ${many(s.ppl,'participant')}, total ${money(s.total)}. Sample.`)}"></div>
       ${viaShare(tix.file)?'<button class="btn wide" type="button" data-a="send">Share the payslip</button><button class="link" type="button" data-a="save">Save the picture</button>':'<button class="btn wide" type="button" data-a="save">Save the picture</button><button class="btn wide ghost" type="button" data-a="copy">Copy the picture</button>'}
@@ -2183,7 +2184,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     else if(a==='approve'){approve(s);keep();redo()}
     else if(a==='paid'){G.slip[s.key].paid=Date.now();keep();redo();burst(midOf(sb.querySelector('.slh .tag')),30)}
     else if(a==='reopen'){if(s.z.paid)delete G.slip[s.key].paid;else delete G.slip[s.key];keep();redo()}
-    else if(a==='bill'){const c=classOf(k);A[k]={run:true,done:true,came:c.came,walk:c.walk.map((w,j)=>j===+i?{...w,paid:1}:w)};keep();const li=x.closest('li');x.outerHTML='<span class="tag ok">Paid</span>';stamp(li.querySelector('.tag'))}
+    else if(a==='bill'){const c=classOf(k);A[k]={run:true,done:true,came:c.came,walk:c.walk.map((w,j)=>j===+i?{...w,paid:1}:w)};keep();const li=x.closest('li');x.outerHTML='<span class="tag ok">Paid</span>';stamp(li.querySelector('.tag'));sb.querySelector('.big').textContent=toBill(walkins(mi).length)}
   });
   sb.addEventListener('submit',e=>{const id=e.target.id,s=cur?.s;
     if(id==='fw'){const i=$('#w-n'),n=i.value.trim().replace(/\s+/g,' '),d=cur.d,c=cur.c,has=l=>l.some(x=>x.toLowerCase()===n.toLowerCase());
