@@ -578,9 +578,8 @@ i.tag{font-style:normal;margin:0;font-size:11.5px;padding:5px 9px;white-space:no
 .abs svg{position:absolute;inset:6px;width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.2;transition:stroke-dashoffset .35s ease-out}
 .abs [aria-pressed=true]{--blot:300px;border-color:var(--loc);color:var(--locInk)}
 .abs [aria-pressed=true] i{background:var(--navy);color:transparent}.abs [aria-pressed=true] svg{stroke-dashoffset:0}
-.abs small{display:block;font-size:12px;opacity:.85}.abs .w::after{content:"\00d7";margin-left:auto;font-size:20px;line-height:1}.abs button[disabled]{cursor:default}
+.abs button[disabled]{cursor:default}
 .cnt{display:flex;align-items:center;justify-content:space-between;gap:12px}.cnt .btn{min-height:42px;padding:0 18px;flex:none}
-.addw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.addw label,.addw .err{grid-column:1/-1}.addw .btn{min-height:52px}
 .tdo{display:grid;gap:3px;padding:14px 16px 16px;border:1.5px solid var(--bd);border-radius:16px}.tdo b{font:500 24px/1.1 var(--serif)}.tdo .two{margin-top:10px}
 .hlist.all{margin:0 0 18px}.hlist.all li{display:block;padding:0}
 .cr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:8px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -1936,7 +1935,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   const keep=()=>{mem.set('lotus-gaji',G);mem.set('lotus-absen',A)};
   {const h=mem.get('lotus-honor'); /* what the first version of this demo stored */
     if(h){if(!G.rate&&(+h.fee||+h.per))G.rate={...NONE,fee:+h.fee||0,per:+h.per||0};mem.set('lotus-honor',null)}
-    for(const k in A)if(Array.isArray(A[k]))A[k]={run:true,came:A[k],walk:[]};keep()}
+    for(const k in A)if(Array.isArray(A[k]))A[k]={run:true,came:A[k]};keep()}
 
   /* ----- classes: the published schedule where there is one, else the latest week repeated ----- */
   const weekly={},team={};
@@ -1951,20 +1950,20 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
         let te=r[3],was=r[4]==='sub'?r[5]:'';
         if(!real&&hash(k+'c')%31===0){const o=team[b].filter(t=>t!==te);if(o.length){was=te;te=o[h%o.length]}} /* a few sample covers */
         const booked=r[4]==='off'?0:2+h%(CAPS[b]-1),names=Array.from({length:booked},(_,i)=>NAMES[(h+i)%NAMES.length]),
-          c={k,id:'a-'+k,br:b,m,s,name:r[2],te,was,booked,names,slip:`${mkey(m)}|${b}|${te}`,run:booked>=MIN,done:true,came:[],walk:[]};
+          c={k,id:'a-'+k,br:b,m,s,name:r[2],te,was,booked,names,slip:`${mkey(m)}|${b}|${te}`,run:booked>=MIN,done:true,came:[]};
         if(m===1&&c.run)last[b]=c;
         if(got)Object.assign(c,got);
-        else if(c.run){c.done=m>0||Date.now()-s>108e6;c.came=names.filter(n=>hash(k+n)%11);if(hash(k+'wa')%43===0)c.walk=[{n:NAMES[(h+booked)%NAMES.length],paid:m===2||hash(k+'p')%2}]}
+        else if(c.run){c.done=m>0||Date.now()-s>108e6;c.came=names.filter(n=>hash(k+n)%11)}
         out.push(c)}}
     for(const b in last)if(!A[last[b].k])last[b].done=false; /* sample: the very last class of the month still waits for its teacher */
-    for(const c of out)if(!c.done)c.came=c.walk=[];
+    for(const c of out)if(!c.done)c.came=[];
     return out.sort((a,b)=>a.s-b.s);
   }
 
   /* ----- pay ----- */
   const rate=(te,b)=>({...(G.rate||NONE),...G.own[b+'|'+te]});
   /* until a class is checked its bookings count, so the total is an estimate */
-  const heads=(c,r)=>(c.done&&r.count==='came'?c.came.length:c.booked)+c.walk.length;
+  const heads=(c,r)=>(c.done&&r.count==='came'?c.came.length:c.booked);
   function work(l,r){
     const ran=l.filter(c=>c.run),h=ran.map(c=>heads(c,r)),off=l.length-ran.length,more=add(h.map(n=>Math.max(0,n-r.from+1)));
     return {ran:ran.length,off,ppl:add(h),more,todo:ran.filter(c=>!c.done).length,pay:ran.length*r.fee+more*r.per+off*r.off};
@@ -1979,14 +1978,13 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   /* sample: the oldest month was paid on the 2nd of the month after it */
   const seed=()=>{if(!G.rate||Object.keys(G.slip).some(k=>k.startsWith(mkey(2))))return;const at=+new Date(months[1].getFullYear(),months[1].getMonth(),2,10);for(const s of slips(2))G.slip[s.key]={r:s.r,n:s.n,at,paid:at};keep()};
   const unchecked=m=>classes().filter(c=>c.run&&!c.done&&(m==null||c.m===m)&&(role==='owner'||c.te===me));
-  const walkins=m=>classes().filter(c=>c.m===m).flatMap(c=>c.walk.map((w,i)=>({c,w,i}))).filter(x=>!x.w.paid);
+
 
   /* ----- the page ----- */
   let role='owner',me=team.ketintang?.includes('Widuri')?'Widuri':Object.values(team).flat()[0]||'',mi=1;
   const TAG={run:['So far','done'],todo:['To check','pend'],ready:['Ready','go'],ok:['Approved','yes'],paid:['Paid','ok']};
   const tag=s=>`<i class="tag ${TAG[s.st][1]}">${s.st==='todo'?s.todo+' to check':s.st==='ready'&&role!=='owner'?'With the owner':TAG[s.st][0]}</i>`;
   const row=s=>`<li><button class="pr" type="button" data-slip="${esc(s.key)}"><b>${esc(role==='owner'?s.te:`${mname(s.m)}, ${BR[s.br]}`)}</b><span data-v="n${esc(s.key)}">${many(s.ran,'class','classes')} · ${many(s.ppl,'participant')}</span><em data-v="p${esc(s.key)}">${G.rate||s.z?rp(s.total):''}</em>${tag(s)}</button></li>`;
-  const toBill=n=>n?many(n,'walk-in')+' to bill.':'All walk-ins are paid.';
   const stamp=(x,d=0)=>play(x,[{transform:'scale(2.2) rotate(-14deg)',opacity:0},{opacity:1,offset:.12},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:850,delay:d});
   function draw(deal){
     if(pg.hidden)return;
@@ -2000,7 +1998,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     /* a teacher starts with the classes that still need a check, whatever month is open below */
     const todo=own?[]:unchecked().reverse();
     el('stTop').innerHTML=todo.length?`<h3>${many(todo.length,'class','classes')} to check</h3>${todo.map(c=>`<article class="cl sm" data-loc="${c.br}"><div class="tm"><span class="hm">${hm(c.s)}</span><small>${c.s.getDate()} ${MON[c.s.getMonth()]}</small></div><div><h3>${esc(c.name)}</h3><p class="meta">${ic('i-g')}${c.booked} booked · ${BR[c.br]}</p></div><button class="btn" type="button" data-abs="${c.k}" aria-label="Check who came to ${esc(c.name)}, ${sday(c.s)}">Check</button></article>`).join('')}`:'';
-    const need=own?[[unchecked(mi).length,'class without attendance','classes without attendance','todo','Pay waits until the teacher has checked it.'],[walkins(mi).length,'walk-in to bill','walk-ins to bill','walk','Came without a booking, so no payment is known.']].filter(x=>x[0]):[],
+    const need=own?[[unchecked(mi).length,'class without attendance','classes without attendance','todo','Pay waits until the teacher has checked it.']].filter(x=>x[0]):[],
       ready=L.filter(s=>s.st==='ready').length,groups=Object.keys(BR).map(b=>[b,L.filter(s=>s.br===b)]).filter(x=>x[1].length);
     el('stBody').innerHTML=!L.length?`<div class="empty"><p>No classes in ${mname(mi)} yet.</p></div>`:
     `<div class="stats" aria-live="polite"><div><b data-v="ran">${nf(sum('ran'))}</b>classes held</div><div><b data-v="ppl">${nf(sum('ppl'))}</b>participants</div><div><b data-v="pay">${on?nf(add((own&&due.length?due:L).map(s=>s.total))):'-'}</b>${!on?'pay':!mi?'Rp so far':own?due.length?'Rp to pay':'Rp paid':'Rp, your pay'}</div></div>
@@ -2018,9 +2016,9 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   onShut=()=>draw();
 
   /* ----- the sheet: attendance, payslip and the owner's lists reuse the booking sheet ----- */
-  Object.assign(RANK,{todo:0,walk:0,rates:0,slip:1,line:2,own:2,abs:2,absok:3,pic:3});
+  Object.assign(RANK,{todo:0,rates:0,slip:1,line:2,own:2,abs:2,absok:3,pic:3});
   const head=(t,b)=>{$('#shT').textContent=t;if(b)paint(b)},back=(t='Back')=>`<button class="link" type="button" data-s="back">${t}</button>`;
-  const take=(k,from)=>{const c=cur.c=classOf(k);cur.d={run:c.run,came:new Set(c.done?c.came:[]),walk:[...c.walk]};cur.from=from};
+  const take=(k,from)=>{const c=cur.c=classOf(k);cur.d={run:c.run,came:new Set(c.done?c.came:[])};cur.from=from};
   /* q finds the button again after the page was redrawn, so the sheet can close into it */
   function sheet(step,e,b,q,x={}){
     const o={...spot(e,b),q};cur={c:null,o,was:0,fo:document.activeElement===b,ph:'',...x};if(x.k)take(x.k);
@@ -2028,27 +2026,27 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   }
   const wa=(t,n='')=>`https://wa.me/${n}?text=${encodeURIComponent('*DEMO* '+t)}`;
   const remind=c=>wa(`Hi ${c.te}, the attendance for ${c.name} (${sday(c.s)}, ${hm(c.s)}, ${BR[c.br]}) is not in yet. Could you check who came? ${SITE}#studio`);
-  const seats=c=>!c.run?'Not run':!c.done?'Not checked':`${c.came.length} of ${c.booked}${c.walk.length?` +${c.walk.length}`:''}`;
+  const seats=c=>!c.run?'Not run':!c.done?'Not checked':`${c.came.length} of ${c.booked}`;
   const chip=(n,on,lock)=>`<button type="button"${lock?' disabled':''} data-s="tick" data-n="${esc(n)}" aria-pressed="${on}"><i aria-hidden="true">${esc(n[0])}<svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.6l3.2 3.2L13 5"/></svg></i>${esc(n)}</button>`;
-  const wchip=(w,lock)=>`<button type="button"${lock?' disabled':` class="w" aria-label="Remove walk-in ${esc(w.n)}"`} data-s="unwalk" data-n="${esc(w.n)}" aria-pressed="true"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.6l3.2 3.2L13 5"/></svg></i><span>${esc(w.n)}<small>walk-in</small></span></button>`;
   const field=(id,t,v)=>`<label class="f" for="${id}">${t}</label><input id="${id}" type="text" inputmode="numeric" autocomplete="off" maxlength="11" data-rp value="${v?nf(v):''}" placeholder="0">`,val=id=>+el(id).value.replace(/\D/g,'')||0;
-  const csum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)}</span><b>${esc(c.name)}</b><span class="meta">${ic('i-p')}${esc(c.te)}${c.was?`, covering for ${esc(c.was)}`:''}</span><span class="meta">${ic('i-g')}${c.booked} booked</span></div>`;
+  const csum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)}</span><b>${esc(c.name)}</b><span class="meta">${ic('i-p')}${esc(c.te)}${c.was?`, covering for ${esc(c.was)}`:''}</span><span class="meta">${ic('i-g')}${c.booked} paid</span></div>`;
 
   Object.assign(V,{
     abs:()=>{const c=cur.c,d=cur.d,z=G.slip[c.slip],bk_=cur.from?back():'';head('Attendance');
       if(z)return `${csum(c)}<p class="big">${c.run?`${c.came.length} of ${c.booked} came.`:'This class did not run.'}</p>
-        ${c.run?`<div class="abs">${c.names.map(n=>chip(n,c.came.includes(n),1)).join('')}${c.walk.map(w=>wchip(w,1)).join('')}</div>`:''}
+        ${c.run?`<div class="abs">${c.names.map(n=>chip(n,c.came.includes(n),1)).join('')}</div>`:''}
         <p class="note">The ${mname(c.m)} payslip is ${z.paid?'paid':'approved'}, so this list is locked. ${role==='owner'?'Reopen the payslip to change it.':'If something is wrong, the owner can reopen it.'}</p>${bk_}`;
       if(!d.run)return `${csum(c)}<p class="big">This class did not run.</p><p>${c.booked<MIN?`${c.booked} booked, and a class needs ${MIN}. `:''}It pays ${rate(c.te,c.br).off?rp(rate(c.te,c.br).off):'nothing'}.</p><button class="btn wide ghost" type="button" data-s="ran">It did run</button>${bk_}`;
       return `${csum(c)}
       <div class="cnt"><p class="big" aria-live="polite"><span class="num" id="cnt">${d.came.size}</span> of ${c.booked} came</p><button class="btn ghost" type="button" data-s="all">Everyone came</button></div>
-      <div class="abs" role="group" aria-label="Who came">${c.names.map(n=>chip(n,d.came.has(n))).join('')}${d.walk.map(wchip).join('')}</div>
-      <form id="fw" class="addw" novalidate><label class="f" for="w-n">Came without booking?</label><input id="w-n" type="text" data-quiet autocomplete="off" maxlength="24" placeholder="First name"><button class="btn ghost">Add</button><p class="err" id="werr" hidden></p></form>
+      <div class="abs" role="group" aria-label="Who came">${c.names.map(n=>chip(n,d.came.has(n))).join('')}</div>
+      <p class="note">Only paid bookings are listed. Anyone else books and pays before joining.</p>
+      <p class="err" id="werr" hidden></p>
       <button class="btn wide" type="button" data-s="save">Save attendance</button>
       <button class="link" type="button" data-s="off">This class did not run</button>${bk_}`},
     absok:()=>{const c=cur.c,s=slipOf(c.slip),p=cur.prev,no=c.booked-c.came.length,nx=unchecked(role==='owner'?c.m:null)[0],you=role!=='owner',roll_=(n,o)=>`<span class="num" data-from="${nf(o)}">${nf(n)}</span>`;head('Attendance');
       return `${okIcon(c,{st:'in'})}<p class="big">${!c.run?'Saved as not run.':`Saved, ${c.came.length} of ${c.booked} came.`}</p>
-      ${c.run&&(no||c.walk.length)?`<p>${[no?`${many(no,'no-show')}, not counted${s.r.count==='booked'?' out, because pay follows bookings':''}`:'',c.walk.length?`${many(c.walk.length,'walk-in')}, the owner checks the payment`:''].filter(Boolean).join('. ')}.</p>`:''}
+      ${c.run&&no?`<p>${many(no,'no-show')}, not counted${s.r.count==='booked'?' out, because pay follows bookings':''}.</p>`:''}
       <div class="tk"><span class="br">${you?'Your':esc(c.te)+'\u2019s'} ${mname(c.m)}${c.m?'':' so far'}</span>${G.rate?`<b>Rp ${roll_(s.total,p.total)}</b>`:''}<span>${roll_(s.ran,p.ran)} classes, ${roll_(s.ppl,p.ppl)} participants</span><span class="note">Lotus Studio ${BR[c.br]}${s.todo?`, ${s.todo} still to check`:', all checked'}</span></div>
       ${nx?`<button class="btn wide" type="button" data-s="next" data-k="${nx.k}">Next: ${esc(nx.name)}, ${sday(nx.s)}</button>`:''}
       <button class="btn wide${nx?' ghost':''}" type="button" ${cur.from?'data-s="back"':'data-a="close"'}>${cur.from==='slip'?'Back to the payslip':'Done'}</button>`},
@@ -2079,12 +2077,12 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     rates:()=>{head('Pay rates');const r=G.rate||NONE;return `<p class="big">What does a class pay?</p>
       <form id="fr" class="g" novalidate>${field('r-fee','Fee per class (Rp)',r.fee)}${field('r-per','Extra per participant (Rp)',r.per)}
       <details><summary>More rules</summary><div class="g">${field('r-from','The extra counts from participant no.',r.from)}
-        <fieldset class="g"><legend class="f">Who counts as a participant</legend>${[['came','Who came','Only names the teacher ticked, plus walk-ins.'],['booked','Who booked','No-shows count too, because their credit is used anyway.']].map(([v,t,d])=>`<label class="opt"><input type="radio" name="count" value="${v}"${r.count===v?' checked':''}><span>${t}</span><small>${d}</small></label>`).join('')}</fieldset>
+        <fieldset class="g"><legend class="f">Who counts as a participant</legend>${[['came','Who came','Only names the teacher ticked.'],['booked','Who booked','No-shows count too, because their credit is used anyway.']].map(([v,t,d])=>`<label class="opt"><input type="radio" name="count" value="${v}"${r.count===v?' checked':''}><span>${t}</span><small>${d}</small></label>`).join('')}</fieldset>
         ${field('r-off','Fee for a class that did not run (Rp)',r.off)}</div></details>
       <p class="demo" id="rex"></p><button class="btn wide">Save rates</button></form>
       <p class="note">Approved payslips keep the rate they were approved with. One teacher can have another rate, set it in the payslip.</p>`},
     todo:()=>{head('Attendance');const l=unchecked(mi);return l.length?`<p class="big">${many(l.length,'class','classes')} not checked yet.</p>${l.map(c=>`<div class="tdo"><span class="br">${BR[c.br]} location</span><b>${esc(c.name)}</b><span class="note">${esc(c.te)}, ${sday(c.s)}, ${hm(c.s)}, ${c.booked} booked</span><div class="two"><a class="btn" href="${remind(c)}" target="_blank" rel="noopener">Remind</a><button class="btn ghost" type="button" data-s="abs" data-k="${c.k}">Check it</button></div></div>`).join('')}`:'<p class="big">Every class is checked.</p><button class="btn wide" type="button" data-a="close">Done</button>'},
-    walk:()=>{head('Walk-ins');const l=walkins(mi);return l.length?`<p class="big">${toBill(l.length)}</p><p class="note">They came without a booking. Mark who has paid the ${rp(PLAN.drop.p)} drop-in.</p><ul class="hlist">${l.map(({c,w,i})=>`<li><div><b>${esc(w.n)}</b><span>${esc(c.name)}, ${sday(c.s)}, ${hm(c.s)}<br>${esc(c.te)}, ${BR[c.br]}</span></div><button class="btn ghost" type="button" data-s="bill" data-k="${c.k}" data-i="${i}">Paid</button></li>`).join('')}</ul>`:'<p class="big">'+toBill(0)+'</p><button class="btn wide" type="button" data-a="close">Done</button>'},
+
     pic:()=>{const s=cur.s;head('Payslip');tix={...slipPic(s),text:`Payslip ${mfull(s.m)}, Lotus Studio ${BR[s.br]} (DEMO, sample data)`};
       return `<div class="msg pic slipic"><img class="tix" src="${tix.url}" alt="${esc(`Payslip ${mfull(s.m)} for ${s.te}, Lotus Studio ${BR[s.br]}. ${many(s.ran,'class','classes')}, ${many(s.ppl,'participant')}, total ${money(s.total)}. Sample.`)}"></div>
       ${viaShare(tix.file)?'<button class="btn wide" type="button" data-a="send">Share the payslip</button><button class="link" type="button" data-a="save">Save the picture</button>':'<button class="btn wide" type="button" data-a="save">Save the picture</button><button class="btn wide ghost" type="button" data-a="copy">Copy the picture</button>'}
@@ -2138,7 +2136,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
       ...L.map((s,i)=>{const n=i+2,x=add(s.extra.map(e=>e.a));return[s.te,BR[s.br],[s.ran,2],[s.ppl,2],[s.more,2],[s.r.fee,3],[s.r.per,3],[s.off,2],[s.r.off,3],[x,3],[{f:`C${n}*F${n}+E${n}*G${n}+H${n}*I${n}+J${n}`,v:s.total},3],s.st==='todo'?`${s.todo} to check`:TAG[s.st][0],s.z?.paid?[serial(s.z.paid),4]:'',s.extra.map(e=>`${e.t} ${money(e.a)}`).join('; ')]})];
     const sums={C:'ran',D:'ppl',E:'more',H:'off'},end=['Total','',...'CDEFGHIJK'.split('').map(c=>'FGI'.includes(c)?'':tot(c,'JK'.includes(c)?6:5)),'','',''];
     end.forEach((x,i)=>{const c=String.fromCharCode(65+i);if(x[0]?.f)x[0].v=c==='J'?add(L.flatMap(s=>s.extra.map(e=>e.a))):c==='K'?add(L.map(s=>s.total)):add(L.map(s=>s[sums[c]]));else end[i]=[x,5]});
-    const cl=[['Date','Time','Location','Class','Teacher','Covering for','Booked','Came','Walk-ins','Status'].map(t=>[t,1]),...classes().filter(c=>c.m===m).map(c=>[[serial(c.s),4],hm(c.s),BR[c.br],c.name,c.te,c.was,[c.booked,2],c.done&&c.run?[c.came.length,2]:'',c.walk.length?[c.walk.length,2]:'',!c.run?'Not run':c.done?'Checked':'Not checked'])];
+    const cl=[['Date','Time','Location','Class','Teacher','Covering for','Paid bookings','Came','Status'].map(t=>[t,1]),...classes().filter(c=>c.m===m).map(c=>[[serial(c.s),4],hm(c.s),BR[c.br],c.name,c.te,c.was,[c.booked,2],c.done&&c.run?[c.came.length,2]:'',!c.run?'Not run':c.done?'Checked':'Not checked'])];
     return book(`lotus-pay-${mkey(m)}.xlsx`,[['Payroll',[14,12,12,12,16,14,20,11,14,14,16,13,13,34],[...pay,end]],['Classes',[13,8,12,28,12,14,9,8,10,13],cl]]);
   }
 
@@ -2169,10 +2167,9 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     const x=e.target.closest('[data-s]');if(!x||!cur)return;const {s:a,k,n,i,key}=x.dataset,s=cur.s,c=cur.c,d=cur.d;
     if(a==='tick'){const on=!d.came.has(n);if(e.detail){const r=x.getBoundingClientRect();x.style.setProperty('--x',e.clientX-r.left+'px');x.style.setProperty('--y',e.clientY-r.top+'px')}d.came[on?'add':'delete'](n);x.setAttribute('aria-pressed',on);count()}
     else if(a==='all'){sb.querySelectorAll('.abs [data-s=tick][aria-pressed=false]').forEach((b,i)=>{d.came.add(b.dataset.n);const go_=()=>{b.style.setProperty('--x','23px');b.style.setProperty('--y','50%');b.setAttribute('aria-pressed',true)};RM.matches?go_():setTimeout(go_,i*48)});count()}
-    else if(a==='unwalk'){d.walk=d.walk.filter(w=>w.n!==n);x.remove()}
-    else if(a==='save'){if(!d.came.size&&!d.walk.length){wrong('werr','Nobody is ticked. Tap the names, or choose "This class did not run".');replay(sb.querySelector('.abs'),'shake');return}
-      log(c,{run:true,done:true,came:c.names.filter(n=>d.came.has(n)),walk:d.walk});go('absok',false,x)}
-    else if(a==='off'){log(c,{run:false,done:true,came:[],walk:[]});go('absok',false,x)}
+    else if(a==='save'){if(!d.came.size){wrong('werr','Nobody is ticked. Tap the names, or choose "This class did not run".');replay(sb.querySelector('.abs'),'shake');return}
+      log(c,{run:true,done:true,came:c.names.filter(n=>d.came.has(n))});go('absok',false,x)}
+    else if(a==='off'){log(c,{run:false,done:true,came:[]});go('absok',false,x)}
     else if(a==='ran'){d.run=true;go('abs')}
     else if(a==='abs'){take(k,cur.step);go('abs')}
     else if(a==='next'){take(k,cur.from);go('abs')}
@@ -2184,16 +2181,8 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     else if(a==='approve'){approve(s);keep();redo()}
     else if(a==='paid'){G.slip[s.key].paid=Date.now();keep();redo();burst(midOf(sb.querySelector('.slh .tag')),30)}
     else if(a==='reopen'){if(s.z.paid)delete G.slip[s.key].paid;else delete G.slip[s.key];keep();redo()}
-    else if(a==='bill'){const c=classOf(k);A[k]={run:true,done:true,came:c.came,walk:c.walk.map((w,j)=>j===+i?{...w,paid:1}:w)};keep();const li=x.closest('li');x.outerHTML='<span class="tag ok">Paid</span>';stamp(li.querySelector('.tag'));sb.querySelector('.big').textContent=toBill(walkins(mi).length)}
   });
   sb.addEventListener('submit',e=>{const id=e.target.id,s=cur?.s;
-    if(id==='fw'){const i=$('#w-n'),n=i.value.trim().replace(/\s+/g,' '),d=cur.d,c=cur.c,has=l=>l.some(x=>x.toLowerCase()===n.toLowerCase());
-      if(!n)return wrong('werr','Write the first name.','w-n');
-      if(has(c.names))return wrong('werr',`${n} booked this class, tick the name above.`,'w-n');
-      if(has(d.walk.map(w=>w.n)))return wrong('werr',`${n} is already on the list.`,'w-n');
-      if(d.came.size+d.walk.length>=CAPS[c.br])return wrong('werr',`The room holds ${CAPS[c.br]} people.`,'w-n');
-      const w={n};d.walk.push(w);sb.querySelector('.abs').insertAdjacentHTML('beforeend',wchip(w));i.value='';$('#werr').hidden=true;
-      play(sb.querySelector('.abs').lastChild,[{transform:'scale(.2)',opacity:0},{opacity:1,offset:.15},{transform:'scale(1)',opacity:1}],{duration:900,easing:BO})}
     if(id==='fl'){const t=$('#l-t').value.trim(),a=val('l-a');if(!t||!a)return wrong('lerr','',t?'l-a':'l-t');(G.extra[s.key]??=[]).push({t,a:a*+e.target.sign.value});keep();go('slip')}
     if(id==='fo'){G.own[s.br+'|'+s.te]={fee:val('r-fee'),per:val('r-per')};keep();go('slip')}
     if(id==='fr'){G.rate={fee:val('r-fee'),per:val('r-per'),from:val('r-from')||1,count:e.target.count.value,off:val('r-off')};keep();close()}
