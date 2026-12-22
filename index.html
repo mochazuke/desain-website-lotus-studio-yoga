@@ -1033,10 +1033,10 @@ const viaShare=f=>matchMedia('(pointer: coarse)').matches&&canShare(f);
 function sendTicket(){
   navigator.share({files:[tix.file],text:tix.text}).catch(e=>{if(e.name!=='AbortError')saveTicket()});
 }
-/* runs on the click that also opens the chat, while this page still has the focus */
+/* copying and opening the chat are two clicks: a new tab takes the focus, and an unfocused page may not copy */
 function copyTicket(){
-  const no=()=>waSay('This browser could not copy the picture. Use "Save ticket picture" below and attach it in the chat.');
-  try{navigator.clipboard.write([new ClipboardItem({'image/png':tix.png()})]).then(()=>waSay('Picture copied. In the chat, press Ctrl+V (Mac: Cmd+V) to add it.'),no)}catch(e){no()}
+  const no=()=>waSay('This browser could not copy it. Right-click the ticket above and choose "Copy image".');
+  try{navigator.clipboard.write([new ClipboardItem({'image/png':tix.png()})]).then(()=>{const t=$('#sb [data-a=copy]');if(t)t.textContent='Picture copied';waSay('Now open the chat.')},no)}catch(e){no()}
 }
 const V={
   wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
@@ -1053,9 +1053,10 @@ const V={
     :touch?`<button class="btn wide" type="button" data-a="save">1. Save ticket picture</button>
     ${open(' ghost','','2. Open the chat and attach it')}
     <p class="note" id="wamsg" aria-live="polite">This browser cannot hand the picture to WhatsApp by itself.</p>`
-    :`<ol class="paste"><li>Click the button below. The chat for ${fmtPh(m.ph)} opens.</li><li>Press <b>Enter</b> to send the link.</li><li>Press <b>Ctrl+V</b> (Mac: <b>Cmd+V</b>), then <b>Enter</b>. That sends the ticket picture.</li></ol>
-    ${open('','copy','Copy ticket and open WhatsApp')}
+    :`<ol class="paste"><li>Copy the ticket picture.</li><li>Open the chat for ${fmtPh(m.ph)} and press <b>Enter</b> to send the link.</li><li>Press <b>Ctrl+V</b> (Mac: <b>Cmd+V</b>), then <b>Enter</b>. That sends the picture.</li></ol>
+    <button class="btn wide" type="button" data-a="copy">1. Copy ticket picture</button>
     <p class="note" id="wamsg" aria-live="polite"></p>
+    ${open(' ghost','','2. Open WhatsApp chat')}
     <button class="link" type="button" data-a="save">Save ticket picture</button>`;
     return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
