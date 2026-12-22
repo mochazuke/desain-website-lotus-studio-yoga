@@ -502,7 +502,7 @@ details.shut summary::after{transform:none}
 .msg>b{font-weight:500;font-size:13px;color:light-dark(#1f7a4d,#8fe0b6)}
 .msg.pic{padding:5px;gap:4px;max-width:88%}
 .tix{display:block;width:100%;height:auto;border-radius:4px 10px 8px 8px}
-.msg.pic .walink{padding:0 7px}
+.msg.pic .walink{padding:0 7px;background:none;text-decoration:underline;text-underline-offset:4px}
 .walink{justify-self:start;color:var(--inky);overflow-wrap:anywhere;text-align:left;min-height:40px}
 .when{justify-self:center;font-size:12px;color:var(--mut)}
 
@@ -1013,19 +1013,28 @@ function drawTicket({c,k,hi,label,cancel}){
   const out=document.createElement('canvas');out.width=W;out.height=h;out.getContext('2d').drawImage(cv,0,0);
   const url=out.toDataURL('image/jpeg',.92),bin=atob(url.split(',')[1]);
   const file=new File([Uint8Array.from(bin,x=>x.charCodeAt(0))],`lotus-ticket-${k}.jpg`,{type:'image/jpeg'});
-  return {url,file};
+  /* the clipboard only takes PNG */
+  const png=()=>new Blob([Uint8Array.from(atob(out.toDataURL('image/png').split(',')[1]),x=>x.charCodeAt(0))],{type:'image/png'});
+  return {url,file,png};
 }
 const canShare=f=>{try{return !!navigator.canShare?.({files:[f]})}catch(e){return false}};
 const waSay=t=>{const e=$('#wamsg');if(e)e.textContent=t};
 async function saveTicket(){
-  const hold='Press and hold the picture to save it.';
-  if(dl){try{await dl.save({filename:tix.file.name,data:tix.file});waSay('Saved. Attach it in the WhatsApp chat below.')}catch(e){waSay(e?.code==='declined'?'Not saved.':hold)}return}
+  const hold='Press and hold the picture to save it.',done='Saved. Now attach it in the WhatsApp chat.';
+  if(dl){try{await dl.save({filename:tix.file.name,data:tix.file});waSay(done)}catch(e){waSay(e?.code==='declined'?'Not saved.':hold)}return}
   if(window.claude){waSay(hold);return}
-  const a=document.createElement('a');a.href=tix.url;a.download=tix.file.name;a.click();waSay('Saved. Attach it in the WhatsApp chat below.');
+  const a=document.createElement('a');a.href=tix.url;a.download=tix.file.name;a.click();waSay(done);
 }
+/* a wa.me link carries text only. A phone therefore hands the picture and the link to the share sheet;
+   a computer copies the picture, to be pasted into the chat the button opens. */
+const viaShare=f=>matchMedia('(pointer: coarse)').matches&&canShare(f);
 function sendTicket(){
-  if(!canShare(tix.file))return saveTicket();
   navigator.share({files:[tix.file],text:tix.text}).catch(e=>{if(e.name!=='AbortError')saveTicket()});
+}
+/* runs on the click that also opens the chat, while this page still has the focus */
+function copyTicket(){
+  const no=()=>waSay('This browser could not copy the picture. Use "Save ticket picture" below and attach it in the chat.');
+  try{navigator.clipboard.write([new ClipboardItem({'image/png':tix.png()})]).then(()=>waSay('Picture copied. In the chat, press Enter to send the link, then paste (Ctrl+V, or Cmd+V on a Mac) and press Enter again.'),no)}catch(e){no()}
 }
 const V={
   wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
@@ -1034,7 +1043,17 @@ const V={
     const cancel=wait?'To leave the waitlist, tap the link below.':`Cannot make it? Cancel at least ${CUT} hours before class. Tap the link below.`;
     const link=SITE?`${SITE}#c=${k}`:`lotusstudio.example/c/${k}`;
     tix={...drawTicket({c,k,hi,label,cancel}),text:`*DEMO, not a real booking*\n${wait?'Leave the waitlist':'Cancel booking'}: ${SITE?link:'https://'+link}`};
-    const share=canShare(tix.file);
+    const share=viaShare(tix.file),touch=matchMedia('(pointer: coarse)').matches;
+    const chatUrl=`https://wa.me/${m.ph}?text=${encodeURIComponent(tix.text)}`,open=(cls,a,t)=>`<a class="btn wide${cls}" href="${chatUrl}" target="_blank" rel="noopener"${a?` data-a="${a}"`:''}>${t}</a>`;
+    const actions=share?`<button class="btn wide" type="button" data-a="send">Send ticket to WhatsApp</button>
+    <p class="note" id="wamsg" aria-live="polite">Choose WhatsApp, then the chat for ${fmtPh(m.ph)}. The picture and the link go together.</p>
+    <button class="link" type="button" data-a="save">Save ticket picture</button>`
+    :touch?`<button class="btn wide" type="button" data-a="save">1. Save ticket picture</button>
+    ${open(' ghost','','2. Open the chat and attach it')}
+    <p class="note" id="wamsg" aria-live="polite">This browser cannot hand the picture to WhatsApp by itself.</p>`
+    :`${open('','copy','Copy ticket and open WhatsApp')}
+    <p class="note" id="wamsg" aria-live="polite">The chat for ${fmtPh(m.ph)} opens with the link typed. Send it, then paste the picture.</p>
+    <button class="link" type="button" data-a="save">Save ticket picture</button>`;
     return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
       <div class="msg pic"><img class="tix" src="${tix.url}" alt="${esc(`${hi} ${label} ${k}. ${c.n}, ${dlong(c.s)}, ${hm(c.s)}. ${ADDR[c.br]||''}. ${cancel}`)}">
@@ -1042,9 +1061,7 @@ const V={
       ${wait?'':`<p class="when">Sent 3 hours before class</p>
       <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Reminder: ${esc(c.n)} starts at ${hm(c.s)}. ${esc(ADDR[c.br]||'')}. See you on the mat.</p></div>`}
     </div>
-    <button class="btn wide" type="button" data-a="send">${share?'Send ticket to WhatsApp':'Save ticket picture'}</button>
-    <p class="note" id="wamsg" aria-live="polite">${share?'Choose WhatsApp, then your own chat, to see it for real.':'Then attach it in your WhatsApp chat.'}</p>
-    <a class="btn wide ghost" href="https://wa.me/${m.ph}?text=${encodeURIComponent(tix.text)}" target="_blank" rel="noopener">Open chat with the link (${fmtPh(m.ph)})</a>
+    ${actions}
     <button class="link" type="button" data-a="unwa">Back</button>`},
   phone:()=>`${sum(cur.c)}
     <form id="fp" class="g" novalidate>
@@ -1729,6 +1746,8 @@ sb.addEventListener('click',e=>{
   else if(a==='unwa')go(cur.from||'mine');
   else if(a==='link')go('mine');
   else if(a==='send')sendTicket();
+  else if(a==='copy')copyTicket();
+  else if(a==='save')saveTicket();
   else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;
     if(m.pack){const pl=PLAN[m.how],q=people[m.ph],k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime();delete m.pack}
     go('done')}}
