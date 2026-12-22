@@ -878,6 +878,8 @@ for(const b in S){
 const sum=c=>`<div class="sum" data-loc="${c.br}"><span class="br">${BR[c.br]} location</span><span class="note">${dlong(c.s)}, ${hm(c.s)} · ${mins(c)} min${c.prov?'. Provisional schedule, may change':''}</span><b>${esc(c.n)}</b>${who(c)?`<span class="meta">${ic('i-p')}${esc(who(c))}</span>`:''}<span class="meta ${left(c)<=3?'acc':''}">${ic('i-g')}${c.st==='off'?'Cancelled':c.b>=c.cap?`Full, ${c.w} on waitlist`:seatTxt(c)}</span></div>`;
 
 const okIcon=(c,m)=>`<div class="okc" data-loc="${c.br}" aria-hidden="true"><svg viewBox="0 0 24 24">${m.st==='in'&&!m.pend?'<path class="dr" style="--l:19" d="M5.5 12.5l4.2 4.2 8.8-8.9"/>':'<path class="dr" style="--l:54;--w:.3s" d="M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17"/><path class="dr" style="--l:9;--w:.6s" d="M12 7.5V12l3 1.8"/>'}</svg></div>`;
+/* hanya untuk demo: menirukan owner yang sudah mengecek transfer */
+const simBtn='<div class="demo">Demo only: this stands in for the owner checking the bank transfer.<button class="btn wide ghost mt" type="button" data-a="confirm">Simulate: owner confirms</button></div>';
 const V={
   phone:()=>`${sum(cur.c)}
     <form id="fp" class="g" novalidate>
@@ -923,13 +925,13 @@ const V={
   done:()=>{const c=cur.c,m=bk[c.id],p=people[m.ph];let info;
     if(m.st==='wait')info='If someone cancels, you move up automatically and get a WhatsApp message right away.'+(m.how==='cr'?' A credit is only deducted then.':' Transfer details are sent then, and the spot is held for 30 minutes.');
     else if(m.how==='cr')info=`1 credit used, ${pk(p,c.br).cr} left at ${BR[c.br]}.`;
-    else if(PLAN[m.how].c)info=`Your ${PLAN[m.how].n} is active once the transfer is confirmed: ${pk(p,c.br).cr} credits left for ${BR[c.br]}, valid until ${dshort(new Date(pk(p,c.br).until))}. Next time at ${BR[c.br]}, just enter your number.`;
-    else info=`Your ${rp(PLAN[m.how].p)} transfer is being checked by the Lotus owner. Your number is saved, so booking next time is faster.`;
+    else if(PLAN[m.how].c)info=`Your ${PLAN[m.how].n} is active${m.pend?' once the transfer is confirmed':''}: ${pk(p,c.br).cr} credits left for ${BR[c.br]}, valid until ${dshort(new Date(pk(p,c.br).until))}. Next time at ${BR[c.br]}, just enter your number.`;
+    else info=`Your ${rp(PLAN[m.how].p)} transfer ${m.pend?'is being checked by the Lotus owner':'is confirmed'}. Your number is saved, so booking next time is faster.`;
     return `${okIcon(c,m)}<p class="big">${m.st==='in'?(m.pend?'Waiting for confirmation.':'You are booked.'):`You are on the waitlist, #${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span><span class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
     <p>${info}</p>
     <p class="note">${m.pend?'Your spot is held until the transfer is confirmed, usually over WhatsApp. ':''}We send your ticket and a cancel link to WhatsApp. If you cannot make it, cancel at least ${CUT} hours before class. A reminder arrives 3 hours before, with the address of ${BR[c.br]}.</p>
-    <button class="btn wide" type="button" data-a="close">Done</button>`},
+    <button class="btn wide" type="button" data-a="close">Done</button>${m.pend?simBtn:''}`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Leaving the waitlist costs nothing.';
     else if(c.st==='sub')msg='The instructor for this class changed, so you can cancel any time and 1 credit goes back to your number.';
@@ -937,11 +939,11 @@ const V={
     else msg=`The class starts in less than ${CUT} hours, so this session still counts as used if you cancel.`;
     if(m.st==='in'&&c.w>0)msg+=' Your spot goes straight to the first person on the waitlist.';
     return `${sum(c)}
-    <p class="big">${m.st==='in'?'You are booked.':`You are on the waitlist, #${m.pos}.`}</p>
+    <p class="big">${m.st==='in'?(m.pend?'Waiting for confirmation.':'You are booked.'):`You are on the waitlist, #${m.pos}.`}</p>
     <p class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</p>
     <p>${msg}</p>
     <button class="btn wide warn" type="button" data-a="cancel">${m.st==='in'?'Cancel booking':'Leave waitlist'}</button>
-    <button class="btn wide ghost" type="button" data-a="close">Keep my spot</button>`},
+    <button class="btn wide ghost" type="button" data-a="close">Keep my spot</button>${m.pend?simBtn:''}`},
   find:()=>`<p class="big">View or cancel a booking.</p>
     <form id="ff" class="g" novalidate>
       <label class="f" for="f-find">WhatsApp number used for the booking</label>
@@ -1108,6 +1110,7 @@ sb.addEventListener('click',e=>{
     if(pl.c){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime()}
     changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};go('done');
   }
+  else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;go('done')}}
   else if(a==='cancel'){
     const m=bk[c.id],q=people[m.ph],h=(c.s-Date.now())/36e5;
     if(m.st==='wait'){c.w--;cur.title='You left the waitlist.';cur.msg='No charge at all.'}
