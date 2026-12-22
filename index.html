@@ -112,6 +112,12 @@ header .btn{min-height:44px;padding:0 22px}
 .meta .ic{color:var(--hue)}
 .seat{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}
 .seat .ic{color:var(--ok)}
+.who{display:flex;align-items:center;gap:6px 8px;margin-top:6px;font:400 14px/1.3 var(--sans);color:var(--ink);background:none;border:0;padding:4px 0;cursor:pointer;text-align:left}
+p.who{cursor:default;color:var(--mut)}
+.av{display:flex}.av i{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);font:500 11px/20px var(--sans);font-style:normal;text-align:center;background:#DEDF2C;color:#12297F}.av i+i{margin-left:-7px}.av i:nth-child(2){background:#FFB1D3}.av i:nth-child(3){background:#12297F;color:#fff}
+.who .cv{display:inline-block;font-size:11px;transition:transform .25s}.who[aria-expanded=true] .cv{transform:rotate(180deg)}
+.wholist{list-style:none;margin:4px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:4px 10px}.wholist .rest{grid-column:1/-1}.wholist[hidden]{display:none}.wholist .rest{color:var(--mut)}
+.consent{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;cursor:pointer;font-size:15px}.consent input{width:20px;height:20px;margin:0;accent-color:var(--hue)}.consent small{grid-column:2;color:var(--mut);font-size:13px}
 .seat.low,.seat.low .ic{color:var(--warn)}
 .prov{font-size:14px;color:var(--mut);background:var(--soft);padding:12px 16px;border-radius:14px;margin-bottom:14px}
 .seat.off,.seat.off .ic{color:var(--warn)}
@@ -566,7 +572,7 @@ details.shut summary::after{transform:none}
     <p class="kick">Next 7 days</p>
     <h2>Classes at <span class="brName">Ketintang</span></h2>
     <div class="seg" id="brs" role="group" aria-label="Choose location"><span class="pill" aria-hidden="true"></span><button type="button" data-br="ketintang">Ketintang</button><button type="button" data-br="klampis">Klampis</button></div>
-    <p class="note">Schedule comes from the studio announcement, posted every Sunday for the week ahead. Seat counts are samples. Demo mode: no payment or WhatsApp message is actually sent.</p>
+    <p class="note">Schedule comes from the studio announcement, posted every Sunday for the week ahead. Seat counts and names are samples. Demo mode: no payment or WhatsApp message is actually sent.</p>
   </aside>
   <div>
     <div id="kinds" role="group" aria-label="Filter by class type"></div>
@@ -688,7 +694,7 @@ details.shut summary::after{transform:none}
     <div><h3>Klampis</h3><p><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Studio+East+Surabaya%2C+Bromo+Swalayan%2C+Jl.+Klampis+Jaya%2C+Surabaya" target="_blank" rel="noopener" aria-label="Open Klampis in Google Maps"><svg class="pin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Bromo Swalayan, 2nd floor<br>Jl. Klampis Jaya, Klampis Ngasem<br>Sukolilo, Surabaya 60117</span></a></p></div>
     <div><h3>Contact us</h3><p><a class="ig" href="https://wa.me/6282143868060" aria-label="Lotus Studio on WhatsApp, 0821 4386 8060"><svg width="20" height="20" viewBox="-3.5 -3.5 31 31" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>0821 4386 8060</a></p><p><a class="ig" href="https://www.instagram.com/lotus.studio.surabaya/" target="_blank" rel="noopener" aria-label="Lotus Studio on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>lotus.studio.surabaya</a></p></div>
   </div>
-  <div class="bot"><span>© 2020 Lotus Studio</span><span>Seat counts on this page are samples.</span></div>
+  <div class="bot"><span>© 2020 Lotus Studio</span><span>Seat counts and names on this page are samples.</span></div>
 </div>
 </footer>
 
@@ -916,6 +922,25 @@ function seedDemo(n,histOnly){
   if(c){c.b++;bk[c.id]={ph:n,name:p.name,st:'in',how:'cr'};touched.add(c.id)}
 }
 
+/* who else is coming. Only first names, only from people who ticked the box. The names are samples until there is a backend. */
+const NAMES=['Dina','Raka','Sari','Maya','Tasya','Bagus','Intan','Putri','Arif','Lala','Dimas','Rani','Vina','Citra','Fajar','Nisa','Rizky','Ayu'];
+const openWho=new Set();
+function joined(c){
+  const m=bk[c.id],mine=m&&m.st==='in'?1:0,names=[];
+  if(mine&&m.show&&!m.pend)names.push(`${m.name} (you)`);
+  for(let i=0;i<c.b-mine;i++){const h=hash(c.id+'#'+i),n=NAMES[(hash(c.id)+i)%NAMES.length];if(h%5<3&&!names.includes(n))names.push(n)}
+  return names;
+}
+function whoRow(c){
+  if(isPast(c)||c.st==='off'||c.b<=0)return '';
+  const all=joined(c),rest=c.b-all.length;
+  if(!all.length)return `<p class="who">${c.b} joined, names private</p>`;
+  const top=all.slice(0,2),more=c.b-top.length,open=openWho.has(c.id);
+  return `<button class="who" type="button" data-who="${c.id}" aria-expanded="${open}" aria-label="Who joined: ${esc(top.join(', '))}${more?` and ${more} more`:''}"><span class="av" aria-hidden="true">${all.slice(0,3).map(n=>`<i>${esc(n[0])}</i>`).join('')}</span><span>${esc(top.join(', '))}${more?` +${more}`:''} <span class="cv" aria-hidden="true">▾</span></span></button>
+  <ul class="wholist"${open?'':' hidden'}>${all.map(n=>`<li>${esc(n)}</li>`).join('')}${rest?`<li class="rest">${rest} more not shown by name</li>`:''}</ul>`;
+}
+const consent=on=>`<label class="consent"><input type="checkbox" name="show"${on?' checked':''}><span>Show my first name to others in this class</span><small>Never your number. You can change this in My bookings.</small></label>`;
+
 function rowBtn(c){
   const m=bk[c.id];
   if(m)return `<button class="btn mine" type="button" data-b="${c.id}">${m.st==='in'?(m.pend?'Pending':'Booked'):'Waitlist #'+m.pos}</button>`;
@@ -927,7 +952,7 @@ function seat(c){
   const past=isPast(c),l=left(c);
   return `<p class="seat${past?' old':c.st==='off'?' off':l<=0?' full':l<=3?' low':''}">${ic('i-g')}<span>${past?'Finished':seatTxt(c).replace(/^\d+/,'<span class="num">$&</span>')}</span></p>`;
 }
-const card=c=>`<article class="cl${isPast(c)?' past':''}${c.st==='off'?' off':''}"><div class="tm"><span class="hm">${hm(c.s)}</span><small>${mins(c)} min</small></div><div><h3>${esc(c.n)}</h3>${who(c)?`<p class="meta">${ic('i-p')}${esc(who(c))}</p>`:''}${seat(c)}</div>${rowBtn(c)}</article>`;
+const card=c=>`<article class="cl${isPast(c)?' past':''}${c.st==='off'?' off':''}"><div class="tm"><span class="hm">${hm(c.s)}</span><small>${mins(c)} min</small></div><div><h3>${esc(c.n)}</h3>${who(c)?`<p class="meta">${ic('i-p')}${esc(who(c))}</p>`:''}${seat(c)}${whoRow(c)}</div>${rowBtn(c)}</article>`;
 /* only touches the page when the content is different */
 const fill=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
 function render(){
@@ -1087,6 +1112,7 @@ const V={
   member:()=>{const p=people[cur.ph],c=cur.c,full=c.b>=c.cap;
     return `${sum(c)}
     <div class="g"><p class="big">Hi, ${esc(p.name)}.</p><p>You have <b>${pk(p,c.br).cr} credits</b> left at ${BR[c.br]}, valid until ${dshort(new Date(pk(p,c.br).until))}.</p></div>
+    ${consent(cur.show)}
     ${full?`<p>This class is full. You will join the waitlist at #${c.w+1}, and a credit is only deducted if you get a spot.</p><button class="btn wide" type="button" data-a="wait">Join waitlist</button>`
           :`<button class="btn wide" type="button" data-a="use">Confirm, use 1 credit</button>`}
     <button class="link" type="button" data-a="back">Not you? Change number</button>`},
@@ -1098,6 +1124,7 @@ const V={
     ${elsewhere(p,c.br)?`<p class="note">Your credits are valid at ${BR[elsewhere(p,c.br)]}. For a class at ${BR[c.br]}, choose a drop-in or a new package.</p>`:''}
     <form id="fg" class="g" novalidate>
       ${p?'':`<label class="f" for="f-name">First name</label><input id="f-name" type="text" autocomplete="given-name" value="${esc(cur.name)}"><p class="err" id="nerr" hidden>Please enter your name so we know who is coming.</p>`}
+      ${consent(cur.show)}
       ${full?`<p>This class is full. The waitlist is free, you would be #${c.w+1}. If someone cancels, transfer details are sent to your WhatsApp and the spot is held for 30 minutes.</p><button class="btn wide">Join waitlist</button>`
       :`<fieldset class="g"><legend class="f">${pk(p,c.br)&&!elsewhere(p,c.br)?'Your credits are used up. Choose how to pay':'Choose how to pay'}</legend>
         ${opts.map(k=>`<label class="opt" for="p-${k}"><input type="radio" name="plan" id="p-${k}" value="${k}"${k===cur.plan?' checked':''}><span>${PLAN[k].n}</span><b>${rp(PLAN[k].p)}</b><small>${PLAN[k].d}</small></label>`).join('')}
@@ -1138,6 +1165,7 @@ const V={
     <p class="big">${m.st==='in'?(m.pend?'Waiting for confirmation.':'You are booked.'):`You are on the waitlist, #${m.pos}.`}</p>
     <p class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</p>
     <p>${msg}</p>
+    ${consent(m.show)}
     <button class="btn wide warn" type="button" data-a="cancel">${m.st==='in'?'Cancel booking':'Leave waitlist'}</button>
     <button class="btn wide ghost" type="button" data-a="close">Keep my spot</button>${waBtn}${m.pend?simBtn:''}`},
   find:()=>`<p class="big">View or cancel a booking.</p>
@@ -1691,6 +1719,8 @@ document.addEventListener('click',e=>{
   if(lg){if(!RM.matches){e.preventDefault();home(spot(e,lg))}return}
   const fd=at('[data-find]');
   if(fd){openFind(spot(e,fd));return}
+  const w=at('[data-who]');
+  if(w){const l=w.nextElementSibling,open=l.hidden;l.hidden=!open;w.setAttribute('aria-expanded',open);openWho[open?'add':'delete'](w.dataset.who);if(open)[...l.children].forEach((x,i)=>play(x,[{transform:'translateY(14px)',opacity:0},{transform:'translateY(0px)',opacity:1}],{duration:520,delay:i*35}));return}
   const b=at('[data-b]');
   if(b){open(cls.find(c=>c.id===b.dataset.b),spot(e,b));return}
   const k=at('[data-kind]');
@@ -1724,7 +1754,7 @@ sb.addEventListener('submit',e=>{
   if(e.target.id==='fg'){
     const c=cur.c,p=people[cur.ph];
     if(!p){const v=$('#f-name').value.trim();if(!v){$('#nerr').hidden=false;$('#f-name').focus();replay($('#f-name'),'shake');return}cur.name=v}
-    if(c.b>=c.cap){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p?p.name:cur.name,st:'wait',pos:c.w,how:cur.plan};if(!p)people[cur.ph]={name:cur.name,pk:{},v:0};go('done',false,e.submitter||e.target.querySelector('.btn'))}
+    if(c.b>=c.cap){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p?p.name:cur.name,st:'wait',pos:c.w,how:cur.plan,show:!!cur.show};if(!p)people[cur.ph]={name:cur.name,pk:{},v:0};go('done',false,e.submitter||e.target.querySelector('.btn'))}
     else go('pay');
   }
 });
@@ -1734,6 +1764,7 @@ sb.addEventListener('input',e=>{
   if(e.target.id==='f-find')$('#ferr').hidden=true;
 });
 sb.addEventListener('change',e=>{
+  if(e.target.name==='show'){cur.show=e.target.checked;const m=cur.step==='mine'&&bk[cur.c.id];if(m){m.show=cur.show;touched.add(cur.c.id);save();render()}}
   if(e.target.name==='plan'){const n=$('#paybtn .num'),was=n.textContent;cur.plan=e.target.value;put(n,rp(PLAN[cur.plan].p).slice(3));spin(n,was,{pad:2,duration:600})}
 });
 sb.addEventListener('click',e=>{
@@ -1748,12 +1779,12 @@ sb.addEventListener('click',e=>{
   else if(a==='close')close();
   else if(a==='find'){remember('');cur.ph='';go('find')}
   else if(a==='sched')close(()=>{arrive();$('#jadwal').scrollIntoView({behavior:'instant'})});
-  else if(a==='use'){changed=c.id;pk(p,c.br).cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr'};go('done',false,x)}
-  else if(a==='wait'){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p.name,st:'wait',pos:c.w,how:'cr'};go('done',false,x)}
+  else if(a==='use'){changed=c.id;pk(p,c.br).cr--;c.b++;bk[c.id]={ph:cur.ph,name:p.name,st:'in',how:'cr',show:!!cur.show};go('done',false,x)}
+  else if(a==='wait'){changed=c.id;c.w++;bk[c.id]={ph:cur.ph,name:p.name,st:'wait',pos:c.w,how:'cr',show:!!cur.show};go('done',false,x)}
   else if(a==='paid'){
     const pl=PLAN[cur.plan],q=people[cur.ph]||(people[cur.ph]={name:cur.name,pk:{},v:0});
     q.v=(q.v||0)+1;
-    changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};if(pl.c)bk[c.id].pack=1;go('done',false,x);
+    changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1,show:!!cur.show};if(pl.c)bk[c.id].pack=1;go('done',false,x);
   }
   else if(a==='wa'){cur.from=cur.step;go('wa')}
   else if(a==='unwa')go(cur.from||'mine');
