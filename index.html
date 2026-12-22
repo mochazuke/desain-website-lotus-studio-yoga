@@ -242,7 +242,7 @@ input[type=tel]:focus,input[type=text]:focus{border-color:var(--hue);outline:2px
 .sh{padding-top:22px;touch-action:none}.sh::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:var(--bd3)}}
 
 /* ===== LOUD MOUTH PALETTE MOCK: Inky, Zesty, Tango ===== */
-:root{--navy:#12297F;--zest:#DEDF2C;--tango:#D93A17;--inky:light-dark(#12297F,#eceefb);--onink:light-dark(#fff,#0b1030);--foot:light-dark(#12297F,#080c26);--bd:light-dark(#12297f26,#ffffff29);--bd2:light-dark(#12297f33,#ffffff40);--bd3:light-dark(#12297f40,#ffffff4d);
+:root{--navy:#12297F;--zest:#DEDF2C;--tango:#D93A17;--bonbon:#FFB1D3;--inky:light-dark(#12297F,#eceefb);--onink:light-dark(#fff,#0b1030);--foot:light-dark(#12297F,#080c26);--bd:light-dark(#12297f26,#ffffff29);--bd2:light-dark(#12297f33,#ffffff40);--bd3:light-dark(#12297f40,#ffffff4d);
 --bg:light-dark(#fff,#0b1030);--card:light-dark(#fff,#121a4a);--alt:light-dark(#fff,#0d1338);--soft:light-dark(#f1f2f9,#18205a);--tint:light-dark(#fff,#0d1338);--tintLine:var(--bd);--ink:light-dark(#12297F,#eceefb);--mut:light-dark(#4a5a94,#a3acd6);--line:light-dark(#dfe3f1,#252e6b);--acc:var(--inky);--accInk:var(--onink);--accSoft:light-dark(#eef0f8,#1b2352);--hue:var(--inky)}
 .kick{letter-spacing:.14em}
 .hero{background:var(--bg);min-height:0;padding-bottom:40px}
@@ -1447,7 +1447,7 @@ function heroIn(){
 /* --- the opening: nine petals from the real logo become windows onto the page --- */
 const PETAL=(()=>{let x=0,y=0;return[...$('#mk path').getAttribute('d').matchAll(/([Mm])\s*(-?\d+) (-?\d+)([^zMm]*)z/g)].map(([,m,a,b,r])=>{if(m==='M'){x=+a;y=+b}else{x+=+a;y+=+b}return`M${x} ${y}${r}z`})})();
 function lotus(o,{cover,reveal}={}){
-  const cv=document.createElement('canvas'),g=cv.getContext('2d'),W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,W>900?1.5:2),Z=css('--zest'),T=css('--tango');
+  const cv=document.createElement('canvas'),g=cv.getContext('2d'),W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,W>900?1.5:2),Z=css('--bonbon'),T='#FFD9E9'; /* the second sheet is a paler bonbon, so the two still read as layers */
   cv.className='stage lotus';cv.width=W*D;cv.height=H*D;document.body.append(cv);
   const P=PETAL.map(d=>new Path2D(d)),ORDER=[1,4,5,2,3,8,9,6,7],k0=Math.min(W*.58,340)/1388,k1=(W/330+H/350)*1.15,lead=o?300:0,END=1420;
   const pop=t=>t<=0?0:t>=1?1:1-Math.exp(-6.2*t)*(Math.cos(9*t)+.62*Math.sin(9*t)),into=t=>t<=0?0:t>=1?1:t*t*t*(1-.35*(1-t));
@@ -1552,7 +1552,7 @@ const line=(el,delay=0)=>play(el,[{transform:'scaleX(0)'},{transform:'scaleX(1)'
 const flogo=$('.flogo'),bask=()=>flogo.querySelectorAll('.pet path').forEach((p,i)=>{const k=[0,3,4,1,2,7,8,5,6].indexOf(i);
   play(p,[{transform:'scale(0)',easing:BO},{transform:'scale(1)',offset:.36,easing:'linear'},{transform:'scale(1)',offset:.76,easing:'cubic-bezier(.5,0,.8,.4)'},{transform:'scale(0)'}],{duration:2900,delay:k*60,easing:'linear'})});
 {const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pet');g.setAttribute('transform','translate(0,1580) scale(1,-1) translate(440,760)');
-  g.innerHTML=PETAL.slice(1).map((d,i)=>`<path d="${d}" fill="var(--${[0,1,2].includes(i)?'tango':'zest'})"/>`).join('');flogo.prepend(g);flogo.addEventListener('click',bask)}
+  g.innerHTML=PETAL.slice(1).map((d,i)=>`<path d="${d}" fill="var(--bonbon)"/>`).join('');flogo.prepend(g);flogo.addEventListener('click',bask)}
 const CAST=[
   ['main>section+section,footer.band',el=>line(el)],
   ['main h2,main>section+section .kick',el=>words(el)],
