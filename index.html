@@ -1038,6 +1038,11 @@ function copyTicket(){
   const no=()=>waSay('This browser could not copy it. Right-click the ticket above and choose "Copy image".');
   try{navigator.clipboard.write([new ClipboardItem({'image/png':tix.png()})]).then(()=>{const t=$('#sb [data-a=copy]');if(t)t.textContent='Picture copied';waSay('Now open the chat.')},no)}catch(e){no()}
 }
+/* the link goes into the caption box of the pasted picture, so both arrive as one message */
+function copyLink(){
+  const no=()=>waSay('This browser could not copy it. Select the link under the ticket above and copy it.');
+  try{navigator.clipboard.writeText(tix.text).then(()=>{const t=$('#sb [data-a=copylink]');if(t)t.textContent='Link copied';waSay('Paste it into the caption box, then press Enter.')},no)}catch(e){no()}
+}
 const V={
   wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
     const head=wait?`you are #${m.pos} on the waitlist.`:m.pend?'we have your booking and are checking your transfer.':'your class is booked.';
@@ -1053,10 +1058,11 @@ const V={
     :touch?`<button class="btn wide" type="button" data-a="save">1. Save ticket picture</button>
     ${open(' ghost','','2. Open the chat and attach it')}
     <p class="note" id="wamsg" aria-live="polite">This browser cannot hand the picture to WhatsApp by itself.</p>`
-    :`<ol class="paste"><li>Copy the ticket picture.</li><li>Open the chat for ${fmtPh(m.ph)} and press <b>Enter</b> to send the link.</li><li>Press <b>Ctrl+V</b> (Mac: <b>Cmd+V</b>), then <b>Enter</b>. That sends the picture.</li></ol>
+    :`<ol class="paste"><li>Copy the ticket picture.</li><li>Open the chat for ${fmtPh(m.ph)} and press <b>Ctrl+V</b> (Mac: <b>Cmd+V</b>). Leave the preview open.</li><li>Come back and copy the link. Paste it into the caption box under the preview, then press <b>Enter</b>.</li></ol>
     <button class="btn wide" type="button" data-a="copy">1. Copy ticket picture</button>
+    <a class="btn wide ghost" href="https://wa.me/${m.ph}" target="_blank" rel="noopener">2. Open WhatsApp chat</a>
+    <button class="btn wide ghost" type="button" data-a="copylink">3. Copy link</button>
     <p class="note" id="wamsg" aria-live="polite"></p>
-    ${open(' ghost','','2. Open WhatsApp chat')}
     <button class="link" type="button" data-a="save">Save ticket picture</button>`;
     return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
@@ -1751,6 +1757,7 @@ sb.addEventListener('click',e=>{
   else if(a==='link')go('mine');
   else if(a==='send')sendTicket();
   else if(a==='copy')copyTicket();
+  else if(a==='copylink')copyLink();
   else if(a==='save')saveTicket();
   else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;
     if(m.pack){const pl=PLAN[m.how],q=people[m.ph],k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime();delete m.pack}
