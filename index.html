@@ -969,7 +969,7 @@ const simBtn='<div class="demo">Demo only: this stands in for the owner checking
 const waBtn='<button class="btn wide ghost" type="button" data-a="wa">See the WhatsApp ticket (demo)</button>';
 const code=(c,m)=>'LS-'+hash(c.id+m.ph).toString(36).toUpperCase().slice(0,5);
 /* the WhatsApp ticket is a picture, so it keeps the Lotus fonts and the dashed stub. The link goes under it as text, because nothing inside a picture can be tapped. */
-const SITE=''; /* public address of this website once it has one, e.g. 'https://example.com/' */
+const SITE='https://mochazuke.github.io/desain-website-lotus-studio-yoga/'; /* public address (GitHub Pages); empty falls back to a sample link */
 let tix=null,dl=null;
 window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
 function drawTicket({c,k,hi,label,cancel}){
@@ -1038,7 +1038,7 @@ const V={
     return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
       <div class="msg pic"><img class="tix" src="${tix.url}" alt="${esc(`${hi} ${label} ${k}. ${c.n}, ${dlong(c.s)}, ${hm(c.s)}. ${ADDR[c.br]||''}. ${cancel}`)}">
-        <button class="lnk walink" type="button" data-a="link">${link}</button></div>
+        <button class="lnk walink" type="button" data-a="link">${link.replace('https://','')}</button></div>
       ${wait?'':`<p class="when">Sent 3 hours before class</p>
       <div class="msg"><b>Lotus Studio ${BR[c.br]}</b><p>Reminder: ${esc(c.n)} starts at ${hm(c.s)}. ${esc(ADDR[c.br]||'')}. See you on the mat.</p></div>`}
     </div>
