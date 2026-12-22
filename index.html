@@ -849,6 +849,7 @@ function seedDemo(n,histOnly){
   const p=people[n];if(n!=='628125550101'||!p)return;
   /* contoh riwayat, hanya untuk nomor demo */
   if(!bk['demo-past-1']?.info.te)[[2,18,30,'Vinyasa Yoga'],[5,9,0,'Hatha Yoga']].forEach(([ago,H,M,name],i)=>{const d=plus(-ago);d.setHours(H,M,0,0);bk['demo-past-'+(i+1)]={ph:n,name:p.name,st:'in',how:'cr',info:{br:'ketintang',s:+d,n:name,te:'Widuri'}}});
+  if(!bk['demo-cancel']){const d=plus(-3);d.setHours(7,0,0,0);bk['demo-cancel']={ph:n,name:p.name,st:'cancel',info:{br:'ketintang',s:+d,n:'Mat Pilates',te:'Natalie'}}}
   if(histOnly||p.seeded)return;p.seeded=1;
   const c=cls.find(c=>c.br==='ketintang'&&c.i>=1&&c.b<c.cap&&!bk[c.id]);
   if(c){c.b++;bk[c.id]={ph:n,name:p.name,st:'in',how:'cr'};touched.add(c.id)}
@@ -1009,12 +1010,12 @@ const V={
   list:()=>{snap();
     const mine=Object.keys(bk).filter(id=>bk[id].ph===cur.ph);
     const l=mine.map(id=>cls.find(c=>c.id===id)).filter(c=>c&&!isPast(c)).sort((a,b)=>a.s-b.s);
-    const old=mine.map(id=>bk[id]).filter(m=>m.info&&m.info.s<=Date.now()).sort((a,b)=>b.info.s-a.info.s).slice(0,20);
+    const old=mine.map(id=>bk[id]).filter(m=>m.info&&(m.st==='cancel'||m.info.s<=Date.now())).sort((a,b)=>b.info.s-a.info.s).slice(0,20);
     const row=(br,name,d,te,tag,cl)=>`<span class="br">${BR[br]} location</span><b>${esc(name)}</b><span>${dlong(d)}, ${hm(d)}</span>${te?`<span class="meta">${ic('i-p')}${esc(te)}</span>`:''}<span class="tag ${cl}">${tag}</span>`;
     const up=l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
     <div class="g">${l.map(c=>{const m=bk[c.id],t=m.st!=='in'?['Waitlist #'+m.pos,'wait']:m.pend?['Pending','pend']:['Booked','ok'];return `<button class="pick" type="button" data-pick="${c.id}">${row(c.br,c.n,c.s,who(c),t[0],t[1])}</button>`}).join('')}</div>`
     :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button>`;
-    const hist=old.length?`<p class="hh">History</p><ul class="hlist">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished',d=new Date(m.info.s);return `<li><div><b>${esc(m.info.n)}</b><span>${DAY[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()]}, ${hm(d)}${m.info.te?' · '+esc(m.info.te):''} · ${BR[m.info.br]}</span></div><span class="tag ${t==='Finished'?'ok':'done'}">${t}</span></li>`}).join('')}</ul>`:'';
+    const hist=old.length?`<p class="hh">History</p><ul class="hlist">${old.map(m=>{const t=m.st==='cancel'?'Cancelled':m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished',d=new Date(m.info.s);return `<li><div><b>${esc(m.info.n)}</b><span>${DAY[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()]}, ${hm(d)}${m.info.te?' · '+esc(m.info.te):''} · ${BR[m.info.br]}</span></div><span class="tag ${t==='Finished'?'ok':'done'}">${t}</span></li>`}).join('')}</ul>`:'';
     return up+hist+'<button class="link" type="button" data-a="find">Not you? Change number</button>'},
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Close</button>`
 };
@@ -1184,6 +1185,7 @@ sb.addEventListener('click',e=>{
       else cur.msg=`The session still counts as used because the class starts in less than ${CUT} hours.`;
       if(c.w>0){c.w--;c.b++;cur.msg+=' The first person on the waitlist got your spot and received a WhatsApp message.'}
     }
+    if(m.st==='in')bk['x-'+Date.now()]={ph:m.ph,name:m.name,st:'cancel',info:{br:c.br,s:+c.s,n:c.n,te:who(c)}};
     changed=c.id;delete bk[c.id];go('bye');
   }
 });
