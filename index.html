@@ -925,7 +925,8 @@ const V={
   done:()=>{const c=cur.c,m=bk[c.id],p=people[m.ph];let info;
     if(m.st==='wait')info='If someone cancels, you move up automatically and get a WhatsApp message right away.'+(m.how==='cr'?' A credit is only deducted then.':' Transfer details are sent then, and the spot is held for 30 minutes.');
     else if(m.how==='cr')info=`1 credit used, ${pk(p,c.br).cr} left at ${BR[c.br]}.`;
-    else if(PLAN[m.how].c)info=`Your ${PLAN[m.how].n} is active${m.pend?' once the transfer is confirmed':''}: ${pk(p,c.br).cr} credits left for ${BR[c.br]}, valid until ${dshort(new Date(pk(p,c.br).until))}. Next time at ${BR[c.br]}, just enter your number.`;
+    else if(m.pack)info=`Your ${PLAN[m.how].n} becomes active once the transfer is confirmed: ${PLAN[m.how].c-1} more credits for ${BR[c.br]}.`;
+    else if(PLAN[m.how].c)info=`Your ${PLAN[m.how].n} is active: ${pk(p,c.br).cr} credits left for ${BR[c.br]}, valid until ${dshort(new Date(pk(p,c.br).until))}. Next time at ${BR[c.br]}, just enter your number.`;
     else info=`Your ${rp(PLAN[m.how].p)} transfer ${m.pend?'is being checked by the Lotus owner':'is confirmed'}. Your number is saved, so booking next time is faster.`;
     return `${okIcon(c,m)}<p class="big">${m.st==='in'?(m.pend?'Waiting for confirmation.':'You are booked.'):`You are on the waitlist, #${m.pos}.`}</p>
     <div class="tk"><b>${esc(c.n)}</b><span class="br">Lotus Studio ${BR[c.br]}</span>${ADDR[c.br]?`<span class="note">${esc(ADDR[c.br])}</span>`:''}<span>${dlong(c.s)}, ${hm(c.s)}</span><span>${who(c)?esc(who(c))+' · ':''}${mins(c)} min</span><span class="note">Booked by ${esc(m.name)} · ${fmtPh(m.ph)}</span></div>
@@ -934,6 +935,7 @@ const V={
     <button class="btn wide" type="button" data-a="close">Done</button>${m.pend?simBtn:''}`},
   mine:()=>{const c=cur.c,m=bk[c.id],h=(c.s-Date.now())/36e5;cur.ph=m.ph;let msg;
     if(m.st==='wait')msg='Leaving the waitlist costs nothing.';
+    else if(m.pend)msg='Your transfer is not confirmed yet, so cancelling releases the spot without giving a credit. If you have already paid, <a href="https://wa.me/6282143868060">message the studio on WhatsApp</a>.';
     else if(c.st==='sub')msg='The instructor for this class changed, so you can cancel any time and 1 credit goes back to your number.';
     else if(h>=CUT)msg=`The class is more than ${CUT} hours away, so 1 credit goes back to your number if you cancel.`;
     else msg=`The class starts in less than ${CUT} hours, so this session still counts as used if you cancel.`;
@@ -1107,16 +1109,18 @@ sb.addEventListener('click',e=>{
   else if(a==='paid'){
     const pl=PLAN[cur.plan],q=people[cur.ph]||(people[cur.ph]={name:cur.name,pk:{},v:0});
     q.v=(q.v||0)+1;
-    if(pl.c){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime()}
-    changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};go('done');
+    changed=c.id;c.b++;bk[c.id]={ph:cur.ph,name:q.name,st:'in',how:cur.plan,pend:1};if(pl.c)bk[c.id].pack=1;go('done');
   }
-  else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;go('done')}}
+  else if(a==='confirm'){const m=bk[c.id];if(m){changed=c.id;delete m.pend;
+    if(m.pack){const pl=PLAN[m.how],q=people[m.ph],k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr+=pl.c-1;k.until=plus(pl.w).getTime();delete m.pack}
+    go('done')}}
   else if(a==='cancel'){
     const m=bk[c.id],q=people[m.ph],h=(c.s-Date.now())/36e5;
     if(m.st==='wait'){c.w--;cur.title='You left the waitlist.';cur.msg='No charge at all.'}
     else{
       c.b--;cur.title='Booking cancelled.';
-      if(h>=CUT||c.st==='sub'){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr++;if(!k.until||k.until<plus(30).getTime())k.until=plus(30).getTime();cur.msg=`1 credit went back to your number, you now have ${k.cr} credits at ${BR[c.br]}.`}
+      if(m.pend)cur.msg='Your spot is released. No credit is given because the transfer was not confirmed. If you have already paid, message the studio on WhatsApp.';
+      else if(h>=CUT||c.st==='sub'){const k=q.pk[c.br]||(q.pk[c.br]={cr:0});k.cr++;if(!k.until||k.until<plus(30).getTime())k.until=plus(30).getTime();cur.msg=`1 credit went back to your number, you now have ${k.cr} credits at ${BR[c.br]}.`}
       else cur.msg=`The session still counts as used because the class starts in less than ${CUT} hours.`;
       if(c.w>0){c.w--;c.b++;cur.msg+=' The first person on the waitlist got your spot and received a WhatsApp message.'}
     }
