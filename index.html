@@ -1014,7 +1014,7 @@ const V={
     const up=l.length?`<p class="big">${l.length} active booking${l.length>1?'s':''}</p><p class="note">For ${fmtPh(cur.ph)}. Pick one to view or cancel.</p>
     <div class="g">${l.map(c=>{const m=bk[c.id],t=m.st!=='in'?['Waitlist #'+m.pos,'wait']:m.pend?['Pending','pend']:['Booked','ok'];return `<button class="pick" type="button" data-pick="${c.id}">${row(c.br,c.n,c.s,who(c),t[0],t[1])}</button>`}).join('')}</div>`
     :`<p class="big">No active bookings.</p><p>There are no upcoming classes for ${fmtPh(cur.ph)}.</p><button class="btn wide" type="button" data-a="sched">View schedule</button>`;
-    const hist=old.length?`<p class="hh">History</p><ul class="hlist">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished',d=new Date(m.info.s);return `<li><div><b>${esc(m.info.n)}</b><span>${DAY[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()]}, ${hm(d)}${m.info.te?' · '+esc(m.info.te):''} · ${BR[m.info.br]}</span></div><span class="tag done">${t}</span></li>`}).join('')}</ul>`:'';
+    const hist=old.length?`<p class="hh">History</p><ul class="hlist">${old.map(m=>{const t=m.st!=='in'?'No spot opened':m.pend?'Not confirmed':'Finished',d=new Date(m.info.s);return `<li><div><b>${esc(m.info.n)}</b><span>${DAY[d.getDay()].slice(0,3)}, ${d.getDate()} ${MON[d.getMonth()]}, ${hm(d)}${m.info.te?' · '+esc(m.info.te):''} · ${BR[m.info.br]}</span></div><span class="tag ${t==='Finished'?'ok':'done'}">${t}</span></li>`}).join('')}</ul>`:'';
     return up+hist+'<button class="link" type="button" data-a="find">Not you? Change number</button>'},
   bye:()=>`<p class="big">${esc(cur.title)}</p><p>${esc(cur.msg)}</p><button class="btn wide" type="button" data-a="close">Close</button>`
 };
