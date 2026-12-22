@@ -589,6 +589,7 @@ i.tag{font-style:normal;margin:0;font-size:11.5px;padding:5px 9px;white-space:no
 .sb .tl{justify-self:start}.big,.tk b,.sum b{font-variant-numeric:lining-nums}
 .calc .rm{min-height:32px;width:32px;padding:0;font-size:18px;line-height:1}
 .msg.slipic{background:var(--soft);max-width:100%}
+#sheet[data-lock] #x{display:none}
 </style>
 </head>
 <body>
@@ -1480,7 +1481,7 @@ function exitStep(top,dir,same){
   h.addEventListener('pointermove',e=>{if(!s)return;const d=e.clientY-s.y;if(!s.on){if(Math.abs(d)<4)return;s.on=1;stop(panel)}
     if(e.timeStamp>s.t)s.v=(e.clientY-s.l)/(e.timeStamp-s.t);s.l=e.clientY;s.t=e.timeStamp;s.d=d<0?d*.15:d;panel.style.transform=`translateY(${s.d}px)`});
   const end=e=>{if(!s)return;const {d,on,t}=s,v=e.timeStamp-t<90?s.v:0;s=null;if(!on)return; /* a finger that rested first is not a flick */
-    if(e.type==='pointerup'&&(d>120||d>24&&v>.45)){close();return}
+    if(e.type==='pointerup'&&(d>120||d>24&&v>.45)&&!locked?.()){close();return}
     const f=panel.style.transform;panel.style.transform='';play(panel,[{transform:f},{transform:'translateY(0px)'}],{duration:800})};
   h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
 }
@@ -1684,7 +1685,7 @@ function rehearse(){if(!RM.matches)for(const [q,fn] of CAST)document.querySelect
 
 /* --- the booking flow --- */
 const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3,bye:3,wa:4};
-let onShut=null,onStep=null; /* for the teacher pay page: the sheet closes, a new step is on screen */
+let onShut=null,onStep=null,locked=null; /* for the teacher pay page: the sheet closes, a new step is on screen */
 /* the sheet takes the colour of the location */
 function paint(b){dlg.dataset.loc=b}
 /* btn: the button that caused a result, it turns into the flower on the next step */
@@ -1736,7 +1737,7 @@ function openFind(o){
 /* the page is brought up to date under the colour, then the flower closes into the button it came from.
    then: runs while the page is still covered */
 function close(then){
-  if(!dlg.open)return;
+  if(!dlg.open||locked?.())return;
   clearInterval(timer);
   const {c,o,was,fo}=cur||{},hit=c&&changed===c.id;cur=changed=null;render();onShut?.();
   if(RM.matches){dlg.close();then?.();return}
@@ -1754,7 +1755,7 @@ function close(then){
   play(b,[{transform:'scale(.2)'},{transform:'scale(1)'}],{duration:1000,delay:560,easing:BO});
   if(hit)spin(b.closest('.cl')?.querySelector('.seat .num'),was,{diff:true,pad:2,delay:620});
 }
-dlg.addEventListener('close',()=>{if(dlg.open||!cur)return;clearInterval(timer);cur=changed=null;render();onShut?.()});
+dlg.addEventListener('close',()=>{if(dlg.open||!cur)return;if(locked?.()){dlg.showModal();return}clearInterval(timer);cur=changed=null;render();onShut?.()});
 dlg.addEventListener('cancel',e=>{if(e.cancelable){e.preventDefault();close()}});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.wave'))close()});
 $('#x').addEventListener('click',()=>close());
@@ -2012,8 +2013,13 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     slide();
     pg.querySelectorAll('[data-v]').forEach(e=>{if(e.dataset.v in was)spin(e,was[e.dataset.v],{diff:true,pad:2})});
     if(deal)[...el('stTop').children,...el('stBody').querySelectorAll('.stats>div,.empty,h3,.rep>li,.row')].filter(onScreen).forEach((x,i)=>play(x,[{transform:P3+'translateY(46px) rotateX(-40deg)',opacity:0},{opacity:1,offset:.25},{transform:P3+'translateY(0px) rotateX(0deg)',opacity:1}],{duration:820,delay:i*28}));
+    gate();
   }
   onShut=()=>draw();
+  /* attendance is not optional: a teacher with an unchecked class gets the sheet, and it stays until every class is saved */
+  locked=()=>!!cur?.lock&&!pg.hidden&&unchecked().length>0;
+  const gate=()=>{if(role!=='teacher'||pg.hidden||dlg.open)return;const c=unchecked()[0];if(!c)return;const q=`[data-abs="${c.k}"]`;sheet('abs',null,pg.querySelector(q),q,{k:c.k,lock:true})},
+    demoOut=()=>cur.lock?'<button class="link" type="button" data-s="demoout">Demo only: switch to the owner view</button>':'';
 
   /* ----- the sheet: attendance, payslip and the owner's lists reuse the booking sheet ----- */
   Object.assign(RANK,{todo:0,rates:0,slip:1,line:2,own:2,abs:2,absok:3,pic:3});
@@ -2038,18 +2044,19 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
         <p class="note">The ${mname(c.m)} payslip is ${z.paid?'paid':'approved'}, so this list is locked. ${role==='owner'?'Reopen the payslip to change it.':'If something is wrong, the owner can reopen it.'}</p>${bk_}`;
       if(!d.run)return `${csum(c)}<p class="big">This class did not run.</p><p>${c.booked<MIN?`${c.booked} paid, and a class needs ${MIN}. `:''}It pays ${rate(c.te,c.br).off?rp(rate(c.te,c.br).off):'nothing'}.</p><button class="btn wide ghost" type="button" data-s="ran">It did run</button>${bk_}`;
       return `${csum(c)}
+      ${cur.lock?'<p class="demo"><b>Attendance is required.</b> This stays open until every class is saved. In the real version, a WhatsApp reminder also goes out when class ends.</p>':''}
       <div class="cnt"><p class="big" aria-live="polite"><span class="num" id="cnt">${d.came.size}</span> of ${c.booked} came</p><button class="btn ghost" type="button" data-s="all">Everyone came</button></div>
       <div class="abs" role="group" aria-label="Who came">${c.names.map(n=>chip(n,d.came.has(n))).join('')}</div>
       <p class="note">Only paid bookings are listed. Anyone else books and pays before joining.</p>
       <p class="err" id="werr" hidden></p>
       <button class="btn wide" type="button" data-s="save">Save attendance</button>
-      <button class="link" type="button" data-s="off">This class did not run</button>${bk_}`},
+      <button class="link" type="button" data-s="off">This class did not run</button>${bk_}${demoOut()}`},
     absok:()=>{const c=cur.c,s=slipOf(c.slip),p=cur.prev,no=c.booked-c.came.length,nx=unchecked(role==='owner'?c.m:null)[0],you=role!=='owner',roll_=(n,o)=>`<span class="num" data-from="${nf(o)}">${nf(n)}</span>`;head('Attendance');
       return `${okIcon(c,{st:'in'})}<p class="big">${!c.run?'Saved as not run.':`Saved, ${c.came.length} of ${c.booked} came.`}</p>
       ${c.run&&no?`<p>${many(no,'no-show')}, not counted${s.r.count==='booked'?' out, because pay follows bookings':''}.</p>`:''}
       <div class="tk"><span class="br">${you?'Your':esc(c.te)+'\u2019s'} ${mname(c.m)}${c.m?'':' so far'}</span>${G.rate?`<b>Rp ${roll_(s.total,p.total)}</b>`:''}<span>${roll_(s.ran,p.ran)} classes, ${roll_(s.ppl,p.ppl)} participants</span><span class="note">Lotus Studio ${BR[c.br]}${s.todo?`, ${s.todo} still to check`:', all checked'}</span></div>
       ${nx?`<button class="btn wide" type="button" data-s="next" data-k="${nx.k}">Next: ${esc(nx.name)}, ${sday(nx.s)}</button>`:''}
-      <button class="btn wide${nx?' ghost':''}" type="button" ${cur.from?'data-s="back"':'data-a="close"'}>${cur.from==='slip'?'Back to the payslip':'Done'}</button>`},
+      ${cur.lock&&nx?demoOut():`<button class="btn wide${nx?' ghost':''}" type="button" ${cur.from?'data-s="back"':'data-a="close"'}>${cur.from==='slip'?'Back to the payslip':'Done'}</button>`}`},
     slip:()=>{const s=cur.s=slipOf(cur.key),own=role==='owner',{r,z}=s,on=G.rate||z,open_=s.l.filter(c=>c.run&&!c.done),n=esc(s.te),when=t=>{const d=new Date(t);return `${d.getDate()} ${d.toLocaleString('en',{month:'long'})}`},twin=slips(s.m).find(x=>x.te===s.te&&x.br!==s.br);
       head('Payslip',s.br);cur.c=null;
       const line=(t,a,x='')=>`<div><span>${t}</span>${x}<b>${money(a)}</b></div>`,next=own&&s.st==='paid'&&slips(s.m).find(x=>x.br===s.br&&x.st==='ok');
@@ -2170,6 +2177,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     else if(a==='save'){if(!d.came.size){wrong('werr','Nobody is ticked. Tap the names, or choose "This class did not run".');replay(sb.querySelector('.abs'),'shake');return}
       log(c,{run:true,done:true,came:c.names.filter(n=>d.came.has(n))});go('absok',false,x)}
     else if(a==='off'){log(c,{run:false,done:true,came:[]});go('absok',false,x)}
+    else if(a==='demoout'){cur.lock=false;role='owner';mi=1;close()}
     else if(a==='ran'){d.run=true;go('abs')}
     else if(a==='abs'){take(k,cur.step);go('abs')}
     else if(a==='next'){take(k,cur.from);go('abs')}
@@ -2189,12 +2197,13 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   });
   /* an example under the rate fields, worked out while typing */
   const example=()=>{const x=$('#rex');if(!x)return;const r=G.rate||NONE,f=el('r-from')?val('r-from')||1:r.from;x.innerHTML=`A class with 8 participants pays <b>${rp(val('r-fee')+Math.max(0,9-f)*val('r-per'))}</b>`};
-  onStep=()=>{sb.querySelectorAll('details').forEach(d=>d.querySelector('.mk')||fold(d));example()};
+  onStep=()=>{dlg.toggleAttribute('data-lock',locked());sb.querySelectorAll('details').forEach(d=>d.querySelector('.mk')||fold(d));example()};
   sb.addEventListener('input',e=>{const i=e.target;
     if(i.matches('[data-rp]')){const end=i.value.length-i.selectionEnd,v=i.value.replace(/\D/g,'');i.value=v?nf(+v):'';const p=Math.max(0,i.value.length-end);i.setSelectionRange(p,p);example()}
     if(i.id==='w-n')$('#werr').hidden=true;if(i.id==='l-t'||i.id==='l-a')$('#lerr').hidden=true});
 
   const route=()=>{const on=location.hash==='#studio';if(on===!pg.hidden)return;pg.hidden=!on;document.documentElement.classList.toggle('studio',on);
+    if(!on&&cur?.lock)close();
     if(on){scrollTo({top:0,behavior:'instant'});draw(true);slide(true)}else el(location.hash.slice(1)||'top')?.scrollIntoView({behavior:'instant'})};
   addEventListener('hashchange',route);route();
 }
