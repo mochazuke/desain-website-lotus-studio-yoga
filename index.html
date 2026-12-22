@@ -554,6 +554,10 @@ html.studio main>section:not(#studio),html.studio footer{display:none}
 .rep ol{list-style:none;margin:0;padding:0 16px 12px;font-size:14px}
 .rep ol li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
 .rep ol li.no{color:var(--mut)}
+#stAbs{display:grid;gap:10px}#stAbs[hidden]{display:none}
+.abs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 12px;padding:0 16px 12px}
+.abs label{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.abs input{width:20px;height:20px;margin:0;accent-color:var(--hue)}
+.absbar{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 16px}
 </style>
 </head>
 <body>
@@ -713,6 +717,7 @@ html.studio main>section:not(#studio),html.studio footer{display:none}
       <label>Extra per participant (Rp)<input id="stPer" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></label>
     </div>
     <div class="stats" id="stStats" aria-live="polite"></div>
+    <div id="stAbs" hidden><h3>Attendance</h3><p class="note">Your latest classes. Tick who came, then save. Names are samples.</p><ul class="rep" id="stMarks"></ul></div>
     <ul class="rep" id="stList"></ul>
     <p class="note" id="stRule"></p>
     <button class="btn" type="button" id="stCsv">Download CSV</button>
@@ -1885,13 +1890,26 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
   const weekly={};
   for(const b in S){const P=PUB[b];weekly[b]=[];if(!P)continue;const z=new Date(P.z+'T00:00');
     for(let i=0;i<7;i++){const d=new Date(z);d.setDate(d.getDate()-i);weekly[b][d.getDay()]=(S[b][iso(d)]||[]).filter(r=>r[4]!=='off')}}
-  const month=m=>{const out=[];for(const d=new Date(months[m]);d.getMonth()===months[m].getMonth()&&d<base;d.setDate(d.getDate()+1))
-    for(const b in weekly)for(const r of weekly[b][d.getDay()]||[]){const n=2+hash(b+iso(d)+r[0])%(CAPS[b]-1);out.push({br:b,d:new Date(d),t:r[0],name:r[2],te:r[5]||r[3],n,run:n>=MIN})}
+  const month=m=>{const out=[];for(const d=new Date(months[m]);d.getMonth()===months[m].getMonth()&&d<=base;d.setDate(d.getDate()+1))
+    for(const b in weekly)for(const r of weekly[b][d.getDay()]||[]){const n=2+hash(b+iso(d)+r[0])%(CAPS[b]-1);if(+new Date(iso(d)+'T'+r[0])>Date.now())continue;const k=b+iso(d)+r[0],got=marks[k];out.push({k,br:b,d:new Date(d),t:r[0],name:r[2],te:r[5]||r[3],booked:n,n:got?got.length:n,got,run:n>=MIN})}
     return out.sort((a,b)=>a.d-b.d||(a.t<b.t?-1:1))};
   const teachers=[...new Set(Object.values(weekly).flatMap(w=>w.flat().filter(Boolean).map(r=>r[5]||r[3])))].sort();
   who_.innerHTML='<option value="">Owner</option>'+teachers.map(t=>`<option value="${esc(t)}">Teacher: ${esc(t)}</option>`).join('');
   const saved=mem.get('lotus-honor')||{};fee.value=saved.fee||'';per.value=saved.per||'';
   let rows=[];
+  const marks=mem.get('lotus-absen')||{},roster=c=>Array.from({length:c.booked},(_,i)=>NAMES[(hash(c.k)+i)%NAMES.length]);
+  /* the teacher's six latest classes, newest first */
+  const sheet=me=>{el('stAbs').hidden=!me;if(!me)return;
+    const open=el('stMarks').querySelector('details[open]')?.dataset.k;
+    const l=[...month(1),...month(0)].filter(c=>c.te===me&&c.run&&(!loc.value||c.br===loc.value)).slice(-6).reverse();
+    el('stMarks').innerHTML=l.map(c=>`<li><details data-k="${c.k}"${c.k===open?' open':''}><summary><b>${esc(c.name)}</b><span>${DAY[c.d.getDay()].slice(0,3)}, ${c.d.getDate()} ${MON[c.d.getMonth()]}, ${c.t} · ${BR[c.br]}</span><em>${c.got?`${c.n}/${c.booked} came`:'Not checked'}</em></summary><div class="abs">${roster(c).map(n=>`<label><input type="checkbox" value="${n}"${c.got?.includes(n)?' checked':''}>${n}</label>`).join('')}</div><div class="absbar"><button class="btn" type="button" data-save="${c.k}">Save attendance</button><button class="btn ghost" type="button" data-all>Everyone came</button></div></details></li>`).join('')||'<li><p class="note" style="padding:14px 16px">No classes to check yet.</p></li>';
+  };
+  el('stMarks').addEventListener('click',e=>{
+    const d=e.target.closest('details');if(!d)return;
+    if(e.target.closest('[data-all]')){d.querySelectorAll('input').forEach(i=>i.checked=true);return}
+    const b=e.target.closest('[data-save]');if(!b)return;
+    marks[b.dataset.save]=[...d.querySelectorAll('input:checked')].map(i=>i.value);mem.set('lotus-absen',marks);d.open=false;draw();
+  });
   const draw=()=>{
     const f=Math.max(0,+fee.value||0),x=Math.max(0,+per.value||0),me=who_.value;
     const all=month(+mo.value).filter(c=>(!loc.value||c.br===loc.value)&&(!me||c.te===me));
@@ -1900,8 +1918,10 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
     const sum=k=>rows.reduce((a,r)=>a+r[k],0);
     el('stStats').innerHTML=`<div><b>${sum('ran')}</b>classes held</div><div><b>${sum('n')}</b>participants</div><div><b>${f||x?rp(sum('pay')):'-'}</b>${me?'your pay':'total pay'}</div>`;
     const open=new Set([...el('stList').querySelectorAll('details[open]')].map(d=>d.dataset.te));
-    el('stList').innerHTML=rows.map(r=>`<li><details data-te="${esc(r.te)}"${me||open.has(r.te)?' open':''}><summary><b>${esc(r.te)}</b><span>${r.ran} classes · ${r.n} participants · avg ${r.ran?(r.n/r.ran).toFixed(1):0}${r.off?` · ${r.off} not run`:''}</span><em>${f||x?rp(r.pay):''}</em></summary><ol>${r.l.map(c=>`<li class="${c.run?'':'no'}"><span>${c.d.getDate()} ${MON[c.d.getMonth()]}, ${c.t} · ${esc(c.name)} · ${BR[c.br]}</span><span>${c.run?c.n:'not run'}</span></li>`).join('')}</ol></details></li>`).join('')||'<li><p class="note" style="padding:14px 16px">No classes yet in this month.</p></li>';
-    el('stRule').textContent=`A class with fewer than ${MIN} people does not run and is not counted for pay.`;
+    el('stList').innerHTML=rows.map(r=>`<li><details data-te="${esc(r.te)}"${me||open.has(r.te)?' open':''}><summary><b>${esc(r.te)}</b><span>${r.ran} classes · ${r.n} participants · avg ${r.ran?(r.n/r.ran).toFixed(1):0}${r.off?` · ${r.off} not run`:''}</span><em>${f||x?rp(r.pay):''}</em></summary><ol>${r.l.map(c=>`<li class="${c.run?'':'no'}"><span>${c.d.getDate()} ${MON[c.d.getMonth()]}, ${c.t} · ${esc(c.name)} · ${BR[c.br]}</span><span>${!c.run?'not run':c.got?`${c.n} of ${c.booked} came`:`${c.n} booked`}</span></li>`).join('')}</ol></details></li>`).join('')||'<li><p class="note" style="padding:14px 16px">No classes yet in this month.</p></li>';
+    const todo=all.filter(c=>c.run&&!c.got).length;
+    el('stRule').textContent=`A class with fewer than ${MIN} bookings does not run and is not counted for pay. Participants means who came once attendance is checked, otherwise who booked. ${todo} classes not checked yet.`;
+    sheet(me);
   };
   for(const i of [who_,mo,loc])i.addEventListener('change',draw);
   for(const i of [fee,per])i.addEventListener('input',()=>{mem.set('lotus-honor',{fee:fee.value,per:per.value});draw()});
