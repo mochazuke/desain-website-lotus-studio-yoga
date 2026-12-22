@@ -500,6 +500,8 @@ details.shut summary::after{transform:none}
 .chat{display:grid;gap:10px;justify-items:start;background:var(--soft);border-radius:16px;padding:14px}
 .msg{display:grid;gap:8px;max-width:94%;background:light-dark(#e3f8d5,#1f4a38);border-radius:4px 14px 14px 14px;padding:12px 14px;font-size:15px;line-height:1.45}
 .msg>b{font-weight:500;font-size:13px;color:light-dark(#1f7a4d,#8fe0b6)}
+.paste{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.paste b{font-weight:500}
 .msg.pic{padding:5px;gap:4px;max-width:88%}
 .tix{display:block;width:100%;height:auto;border-radius:4px 10px 8px 8px}
 .msg.pic .walink{padding:0 7px;background:none;text-decoration:underline;text-underline-offset:4px}
@@ -1034,7 +1036,7 @@ function sendTicket(){
 /* runs on the click that also opens the chat, while this page still has the focus */
 function copyTicket(){
   const no=()=>waSay('This browser could not copy the picture. Use "Save ticket picture" below and attach it in the chat.');
-  try{navigator.clipboard.write([new ClipboardItem({'image/png':tix.png()})]).then(()=>waSay('Picture copied. In the chat, press Enter to send the link, then paste (Ctrl+V, or Cmd+V on a Mac) and press Enter again.'),no)}catch(e){no()}
+  try{navigator.clipboard.write([new ClipboardItem({'image/png':tix.png()})]).then(()=>waSay('Picture copied. In the chat, press Ctrl+V (Mac: Cmd+V) to add it.'),no)}catch(e){no()}
 }
 const V={
   wa:()=>{const c=cur.c,m=bk[c.id],k=code(c,m),wait=m.st==='wait';
@@ -1051,8 +1053,9 @@ const V={
     :touch?`<button class="btn wide" type="button" data-a="save">1. Save ticket picture</button>
     ${open(' ghost','','2. Open the chat and attach it')}
     <p class="note" id="wamsg" aria-live="polite">This browser cannot hand the picture to WhatsApp by itself.</p>`
-    :`${open('','copy','Copy ticket and open WhatsApp')}
-    <p class="note" id="wamsg" aria-live="polite">The chat for ${fmtPh(m.ph)} opens with the link typed. Send it, then paste the picture.</p>
+    :`<ol class="paste"><li>Click the button below. The chat for ${fmtPh(m.ph)} opens.</li><li>Press <b>Enter</b> to send the link.</li><li>Press <b>Ctrl+V</b> (Mac: <b>Cmd+V</b>), then <b>Enter</b>. That sends the ticket picture.</li></ol>
+    ${open('','copy','Copy ticket and open WhatsApp')}
+    <p class="note" id="wamsg" aria-live="polite"></p>
     <button class="link" type="button" data-a="save">Save ticket picture</button>`;
     return `<p class="note">Demo only. This is what would arrive on ${fmtPh(m.ph)}. Nothing is sent automatically.</p>
     <div class="chat">
