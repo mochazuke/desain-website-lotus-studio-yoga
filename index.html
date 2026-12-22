@@ -389,8 +389,10 @@ html:has(dialog[open]) header{right:var(--sbw,0px)}
 .whl .dot{width:.25em;height:.25em;margin-left:.045em;border:.068em solid var(--tango);border-radius:50%;overflow:hidden;color:transparent;line-height:0;vertical-align:baseline}
 
 /* booking sheet and menu */
-.wave b{position:absolute;left:max(5vw,20px);right:calc(460px + 4vw);bottom:clamp(24px,6vh,72px);font:500 clamp(72px,11vw,200px)/.84 var(--serif);letter-spacing:-.035em;color:var(--locInk)}
-@media(max-width:1000px){.wave b{display:none}}
+/* the booking sheet: the colour blooms, then clears to a light veil so the page stays in sight */
+.wave.veil{transition:background-color .2s}
+.wave.veil.dim{background:light-dark(#12297f26,#000000a6);transition:background-color .6s ease .45s}
+@media(prefers-reduced-motion:reduce){.wave.veil,.wave.veil.dim{transition:none}}
 .wave.t{background:var(--tango)}.wave.z{background:var(--zest)}
 .gh{position:absolute;left:0;right:0;top:0;z-index:1;pointer-events:none}
 .ghw{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
@@ -706,7 +708,7 @@ details.shut summary::after{transform:none}
 </dialog>
 
 <dialog id="sheet" aria-labelledby="shT">
-  <div class="wave" aria-hidden="true"><b></b></div>
+  <div class="wave veil" aria-hidden="true"></div>
   <div class="panel">
   <div class="sh"><h2 id="shT">Book a class</h2><span class="note">Demo mode</span><button class="x" id="x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
   <div id="sb" class="sb"></div>
@@ -1358,7 +1360,7 @@ function enter(dir,same,d){
   L.forEach((x,i)=>{
     const t=d+i*44;
     if(x.matches('.tk'))play(x,[{transform:P3+'rotateX(-92deg)',opacity:0},{opacity:1,offset:.03},{transform:P3+'rotateX(0deg)',opacity:1}],{duration:1300,delay:t+80});
-    else if(x.matches('.msg')){play(x,[{transform:'scale(.1) rotate(-14deg)',opacity:0},{opacity:1,offset:.1},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:1000,delay:t+i*130});play(x.querySelector('.stub'),[{transform:P3+'rotateX(-95deg)'},{transform:P3+'rotateX(0deg)'}],{duration:1200,delay:t+260})}
+    else if(x.matches('.msg')){play(x,[{transform:'scale(.1) rotate(-14deg)',opacity:0},{opacity:1,offset:.1},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:1000,delay:t+i*130})}
     else play(x,[{transform:P3+(dir?`translateX(${dir*110}px) translateY(0px) rotateY(${-dir*48}deg) rotateX(0deg)`:'translateX(0px) translateY(70px) rotateY(0deg) rotateX(-46deg)'),opacity:0},{opacity:1,offset:.2},{transform:P3+'translateX(0px) translateY(0px) rotateY(0deg) rotateX(0deg)',opacity:1}],{duration:900,delay:t});
   });
   sb.querySelectorAll('[data-from]').forEach(x=>spin(x,x.dataset.from,{delay:d+520,diff:true}));
@@ -1580,10 +1582,8 @@ function rehearse(){if(!RM.matches)for(const [q,fn] of CAST)document.querySelect
 
 /* --- the booking flow --- */
 const RANK={phone:0,find:0,member:1,guest:1,list:1,pay:2,mine:2,expired:3,done:3,bye:3,wa:4};
-/* the sheet takes the colour of the location, and on wide screens the class name in big letters */
-function paint(b,name){dlg.dataset.loc=b;const t=wave.firstElementChild;if(t.dataset.n===name)return;t.dataset.n=name;
-  t.innerHTML=name.split(' ').map(w=>`<span class="w"><i>${esc(w)}</i></span>`).join(' ');
-  t.querySelectorAll('i').forEach((x,i)=>play(x,[{transform:'translateY(120%) rotate(8deg)'},{transform:'translateY(0%) rotate(0deg)'}],{duration:1200,delay:300+i*90}))}
+/* the sheet takes the colour of the location */
+function paint(b){dlg.dataset.loc=b}
 /* btn: the button that caused a result, it turns into the flower on the next step */
 function go(step,first,btn){
   clearInterval(timer);
@@ -1608,8 +1608,10 @@ function go(step,first,btn){
   if(f&&matchMedia('(min-width:601px)').matches)f.focus({preventScroll:true});
 }
 function sheetIn(o){
+  wave.classList.remove('dim');
   show(dlg);
   bloom(wave,o);
+  getComputedStyle(wave).backgroundColor;wave.classList.add('dim'); /* read first, so the change is a fade */
   play(panel,[{transform:away()},{transform:PHONE.matches?'translateY(0%)':'translateX(0%)'}],{duration:900,delay:150,easing:GL});
 }
 /* o: where the tap was */
@@ -1639,6 +1641,7 @@ function close(then){
   leave(dlg,()=>{
     then?.();
     const to=then?{x:innerWidth/2,y:0}:b?midOf(b):o?.el?.isConnected&&onScreen(o.el)?midOf(o.el):{x:innerWidth/2,y:innerHeight*.75};
+    getComputedStyle(wave).backgroundColor;wave.classList.remove('dim'); /* the flower closes in colour */
     play(panel,{transform:away()},{duration:300,easing:'cubic-bezier(.5,0,.85,.5)',fill:'both'});
     return bloom(wave,to,{out:true,duration:600,delay:130});
   });
