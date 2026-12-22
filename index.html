@@ -536,6 +536,24 @@ details.shut summary::after{transform:none}
 .map span{text-decoration:underline;text-decoration-color:var(--bd3);text-underline-offset:4px}
 @media(hover:hover){.map:hover span{text-decoration-color:currentColor}}
 .hlist .tag.off{background:var(--tango);color:#fff}
+/* studio report: the owner's monthly recap, a demo at #studio */
+#studio{padding:120px max(5vw,20px) 80px;min-height:100vh}#studio[hidden]{display:none}
+html.studio main>section:not(#studio),html.studio footer{display:none}
+#studio .wrap{max-width:880px;display:grid;gap:16px}
+.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sf label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.sf select,.sf input{font:400 16px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font:500 clamp(18px,5.4vw,30px)/1.3 var(--serif,"Cormorant Garamond",serif);color:var(--ink)}
+.rep{list-style:none;margin:0;padding:0;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
+.rep>li+li{border-top:1px solid var(--line)}
+.rep summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 16px;cursor:pointer;list-style:none}
+.rep summary::-webkit-details-marker,.rep summary::after,.rep summary::before{display:none}
+.rep summary span{font-size:13px;color:var(--mut);grid-column:1}.rep summary em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:500}
+.rep ol{list-style:none;margin:0;padding:0 16px 12px;font-size:14px}
+.rep ol li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.rep ol li.no{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -683,6 +701,23 @@ details.shut summary::after{transform:none}
     </div>
   </div>
 </div>
+</section>
+<section id="studio" hidden aria-labelledby="stH">
+  <div class="wrap">
+    <div><h2 id="stH">Studio report</h2><p class="note">Demo with sample attendance. In the real version this page opens only after an owner or teacher signs in.</p></div>
+    <div class="sf">
+      <label>View as<select id="stWho"></select></label>
+      <label>Month<select id="stMonth"></select></label>
+      <label>Location<select id="stBr"><option value="">Both</option><option value="ketintang">Ketintang</option><option value="klampis">Klampis</option></select></label>
+      <label>Fee per class (Rp)<input id="stFee" type="number" inputmode="numeric" min="0" step="5000" placeholder="0"></label>
+      <label>Extra per participant (Rp)<input id="stPer" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></label>
+    </div>
+    <div class="stats" id="stStats" aria-live="polite"></div>
+    <ul class="rep" id="stList"></ul>
+    <p class="note" id="stRule"></p>
+    <button class="btn" type="button" id="stCsv">Download CSV</button>
+    <a class="link" href="#top">Back to the website</a>
+  </div>
 </section>
 </main>
 
@@ -1840,6 +1875,45 @@ const start=d=>{
   else rehearse();
 };
 hot?.ready?hot.ready(start):start(hot?.data??{});
+/* ===== studio report =====
+   Attendance is generated from the latest weekly schedule until there is a backend that records check-ins. */
+{
+  const el=i=>document.getElementById(i),who_=el('stWho'),mo=el('stMonth'),loc=el('stBr'),fee=el('stFee'),per=el('stPer');
+  const months=[0,1,2].map(i=>new Date(base.getFullYear(),base.getMonth()-i,1));
+  mo.innerHTML=months.map((d,i)=>`<option value="${i}">${MON[d.getMonth()]} ${d.getFullYear()}${i?'':' (so far)'}</option>`).join('');
+  mo.value='1';
+  const weekly={};
+  for(const b in S){const P=PUB[b];weekly[b]=[];if(!P)continue;const z=new Date(P.z+'T00:00');
+    for(let i=0;i<7;i++){const d=new Date(z);d.setDate(d.getDate()-i);weekly[b][d.getDay()]=(S[b][iso(d)]||[]).filter(r=>r[4]!=='off')}}
+  const month=m=>{const out=[];for(const d=new Date(months[m]);d.getMonth()===months[m].getMonth()&&d<base;d.setDate(d.getDate()+1))
+    for(const b in weekly)for(const r of weekly[b][d.getDay()]||[]){const n=2+hash(b+iso(d)+r[0])%(CAPS[b]-1);out.push({br:b,d:new Date(d),t:r[0],name:r[2],te:r[5]||r[3],n,run:n>=MIN})}
+    return out.sort((a,b)=>a.d-b.d||(a.t<b.t?-1:1))};
+  const teachers=[...new Set(Object.values(weekly).flatMap(w=>w.flat().filter(Boolean).map(r=>r[5]||r[3])))].sort();
+  who_.innerHTML='<option value="">Owner</option>'+teachers.map(t=>`<option value="${esc(t)}">Teacher: ${esc(t)}</option>`).join('');
+  const saved=mem.get('lotus-honor')||{};fee.value=saved.fee||'';per.value=saved.per||'';
+  let rows=[];
+  const draw=()=>{
+    const f=Math.max(0,+fee.value||0),x=Math.max(0,+per.value||0),me=who_.value;
+    const all=month(+mo.value).filter(c=>(!loc.value||c.br===loc.value)&&(!me||c.te===me));
+    const by={};for(const c of all)(by[c.te]=by[c.te]||[]).push(c);
+    rows=Object.entries(by).map(([te,l])=>{const ran=l.filter(c=>c.run),n=ran.reduce((a,c)=>a+c.n,0);return{te,l,ran:ran.length,n,off:l.length-ran.length,pay:ran.length*f+n*x}}).sort((a,b)=>b.ran-a.ran);
+    const sum=k=>rows.reduce((a,r)=>a+r[k],0);
+    el('stStats').innerHTML=`<div><b>${sum('ran')}</b>classes held</div><div><b>${sum('n')}</b>participants</div><div><b>${f||x?rp(sum('pay')):'-'}</b>${me?'your pay':'total pay'}</div>`;
+    const open=new Set([...el('stList').querySelectorAll('details[open]')].map(d=>d.dataset.te));
+    el('stList').innerHTML=rows.map(r=>`<li><details data-te="${esc(r.te)}"${me||open.has(r.te)?' open':''}><summary><b>${esc(r.te)}</b><span>${r.ran} classes · ${r.n} participants · avg ${r.ran?(r.n/r.ran).toFixed(1):0}${r.off?` · ${r.off} not run`:''}</span><em>${f||x?rp(r.pay):''}</em></summary><ol>${r.l.map(c=>`<li class="${c.run?'':'no'}"><span>${c.d.getDate()} ${MON[c.d.getMonth()]}, ${c.t} · ${esc(c.name)} · ${BR[c.br]}</span><span>${c.run?c.n:'not run'}</span></li>`).join('')}</ol></details></li>`).join('')||'<li><p class="note" style="padding:14px 16px">No classes yet in this month.</p></li>';
+    el('stRule').textContent=`A class with fewer than ${MIN} people does not run and is not counted for pay.`;
+  };
+  for(const i of [who_,mo,loc])i.addEventListener('change',draw);
+  for(const i of [fee,per])i.addEventListener('input',()=>{mem.set('lotus-honor',{fee:fee.value,per:per.value});draw()});
+  el('stCsv').addEventListener('click',async()=>{
+    const csv=['Instructor,Classes held,Participants,Not run,Pay (Rp)',...rows.map(r=>`"${r.te}",${r.ran},${r.n},${r.off},${r.pay}`)].join('\n');
+    const d=months[+mo.value],name=`lotus-report-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}.csv`,file=new File([csv],name,{type:'text/csv'});
+    if(dl){try{await dl.save({filename:name,data:file})}catch(e){}return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  });
+  const route=()=>{const on=location.hash==='#studio';if(on===!el('studio').hidden)return;el('studio').hidden=!on;document.documentElement.classList.toggle('studio',on);if(on){draw();scrollTo({top:0,behavior:'instant'})}};
+  addEventListener('hashchange',route);route();
+}
 }
 </script>
 </body>
