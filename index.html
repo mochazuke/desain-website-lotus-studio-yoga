@@ -1618,7 +1618,7 @@ function sheetIn(o){
 function open(c,o){
   if(!c)return;
   cur={c,o,was:left(c),fo:document.activeElement===o.el,ph:myPh,name:'',plan:null};
-  $('#shT').textContent='Book a class';
+  $('#shT').textContent='Book a class';paint(c.br); /* before the bloom, or it opens in the colour of the last location */
   sheetIn(o);
   const k=pk(people[myPh],c.br);
   go(bk[c.id]?'mine':!myPh?'phone':k&&k.cr>0?'member':'guest',true);
